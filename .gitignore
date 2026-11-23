@@ -1,0 +1,66 @@
+# ============================================================
+# Xilinx Vivado (2019.1) — generated directories
+# Everything below is rebuilt by Vivado, never edit it by hand.
+# ============================================================
+*.cache/
+*.hw/
+*.sim/
+*.runs/
+*.ip_user_files/
+*.gen/
+*.srcs/**/ip/*/
+*.Xil/
+.Xil/
+
+# ============================================================
+# Logs, journals and generated reports
+# ============================================================
+*.jou
+*.log
+*.str
+*.rpt
+webtalk*.log
+webtalk*.jou
+webtalk*.xml
+*vivado*.backup.log
+*vivado*.backup.jou
+usage_statistics_webtalk.*
+
+# ============================================================
+# Hardware manager / debug and programming files
+# (bitstreams and debug probes are build output, not source)
+# ============================================================
+*.bit
+*.bin
+*.dcp
+*.ltx
+*.wdb
+*.wcfg
+*.pb
+*.pdi
+
+# ============================================================
+# Project backups and crash dumps
+# ============================================================
+*.backup/
+*.bck
+*.dmp
+hs_err_pid*.log
+
+# ============================================================
+# Operating system junk
+# ============================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ============================================================
+# Editor / IDE settings
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*~
