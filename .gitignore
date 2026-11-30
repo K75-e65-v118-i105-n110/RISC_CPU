@@ -8,7 +8,12 @@
 *.runs/
 *.ip_user_files/
 *.gen/
-*.srcs/**/ip/*/
+
+# IP cores: the *.xci definition under <proj>.srcs/**/ip/ MUST stay tracked,
+# otherwise a cloned project cannot restore the IP at all. Generated IP
+# products already land in *.gen/ and *.ip_user_files/ (ignored above),
+# so no pattern is needed for the ip/ folder itself.
+
 *.Xil/
 .Xil/
 
