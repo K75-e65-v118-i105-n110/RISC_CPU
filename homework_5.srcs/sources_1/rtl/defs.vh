@@ -22,8 +22,8 @@
 `define SRC_A_ZERO 2'd2
 
 // ALU 输入 B 的来源
-`define SRC_B_RS2 1'b0,
-`define SRC_B_IMM 1'b1;
+`define SRC_B_RS2 1'b0
+`define SRC_B_IMM 1'b1
 
 // 分支与跳转类型
 `define BR_NONE 4'd0
