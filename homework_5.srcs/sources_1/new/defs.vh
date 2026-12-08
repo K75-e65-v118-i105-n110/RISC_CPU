@@ -17,6 +17,9 @@
 `define OP_MISC_MEM           7'b0001111   // fence (fence.i is illegal here)
 `define OP_SYSTEM             7'b1110011   // ecall ebreak (no CSR in v1.0)
 
+//NOP指令
+`define NOP       32'h00000013
+
 // ALU 运算编号
 `define ALU_ADD   4'd0
 `define ALU_SUB   4'd1
