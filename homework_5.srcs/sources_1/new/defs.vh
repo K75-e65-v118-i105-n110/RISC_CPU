@@ -17,6 +17,34 @@
 `define OP_MISC_MEM           7'b0001111   // fence (fence.i is illegal here)
 `define OP_SYSTEM             7'b1110011   // ecall ebreak (no CSR in v1.0)
 
+//func3译码
+    //ALU
+`define F3_ADD_SUB      3'b000      //add / addi / sub / subi
+`define F3_SLL          3'b001      //sll / slli  
+`define F3_SLT          3'b010      //slt / slti  
+`define F3_SLTU         3'b011      //sltu / sltiu
+`define F3_XOR          3'b100      //xor / xori  
+`define F3_SR           3'b101      //srl / srli / sra / srai
+`define F3_OR           3'b110      //or / ori    
+`define F3_AND          3'b111      //and / andi  
+    //LOAD / STORE
+`define F3_LB       3'b000
+`define F3_LH       3'b001
+`define F3_LW       3'b010
+`define F3_LBU      3'b100
+`define F3_LHU      3'b101
+`define F3_SB       3'b000
+`define F3_SH       3'b001
+`define F3_SW       3'b010
+    //BRANCH
+`define F3_BEQ      3'b000      //beq 
+`define F3_BNE      3'b001      //bne 
+`define F3_BLT      3'b100      //blt 
+`define F3_BGE      3'b101      //bge 
+`define F3_BLTU     3'b110      //bltu
+`define F3_BGEU     3'b111      //bgeu
+
+
 //NOP指令
 `define NOP       32'h00000013
 
