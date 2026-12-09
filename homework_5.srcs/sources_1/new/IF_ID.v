@@ -23,7 +23,7 @@
 module IF_ID(
     input rst,
     input clk,
-    input EN,           //有效指令，无效时暂停
+    input stall,           //有效指令，无效时暂停
     input flush,        //冲刷指令
     input [31:0] PC_F,
     input [31:0] instr_F,
@@ -39,7 +39,7 @@ module IF_ID(
         end else if (flush) begin
             instr_D <= `NOP;    //冲刷信号来临，指令冲刷为空指令
             PC_D <= 32'd0;
-        end else if(EN) begin
+        end else if(!stall) begin
             instr_D <= instr_F;
             PC_D <= PC_F;
         end else begin
