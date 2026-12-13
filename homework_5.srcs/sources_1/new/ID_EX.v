@@ -44,6 +44,7 @@ module ID_EX(
     input [31:0] Imm_D,
     input [4:0] rs1_D,
     input [4:0] rs2_D,
+    input [31:0] PC_plus_4_D,
     output reg Jalr_E,
     output reg Jal_E,
     output reg Branch_E,
@@ -63,7 +64,8 @@ module ID_EX(
     output reg [4:0] rd_E,
     output reg [31:0] Imm_E,
     output reg [4:0] rs1_E,
-    output reg [4:0] rs2_E
+    output reg [4:0] rs2_E,
+    output reg [31:0] PC_plus_4_E
     );
 
     always @(posedge clk) begin
@@ -88,6 +90,7 @@ module ID_EX(
             Imm_E <= 32'd0;
             rs1_E <= 5'd0;
             rs2_E <= 5'd0;
+            PC_plus_4_E <= 32'd0;
         end else begin
             Jalr_E <= Jalr_D;
             Jal_E <= Jal_D;
@@ -109,6 +112,7 @@ module ID_EX(
             Imm_E <= Imm_D;
             rs1_E <= rs1_D;
             rs2_E <= rs2_D;
+            PC_plus_4_E <= PC_plus_4_D;
         end
     end
 endmodule

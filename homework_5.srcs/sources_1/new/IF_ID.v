@@ -29,10 +29,12 @@ module IF_ID(
     input [31:0] instr_F,
     input [31:0] PredTarget_F,
     input PredTaken_F,
+    input [31:0] PC_plus_4_F,
     output reg [31:0] PC_D,
     output reg [31:0] instr_D,
     output reg [31:0] PredTarget_D,
-    output reg PredTaken_D
+    output reg PredTaken_D,
+    output reg [31:0] PC_plus_4_D
     );
     `include "defs.vh"
 
@@ -42,21 +44,25 @@ module IF_ID(
             PC_D <= 32'd0;
             PredTarget_D <= 32'd0;
             PredTaken_D <= 1'b0;
+            PC_plus_4_D <= 32'd0;
         end else if (flush) begin
             instr_D <= `NOP;    //冲刷信号来临，指令冲刷为空指令
             PC_D <= 32'd0;
             PredTarget_D <= 32'd0;
             PredTaken_D <= 1'b0;
+            PC_plus_4_D <= 32'd0;
         end else if(!stall) begin
             instr_D <= instr_F;
             PC_D <= PC_F;
             PredTarget_D <= PredTarget_F;
             PredTaken_D <= PredTaken_F;
+            PC_plus_4_D <= PC_plus_4_F;
         end else begin
             instr_D <= instr_D;
             PC_D <= PC_D;
             PredTarget_D <= PredTarget_D;
             PredTaken_D <= PredTaken_D;
+            PC_plus_4_D <= PC_plus_4_D;
         end
     end
 endmodule

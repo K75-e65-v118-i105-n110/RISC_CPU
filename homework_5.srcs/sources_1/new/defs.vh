@@ -69,17 +69,6 @@
 `define SRC_B_RS2  1'b0,
 `define SRC_B_IMM  1'b1;
 
-// 分支与跳转类型
-`define BR_NONE  4'd0
-`define BR_BEQ   4'd1
-`define BR_BNE   4'd2
-`define BR_BLT   4'd3
-`define BR_BGE   4'd4
-`define BR_BLTU  4'd5
-`define BR_BGEU  4'd6
-`define BR_JAL   4'd7
-`define BR_JALR  4'd8
-
 // 访存宽度
 `define SIZE_BYTE 2'd0
 `define SIZE_HALF 2'd1

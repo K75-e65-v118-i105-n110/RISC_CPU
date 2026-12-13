@@ -21,7 +21,7 @@
 
 
 module NPC(
-    input PC,
+    input [31:0] PC_plus_4_F,
     input [31:0] pred_target,
     input [31:0] redirect_pc,
     input redirect,
@@ -31,5 +31,5 @@ module NPC(
 
     assign next_pc = redirect   ? redirect_pc :
                      pred_taken ? pred_target:
-                                 PC + 32'd4;
+                                 PC_plus_4_F;
 endmodule
