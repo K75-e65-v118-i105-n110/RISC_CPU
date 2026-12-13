@@ -61,7 +61,7 @@ module ControlUnit(
             `OP_ALU_IMM,`OP_ALU:begin
                 case(func3)     //ALUctl
                     `F3_ADD_SUB: begin
-                        if(func7) ALUctl = `ALU_SUB;
+                        if(func7 && op[5]) ALUctl = `ALU_SUB;
                         else ALUctl = `ALU_ADD;
                     end
                     `F3_SLL: ALUctl = `ALU_SLL;

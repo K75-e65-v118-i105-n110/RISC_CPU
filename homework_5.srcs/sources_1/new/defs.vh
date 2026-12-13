@@ -19,7 +19,7 @@
 
 //func3译码
     //ALU
-`define F3_ADD_SUB      3'b000      //add / addi / sub / subi
+`define F3_ADD_SUB      3'b000      //add / addi / sub 
 `define F3_SLL          3'b001      //sll / slli  
 `define F3_SLT          3'b010      //slt / slti  
 `define F3_SLTU         3'b011      //sltu / sltiu
