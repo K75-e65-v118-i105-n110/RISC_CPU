@@ -46,7 +46,6 @@ module HazardUnit(
     assign stall = load_use;
 
     //flush
-    assign flush_F = Redirect;
     assign flush_D = Redirect;
     assign flush_E = Redirect | stall;
 
