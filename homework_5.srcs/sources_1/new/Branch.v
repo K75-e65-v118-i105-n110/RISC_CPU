@@ -99,8 +99,8 @@ module Branch(
     wire jal_f = (instr_F[6:0] == `OP_JAL);
     wire jalr_f = (instr_F[6:0] == `OP_JALR);
     reg [31:0] ras [RAS_DEPTH-1:0];
-    reg [RAS_WIDTH-1:0] sp;
-    reg [RAS_WIDTH:0] cnt;
+    reg [RAS_WIDTH-1:0] sp,sp_prev;
+    reg [RAS_WIDTH:0] cnt,cnt_prev;
     wire [4:0] rd  = instr_F[11:7];
     wire [4:0] rs1 = instr_F[19:15];
     wire [31:0] imm_i = {{20{instr_F[31]}},instr_F[31:20]};
@@ -111,7 +111,14 @@ module Branch(
         if(rst) begin
             sp <= 0;
             cnt <= 0;
+            sp_prev <= 0;
+            cnt_prev <= 0;
+        end else if (Redirect) begin        // 优先级最高
+            sp  <= sp_prev;
+            cnt <= cnt_prev;
         end else if(~stall) begin
+            sp_prev  <= sp;                 // 每拍记录一次
+            cnt_prev <= cnt;
             if(call ) begin
                 ras[sp] <= PC_plus_4_F;
                 sp <= sp + 1'b1;
