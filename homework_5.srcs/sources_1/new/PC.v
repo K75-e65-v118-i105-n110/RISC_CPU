@@ -24,15 +24,14 @@ module PC(
     input [31:0] next_pc,
     input clk,
     input rst,
-    input flush,
+    input Redirect,
     input stall,
     output reg [31:0] PC
     );
 
     always @(posedge clk) begin
         if(rst) PC <= 32'd0;
-        else if (flush) PC <= 32'd0;
-        else if(!stall) PC <= next_pc;
+        else if(Redirect | !stall) PC <= next_pc;
         else PC <= PC;
     end
 

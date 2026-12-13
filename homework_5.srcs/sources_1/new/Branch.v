@@ -148,9 +148,10 @@ module Branch(
         if(ras_hit)begin
             PredTarget_F = ras_pc;
             Predtaken_F = 1'b1;
-        end else if(btb_hit && (bht_hit || jal_f || jalr_f))
+        end else if(btb_hit && (bht_hit || jal_f || jalr_f)) begin
             Predtaken_F = 1'b1;
             PredTarget_F = btb_pc;
+        end
 
         //E阶段
         if(PredTaken_E) begin
