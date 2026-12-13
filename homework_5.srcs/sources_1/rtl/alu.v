@@ -7,7 +7,7 @@ module alu(
     output reg [31:0] result
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     always @(*) begin
         case (alu_op)

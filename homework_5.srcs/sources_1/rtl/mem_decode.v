@@ -9,7 +9,7 @@ module mem_decode (
     output reg decode_illegal
 );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     always @(*) begin
         mem_size = `SIZE_WORD;

@@ -36,7 +36,7 @@ module mem_stage(
     output wire [3:0] mem_out_fault_code
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     wire [1:0] mem_size;
     wire load_unsigned;

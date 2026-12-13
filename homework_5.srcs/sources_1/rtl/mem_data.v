@@ -12,7 +12,7 @@ module mem_data(
     output reg [31:0] load_data
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     wire [4:0] shift_bits;
     wire [31:0] shifted_read_data;

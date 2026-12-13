@@ -10,7 +10,7 @@ module mem_access_check(
     output reg [3:0] pre_access_fault
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     reg misaligned;
 

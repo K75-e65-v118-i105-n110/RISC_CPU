@@ -22,7 +22,7 @@ module ex_stage(
     output wire [31:0] pc4
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     reg [31:0] rs1_forwarded;
     reg [31:0] rs2_forwarded;

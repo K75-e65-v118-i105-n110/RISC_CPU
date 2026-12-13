@@ -11,7 +11,7 @@ module wb_stage(
     output wire [31:0] wd3
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     //有效且没有报错的数据写回寄存器
     assign we3 = valid_w && reg_write_w && (rd_w != 5'd0) && (fault_code_w == `FAULT_NONE);//写使能

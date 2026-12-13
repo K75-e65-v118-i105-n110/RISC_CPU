@@ -10,7 +10,7 @@ module branch_unit(
     output wire [31:0] branch_target
     );
 
-    `include "defs.v"
+    `include "defs.vh"
 
     always @(*) begin
         case (branch_op)
