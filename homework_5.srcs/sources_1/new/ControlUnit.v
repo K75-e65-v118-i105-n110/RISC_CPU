@@ -81,10 +81,12 @@ module ControlUnit(
             `OP_LUI:begin
                 PCSel = 2'b10;
                 RegWrite = 1'b1;
+                ALUSrc = 1'b1;
             end
             `OP_AUIPC:begin
                 PCSel = 2'b01;
                 RegWrite = 1'b1;
+                ALUSrc = 1'b1;
             end
             `OP_BRANCH:begin
                 Branch = 1'b1;
