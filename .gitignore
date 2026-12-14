@@ -18,6 +18,14 @@
 .Xil/
 
 # ============================================================
+# Vivado project files — NOT shared
+# The .xpr records machine-specific paths, so each developer
+# creates their own project locally from homework_5.srcs/.
+# ============================================================
+*.xpr
+*.xpr.bak
+
+# ============================================================
 # Logs, journals and generated reports
 # ============================================================
 *.jou
