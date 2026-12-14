@@ -68,7 +68,7 @@ module ID_EX(
     output reg [31:0] PC_plus_4_E
     );
 
-    always @(posedge clk) begin
+    always @(negedge clk) begin
         if (rst || flush) begin
             Jalr_E <= 1'b0;
             Jal_E <= 1'b0;
