@@ -12,7 +12,7 @@ module mem_wb_reg(
     input wire JumpWrite_M,
     input wire MemtoReg_M,
     input wire [31:0] ALUOut_M,
-    input wire [31:0] ReadData_M,
+    input wire [2:0] func3_m,
     input wire [31:0] PC_plus_4_M,
     input wire [3:0] fault_code_m,
     output reg valid_w,
@@ -22,7 +22,7 @@ module mem_wb_reg(
     output reg JumpWrite_W,
     output reg MemtoReg_W,
     output reg [31:0] ALUOut_W,
-    output reg [31:0] ReadData_W,
+    output reg [2:0] func3_W,
     output reg [31:0] PC_plus_4_W,
     output reg [3:0] fault_code_w
     );
@@ -34,6 +34,7 @@ module mem_wb_reg(
             reg_write_w <= 1'b0;
             JumpWrite_W <= 1'b0;
             MemtoReg_W <= 1'b0;
+            func3_W <= 3'd0;
             fault_code_w <= 4'd0;
         end else if (!hold) begin
             valid_w <= valid_m;
@@ -43,7 +44,7 @@ module mem_wb_reg(
             JumpWrite_W <= valid_m && JumpWrite_M;
             MemtoReg_W <= valid_m && MemtoReg_M;
             ALUOut_W <= ALUOut_M;
-            ReadData_W <= ReadData_M;
+            func3_W <= func3_m;
             PC_plus_4_W <= PC_plus_4_M;
             fault_code_w <= valid_m ? fault_code_m : 4'd0;
         end

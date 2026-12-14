@@ -1,7 +1,6 @@
 `timescale 1ns / 1ps
 
 module mem_stage(
-    input wire clk,
     input wire rst,
     input wire hold_m,
     input wire valid_m,
@@ -14,35 +13,26 @@ module mem_stage(
     input wire mem_write_m,
     input wire [2:0] func3_m,
     input wire [3:0] fault_code_m,
-    //数据存储器接口
+    //地址检查在本拍完成，读数据由BRAM直接送到WB
+    input wire addr_error_m,
     output wire dmem_req_valid,
-    input wire dmem_req_ready,
     output wire [31:0] dmem_req_addr,
     output wire dmem_req_write,
     output wire [31:0] dmem_req_wdata,
     output wire [3:0] dmem_req_wstrb,
-    input wire dmem_rsp_valid,
-    input wire [31:0] dmem_rsp_rdata,
-    input wire dmem_rsp_error,
-
-    output wire mem_stall,
     output wire mem_out_valid,
     output wire [31:0] mem_out_pc,
     output wire [4:0] mem_out_rd,
     output wire mem_out_reg_write,
-    output wire [31:0] ReadData_M,
     output wire [3:0] mem_out_fault_code
     );
 
     `include "defs.vh"
 
     wire [1:0] mem_size;
-    wire load_unsigned;
     wire decode_illegal;
     wire [3:0] pre_access_fault;
     wire needs_request;
-    wire response_fault;
-    wire [31:0] read_data;
 
     //访存指令译码
     mem_decode u_mem_decode (
@@ -50,7 +40,7 @@ module mem_stage(
         .mem_write      (mem_write_m),
         .func3          (func3_m),
         .mem_size       (mem_size),
-        .load_unsigned  (load_unsigned),
+        .load_unsigned  (),
         .decode_illegal (decode_illegal)
     );
 
@@ -65,44 +55,28 @@ module mem_stage(
         .pre_access_fault (pre_access_fault)
     );
 
-    //仅有效且无异常的访存指令访问RAM
-    assign needs_request = valid_m && (MemtoReg_M || mem_write_m) && (pre_access_fault == `FAULT_NONE);
+    //暂停时禁止发起新访问，BRAM的输出和MEM/WB同时保持
+    assign needs_request = valid_m && (MemtoReg_M || mem_write_m);
     assign dmem_req_addr = {ALUOut_M[31:2], 2'b00};
+    assign dmem_req_valid = !rst && !hold_m && needs_request && (mem_out_fault_code == `FAULT_NONE);
     assign dmem_req_write = mem_write_m;
 
-    mem_handshake u_mem_handshake (
-        .clk            (clk),
-        .rst            (rst),
-        .hold_m         (hold_m),
-        .needs_request  (needs_request),
-        .dmem_req_valid (dmem_req_valid),
-        .dmem_req_ready (dmem_req_ready),
-        .dmem_rsp_valid (dmem_rsp_valid),
-        .dmem_rsp_rdata (dmem_rsp_rdata),
-        .dmem_rsp_error (dmem_rsp_error),
-        .mem_stall      (mem_stall),
-        .read_data      (read_data),
-        .response_fault (response_fault)
-    );
-
-    //读写数据处理
     mem_data u_mem_data (
-        .byte_offset   (ALUOut_M[1:0]),
-        .mem_size      (mem_size),
-        .load_unsigned (load_unsigned),
-        .mem_write     (mem_write_m),
-        .store_data    (store_data_m),
-        .read_data     (read_data),
-        .write_data    (dmem_req_wdata),
-        .write_strobe  (dmem_req_wstrb),
-        .load_data     (ReadData_M)
+        .byte_offset  (ALUOut_M[1:0]),
+        .mem_size     (mem_size),
+        .mem_write    (mem_write_m),
+        .store_data   (store_data_m),
+        .write_data   (dmem_req_wdata),
+        .write_strobe (dmem_req_wstrb)
     );
 
-    //控制是否向wb传数据、wb是否要写回以及出现错误时的错误原因
-    assign mem_out_valid = !rst && valid_m && !mem_stall;
+    //原始地址的对齐异常优先于RAM越界
+    assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE))
+                              ? `FAULT_DATA_ACCESS : pre_access_fault;
+    assign mem_out_valid = !rst && valid_m;
     assign mem_out_pc = pc_m;
     assign mem_out_rd = rd_m;
-    assign mem_out_fault_code = response_fault ? `FAULT_DATA_ACCESS : pre_access_fault;
-    assign mem_out_reg_write = mem_out_valid && reg_write_m && (mem_out_fault_code == `FAULT_NONE);
+    assign mem_out_reg_write = mem_out_valid && reg_write_m && !mem_write_m
+                             && (mem_out_fault_code == `FAULT_NONE);
 
 endmodule
