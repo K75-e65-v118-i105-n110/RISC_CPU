@@ -12,12 +12,11 @@ module ex_stage(
     input wire [31:0] wb_data_w,
     input wire [31:0] imm,
     input wire [3:0] alu_op,
-    input wire [3:0] branch_op,
     output reg [31:0] alu_a,
     output wire [31:0] alu_b,
     output wire [31:0] alu_result,
-    output wire branch_taken,
-    output wire [31:0] branch_target,
+    output wire [31:0] Branchd1,
+    output wire [31:0] Branchd2,
     output wire [31:0] store_data,
     output wire [31:0] pc4
     );
@@ -62,16 +61,9 @@ module ex_stage(
         .result (alu_result)
     );
 
-    //实例化分支跳转模块
-    branch_unit u_branch_unit (
-        .branch_op     (branch_op),
-        .pc            (pc),
-        .imm           (imm),
-        .rs1_value     (rs1_forwarded),
-        .rs2_value     (rs2_forwarded),
-        .branch_taken  (branch_taken),
-        .branch_target (branch_target)
-    );
+    //将前递后的寄存器值送入分支比较模块
+    assign Branchd1 = rs1_forwarded;
+    assign Branchd2 = rs2_forwarded;
 
     assign pc4 = pc + 32'd4;
     assign store_data = rs2_forwarded;
