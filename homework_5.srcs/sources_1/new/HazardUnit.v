@@ -38,7 +38,9 @@ module HazardUnit(
     output flush_E,
     output stall,
     output reg [1:0] forwardA_E,
-    output reg [1:0] forwardB_E
+    output reg [1:0] forwardB_E,
+    output reg forwardA_D,
+    output reg forwardB_D
     );
 
     //load-use
@@ -53,6 +55,8 @@ module HazardUnit(
     always @(*) begin
         forwardA_E = 2'b00;
         forwardB_E = 2'b00;
+        forwardA_D = 1'b0;
+        forwardB_D = 1'b0;
         if(RegWrite_W && (rd_W != 5'd0) && (rd_W == rs1_E))
             forwardA_E = 2'b10;
         if(RegWrite_M && (!MemtoReg_M) && (rd_M != 5'd0) && (rd_M == rs1_E))
@@ -62,6 +66,11 @@ module HazardUnit(
             forwardB_E = 2'b10;
         if(RegWrite_M && (!MemtoReg_M) && (rd_M != 5'd0) && (rd_M == rs2_E))
             forwardB_E = 2'b01;
+
+        if(RegWrite_W && (rd_W != 5'd0) && (rd_W == rs1_D))
+            forwardA_D = 1'b1;
+        if(RegWrite_W && (rd_W != 5'd0) && (rd_W == rs2_D))
+            forwardB_D = 1'b1;
     end
 
 endmodule
