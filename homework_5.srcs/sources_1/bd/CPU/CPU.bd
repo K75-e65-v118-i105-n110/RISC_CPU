@@ -1,11 +1,12 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x0",
+      "boundary_crc": "0xC6BF2C2C98603512",
       "device": "xc7a35tcpg236-1",
       "name": "CPU",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2019.1"
+      "tool_version": "2019.1",
+      "validated": "true"
     },
     "design_tree": {
       "Branch_0": "",
@@ -20,13 +21,6 @@
       "HazardUnit_0": "",
       "clk_wiz": "",
       "rst_clk_wiz_100M": "",
-      "clk_wiz_1": "",
-      "rst_clk_wiz_1_100M": "",
-      "clk_wiz_2": "",
-      "rst_clk_wiz_2_100M": "",
-      "clk_wiz_3": "",
-      "clk_wiz_4": "",
-      "rst_clk_wiz_4_100M": "",
       "xlslice_0": "",
       "xlslice_1": "",
       "xlslice_2": "",
@@ -34,7 +28,57 @@
       "xlslice_4": "",
       "xlslice_5": "",
       "mux_2_1_0": "",
-      "mux_2_1_1": ""
+      "mux_2_1_1": "",
+      "PC_PLUS_4_0": ""
+    },
+    "ports": {
+      "reset_rtl_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_HIGH"
+          }
+        }
+      },
+      "clk_100MHz": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "CPU_clk_100MHz",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.000",
+            "value_src": "default"
+          }
+        }
+      },
+      "reset_rtl_0_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW"
+          }
+        }
+      }
     },
     "components": {
       "Branch_0": {
@@ -48,11 +92,35 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "const_prop"
+              }
+            }
           },
           "PC_F": {
             "direction": "I",
@@ -148,11 +216,35 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "const_prop"
+              }
+            }
           },
           "next_pc": {
             "direction": "I",
@@ -204,11 +296,35 @@
         "ports": {
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "const_prop"
+              }
+            }
           },
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "stall": {
             "direction": "I"
@@ -354,7 +470,21 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "we": {
             "direction": "I"
@@ -402,11 +532,35 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_LOW",
+                "value_src": "const_prop"
+              }
+            }
           },
           "flush": {
             "direction": "I"
@@ -721,34 +875,6 @@
         "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
         "xci_name": "CPU_rst_clk_wiz_100M_0"
       },
-      "clk_wiz_1": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "xci_name": "CPU_clk_wiz_1_0"
-      },
-      "rst_clk_wiz_1_100M": {
-        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "xci_name": "CPU_rst_clk_wiz_1_100M_0"
-      },
-      "clk_wiz_2": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "xci_name": "CPU_clk_wiz_2_0"
-      },
-      "rst_clk_wiz_2_100M": {
-        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "xci_name": "CPU_rst_clk_wiz_2_100M_0"
-      },
-      "clk_wiz_3": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "xci_name": "CPU_clk_wiz_3_0"
-      },
-      "clk_wiz_4": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "xci_name": "CPU_clk_wiz_4_0"
-      },
-      "rst_clk_wiz_4_100M": {
-        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "xci_name": "CPU_rst_clk_wiz_4_100M_0"
-      },
       "xlslice_0": {
         "vlnv": "xilinx.com:ip:xlslice:1.0",
         "xci_name": "CPU_xlslice_0_0",
@@ -893,6 +1019,27 @@
             "right": "0"
           }
         }
+      },
+      "PC_PLUS_4_0": {
+        "vlnv": "xilinx.com:module_ref:PC_PLUS_4:1.0",
+        "xci_name": "CPU_PC_PLUS_4_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "PC_PLUS_4",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "PC_F": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_plus_4_F": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
       }
     },
     "nets": {
@@ -900,7 +1047,11 @@
         "ports": [
           "clk_wiz/clk_out1",
           "Branch_0/clk",
-          "rst_clk_wiz_100M/slowest_sync_clk"
+          "rst_clk_wiz_100M/slowest_sync_clk",
+          "PC_0/clk",
+          "IF_ID_0/clk",
+          "ID_EX_0/clk",
+          "RegisterFiles_0/clk"
         ]
       },
       "clk_wiz_locked": {
@@ -912,63 +1063,9 @@
       "rst_clk_wiz_100M_peripheral_aresetn": {
         "ports": [
           "rst_clk_wiz_100M/peripheral_aresetn",
-          "Branch_0/rst"
-        ]
-      },
-      "clk_wiz_1_clk_out1": {
-        "ports": [
-          "clk_wiz_1/clk_out1",
-          "PC_0/clk",
-          "rst_clk_wiz_1_100M/slowest_sync_clk"
-        ]
-      },
-      "clk_wiz_1_locked": {
-        "ports": [
-          "clk_wiz_1/locked",
-          "rst_clk_wiz_1_100M/dcm_locked"
-        ]
-      },
-      "rst_clk_wiz_1_100M_peripheral_aresetn": {
-        "ports": [
-          "rst_clk_wiz_1_100M/peripheral_aresetn",
-          "PC_0/rst"
-        ]
-      },
-      "clk_wiz_2_clk_out1": {
-        "ports": [
-          "clk_wiz_2/clk_out1",
-          "IF_ID_0/clk",
-          "rst_clk_wiz_2_100M/slowest_sync_clk"
-        ]
-      },
-      "clk_wiz_2_locked": {
-        "ports": [
-          "clk_wiz_2/locked",
-          "rst_clk_wiz_2_100M/dcm_locked"
-        ]
-      },
-      "rst_clk_wiz_2_100M_peripheral_aresetn": {
-        "ports": [
-          "rst_clk_wiz_2_100M/peripheral_aresetn",
-          "IF_ID_0/rst"
-        ]
-      },
-      "clk_wiz_4_clk_out1": {
-        "ports": [
-          "clk_wiz_4/clk_out1",
-          "ID_EX_0/clk",
-          "rst_clk_wiz_4_100M/slowest_sync_clk"
-        ]
-      },
-      "clk_wiz_4_locked": {
-        "ports": [
-          "clk_wiz_4/locked",
-          "rst_clk_wiz_4_100M/dcm_locked"
-        ]
-      },
-      "rst_clk_wiz_4_100M_peripheral_aresetn": {
-        "ports": [
-          "rst_clk_wiz_4_100M/peripheral_aresetn",
+          "Branch_0/rst",
+          "PC_0/rst",
+          "IF_ID_0/rst",
           "ID_EX_0/rst"
         ]
       },
@@ -977,7 +1074,8 @@
           "PC_0/PC",
           "InstrMem_0/PC",
           "IF_ID_0/PC_F",
-          "Branch_0/PC_F"
+          "Branch_0/PC_F",
+          "PC_PLUS_4_0/PC_F"
         ]
       },
       "InstrMem_0_instr": {
@@ -1098,12 +1196,6 @@
         "ports": [
           "ControlUnit_0/ALUSrc",
           "ID_EX_0/ALUSrc_D"
-        ]
-      },
-      "clk_wiz_3_clk_out1": {
-        "ports": [
-          "clk_wiz_3/clk_out1",
-          "RegisterFiles_0/clk"
         ]
       },
       "RegisterFiles_0_rd1": {
@@ -1296,6 +1388,32 @@
         "ports": [
           "ID_EX_0/PC_plus_4_E",
           "Branch_0/PC_plus_4_E"
+        ]
+      },
+      "PC_PLUS_4_0_PC_plus_4_F": {
+        "ports": [
+          "PC_PLUS_4_0/PC_plus_4_F",
+          "NPC_0/PC_plus_4_F",
+          "IF_ID_0/PC_plus_4_F",
+          "Branch_0/PC_plus_4_F"
+        ]
+      },
+      "reset_rtl_0_1": {
+        "ports": [
+          "reset_rtl_0",
+          "clk_wiz/reset"
+        ]
+      },
+      "clk_100MHz_1": {
+        "ports": [
+          "clk_100MHz",
+          "clk_wiz/clk_in1"
+        ]
+      },
+      "reset_rtl_0_0_1": {
+        "ports": [
+          "reset_rtl_0_0",
+          "rst_clk_wiz_100M/ext_reset_in"
         ]
       }
     }
