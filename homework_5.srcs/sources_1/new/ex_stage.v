@@ -29,14 +29,14 @@ module ex_stage(
     //选择前递后的寄存器值
     always @(*) begin
         case (forward_a_e)
-            2'b10: rs1_forwarded = forward_data_m;
-            2'b01: rs1_forwarded = wb_data_w;
+            2'b01: rs1_forwarded = forward_data_m;
+            2'b10: rs1_forwarded = wb_data_w;
             default: rs1_forwarded = Data1_E;
         endcase
 
         case (forward_b_e)
-            2'b10: rs2_forwarded = forward_data_m;
-            2'b01: rs2_forwarded = wb_data_w;
+            2'b01: rs2_forwarded = forward_data_m;
+            2'b10: rs2_forwarded = wb_data_w;
             default: rs2_forwarded = Data2_E;
         endcase
     end
