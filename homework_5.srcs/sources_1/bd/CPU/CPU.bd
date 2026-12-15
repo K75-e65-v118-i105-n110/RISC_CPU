@@ -29,8 +29,8 @@
       "mux_2_1_0": "",
       "mux_2_1_1": "",
       "PC_PLUS_4_0": "",
-      "ex_stage_0": "",
       "ex_mem_reg_0": "",
+      "ex_stage_0": "",
       "mem_stage_0": "",
       "mem_wb_reg_0": "",
       "wb_stage_0": ""
@@ -915,6 +915,125 @@
           }
         }
       },
+      "ex_mem_reg_0": {
+        "vlnv": "xilinx.com:module_ref:ex_mem_reg:1.0",
+        "xci_name": "CPU_ex_mem_reg_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ex_mem_reg",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "flush": {
+            "direction": "I"
+          },
+          "hold": {
+            "direction": "I"
+          },
+          "PC_E": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "ALUOut_E": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "WriteData_E": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_plus_4_E": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "rd_E": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "RegWrite_E": {
+            "direction": "I"
+          },
+          "JumpWrite_E": {
+            "direction": "I"
+          },
+          "MemtoReg_E": {
+            "direction": "I"
+          },
+          "MemWrite_E": {
+            "direction": "I"
+          },
+          "func3_E": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "fault_code_e": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "pc_m": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "ALUOut_M": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "store_data_m": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_plus_4_M": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "rd_m": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "reg_write_m": {
+            "direction": "O"
+          },
+          "JumpWrite_M": {
+            "direction": "O"
+          },
+          "MemtoReg_M": {
+            "direction": "O"
+          },
+          "mem_write_m": {
+            "direction": "O"
+          },
+          "func3_m": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "fault_code_m": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
       "ex_stage_0": {
         "vlnv": "xilinx.com:module_ref:ex_stage:1.0",
         "xci_name": "CPU_ex_stage_0_0",
@@ -1006,136 +1125,6 @@
             "direction": "O",
             "left": "31",
             "right": "0"
-          },
-          "PC_plus_4_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
-      "ex_mem_reg_0": {
-        "vlnv": "xilinx.com:module_ref:ex_mem_reg:1.0",
-        "xci_name": "CPU_ex_mem_reg_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "ex_mem_reg",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I"
-          },
-          "rst": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "flush": {
-            "direction": "I"
-          },
-          "hold": {
-            "direction": "I"
-          },
-          "valid_e": {
-            "direction": "I"
-          },
-          "PC_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "ALUOut_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "WriteData_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PC_plus_4_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "rd_E": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "RegWrite_E": {
-            "direction": "I"
-          },
-          "JumpWrite_E": {
-            "direction": "I"
-          },
-          "MemtoReg_E": {
-            "direction": "I"
-          },
-          "MemWrite_E": {
-            "direction": "I"
-          },
-          "func3_E": {
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          },
-          "fault_code_e": {
-            "direction": "I",
-            "left": "3",
-            "right": "0"
-          },
-          "valid_m": {
-            "direction": "O"
-          },
-          "pc_m": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "ALUOut_M": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "store_data_m": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "PC_plus_4_M": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "rd_m": {
-            "direction": "O",
-            "left": "4",
-            "right": "0"
-          },
-          "reg_write_m": {
-            "direction": "O"
-          },
-          "JumpWrite_M": {
-            "direction": "O"
-          },
-          "MemtoReg_M": {
-            "direction": "O"
-          },
-          "mem_write_m": {
-            "direction": "O"
-          },
-          "func3_m": {
-            "direction": "O",
-            "left": "2",
-            "right": "0"
-          },
-          "fault_code_m": {
-            "direction": "O",
-            "left": "3",
-            "right": "0"
           }
         }
       },
@@ -1153,9 +1142,6 @@
             "direction": "I"
           },
           "hold_m": {
-            "direction": "I"
-          },
-          "valid_m": {
             "direction": "I"
           },
           "pc_m": {
@@ -1221,9 +1207,6 @@
             "left": "3",
             "right": "0"
           },
-          "mem_out_valid": {
-            "direction": "O"
-          },
           "mem_out_pc": {
             "direction": "O",
             "left": "31",
@@ -1267,9 +1250,6 @@
           "hold": {
             "direction": "I"
           },
-          "valid_m": {
-            "direction": "I"
-          },
           "pc_m": {
             "direction": "I",
             "left": "31",
@@ -1308,9 +1288,6 @@
             "direction": "I",
             "left": "3",
             "right": "0"
-          },
-          "valid_w": {
-            "direction": "O"
           },
           "pc_w": {
             "direction": "O",
@@ -1362,9 +1339,6 @@
           "boundary_crc": "0x0"
         },
         "ports": {
-          "valid_w": {
-            "direction": "I"
-          },
           "reg_write_w": {
             "direction": "I"
           },
@@ -1756,8 +1730,8 @@
         "ports": [
           "ID_EX_0/PC_E",
           "Branch_0/PC_E",
-          "ex_stage_0/PC_E",
-          "ex_mem_reg_0/PC_E"
+          "ex_mem_reg_0/PC_E",
+          "ex_stage_0/PC_E"
         ]
       },
       "ID_EX_0_func3_E": {
