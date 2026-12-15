@@ -9,10 +9,12 @@
 *.ip_user_files/
 *.gen/
 
-# IP cores: the *.xci definition under <proj>.srcs/**/ip/ MUST stay tracked,
-# otherwise a cloned project cannot restore the IP at all. Generated IP
-# products already land in *.gen/ and *.ip_user_files/ (ignored above),
-# so no pattern is needed for the ip/ folder itself.
+# IP cores: only the *.xci definition under <proj>.srcs/**/ip/ is tracked.
+# Everything generated beside it (veo/vho/xml, doc/, hdl/, misc/, sim/,
+# simulation/, synth/ and *_ooc.xdc) is rebuilt by Vivado's
+# "Generate Output Products" and is ignored below.
+*.srcs/sources_1/ip/*/*
+!*.srcs/sources_1/ip/*/*.xci
 
 *.Xil/
 .Xil/
