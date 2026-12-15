@@ -1,14 +1,11 @@
 `timescale 1ns / 1ps
 
-//固定一拍BRAM的后三级。hold只用于全局暂停，不能接Load-Use的stall。
-//kill_e、kill_m分别取消当前EX、MEM指令。普通分支重定向只冲刷前级。
 module cpu_backend(
     input wire clk,
     input wire rst,
     input wire hold,
     input wire kill_e,
     input wire kill_m,
-    input wire valid_e,
     input wire [31:0] PC_E,
     input wire [31:0] Data1_E,
     input wire [31:0] Data2_E,
@@ -25,14 +22,13 @@ module cpu_backend(
     input wire MemWrite_E,
     input wire [2:0] func3_E,
     input wire [3:0] fault_code_e,
+    input wire [31:0] PC_plus_4_E,
     output wire [31:0] Branchd1,
     output wire [31:0] Branchd2,
     output wire [31:0] ALUOut_E,
-    output wire [31:0] PC_plus_4_E,
     output wire [4:0] rd_m,
     output wire RegWrite_M,
     output wire MemtoReg_M,
-    output wire valid_w,
     output wire [31:0] pc_w,
     output wire [3:0] fault_code_w,
     output wire we3,
@@ -43,7 +39,6 @@ module cpu_backend(
     wire block_m;
     wire [31:0] forward_data_m;
     wire [31:0] WriteData_E;
-    wire valid_m;
     wire [31:0] pc_m;
     wire [31:0] ALUOut_M;
     wire [31:0] store_data_m;
@@ -59,7 +54,6 @@ module cpu_backend(
     wire dmem_req_write;
     wire [31:0] dmem_req_wdata;
     wire [3:0] dmem_req_wstrb;
-    wire mem_out_valid;
     wire [31:0] mem_out_pc;
     wire [4:0] mem_out_rd;
     wire mem_out_reg_write;
@@ -74,7 +68,7 @@ module cpu_backend(
     wire [31:0] PC_plus_4_W;
     wire write_w;
 
-    //取消MEM指令时禁止写RAM，暂停时保留当前WB，恢复后只写回一次
+    //取消MEM指令时禁止写RAM，暂停时保留当前WB
     assign block_m = hold || kill_m;
     assign we3 = !rst && !hold && write_w;
 
@@ -99,8 +93,7 @@ module cpu_backend(
         .ALUOut_E          (ALUOut_E),
         .Branchd1          (Branchd1),
         .Branchd2          (Branchd2),
-        .WriteData_E       (WriteData_E),
-        .PC_plus_4_E       (PC_plus_4_E)
+        .WriteData_E       (WriteData_E)
     );
 
     ex_mem_reg u_ex_mem_reg (
@@ -108,7 +101,6 @@ module cpu_backend(
         .rst               (rst),
         .flush             (kill_e && !hold),
         .hold              (hold),
-        .valid_e           (valid_e),
         .PC_E              (PC_E),
         .ALUOut_E          (ALUOut_E),
         .WriteData_E       (WriteData_E),
@@ -120,7 +112,6 @@ module cpu_backend(
         .MemWrite_E        (MemWrite_E),
         .func3_E           (func3_E),
         .fault_code_e      (fault_code_e),
-        .valid_m           (valid_m),
         .pc_m              (pc_m),
         .ALUOut_M          (ALUOut_M),
         .store_data_m      (store_data_m),
@@ -137,7 +128,6 @@ module cpu_backend(
     mem_stage u_mem_stage (
         .rst               (rst),
         .hold_m            (block_m),
-        .valid_m           (valid_m),
         .pc_m              (pc_m),
         .ALUOut_M          (ALUOut_M),
         .store_data_m      (store_data_m),
@@ -153,7 +143,6 @@ module cpu_backend(
         .dmem_req_write    (dmem_req_write),
         .dmem_req_wdata    (dmem_req_wdata),
         .dmem_req_wstrb    (dmem_req_wstrb),
-        .mem_out_valid     (mem_out_valid),
         .mem_out_pc        (mem_out_pc),
         .mem_out_rd        (mem_out_rd),
         .mem_out_reg_write (mem_out_reg_write),
@@ -177,7 +166,6 @@ module cpu_backend(
         .rst               (rst),
         .flush             (kill_m && !hold),
         .hold              (hold),
-        .valid_m           (mem_out_valid),
         .pc_m              (mem_out_pc),
         .rd_m              (mem_out_rd),
         .reg_write_m       (mem_out_reg_write),
@@ -187,7 +175,6 @@ module cpu_backend(
         .func3_m           (func3_m),
         .PC_plus_4_M       (PC_plus_4_M),
         .fault_code_m      (mem_out_fault_code),
-        .valid_w           (valid_w),
         .pc_w              (pc_w),
         .rd_w              (rd_w),
         .reg_write_w       (reg_write_w),
@@ -200,7 +187,6 @@ module cpu_backend(
     );
 
     wb_stage u_wb_stage (
-        .valid_w           (valid_w),
         .reg_write_w       (reg_write_w),
         .rd_w              (rd_w),
         .JumpWrite_W       (JumpWrite_W),
