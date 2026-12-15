@@ -8,7 +8,6 @@ module cpu_backend(
     input wire hold,
     input wire kill_e,
     input wire kill_m,
-    input wire valid_e,
     input wire [31:0] PC_E,
     input wire [31:0] Data1_E,
     input wire [31:0] Data2_E,
@@ -32,7 +31,6 @@ module cpu_backend(
     output wire [4:0] rd_m,
     output wire RegWrite_M,
     output wire MemtoReg_M,
-    output wire valid_w,
     output wire [31:0] pc_w,
     output wire [3:0] fault_code_w,
     output wire we3,
@@ -43,7 +41,6 @@ module cpu_backend(
     wire block_m;
     wire [31:0] forward_data_m;
     wire [31:0] WriteData_E;
-    wire valid_m;
     wire [31:0] pc_m;
     wire [31:0] ALUOut_M;
     wire [31:0] store_data_m;
@@ -59,7 +56,6 @@ module cpu_backend(
     wire dmem_req_write;
     wire [31:0] dmem_req_wdata;
     wire [3:0] dmem_req_wstrb;
-    wire mem_out_valid;
     wire [31:0] mem_out_pc;
     wire [4:0] mem_out_rd;
     wire mem_out_reg_write;
@@ -108,7 +104,6 @@ module cpu_backend(
         .rst               (rst),
         .flush             (kill_e && !hold),
         .hold              (hold),
-        .valid_e           (valid_e),
         .PC_E              (PC_E),
         .ALUOut_E          (ALUOut_E),
         .WriteData_E       (WriteData_E),
@@ -120,7 +115,6 @@ module cpu_backend(
         .MemWrite_E        (MemWrite_E),
         .func3_E           (func3_E),
         .fault_code_e      (fault_code_e),
-        .valid_m           (valid_m),
         .pc_m              (pc_m),
         .ALUOut_M          (ALUOut_M),
         .store_data_m      (store_data_m),
@@ -137,7 +131,6 @@ module cpu_backend(
     mem_stage u_mem_stage (
         .rst               (rst),
         .hold_m            (block_m),
-        .valid_m           (valid_m),
         .pc_m              (pc_m),
         .ALUOut_M          (ALUOut_M),
         .store_data_m      (store_data_m),
@@ -153,7 +146,6 @@ module cpu_backend(
         .dmem_req_write    (dmem_req_write),
         .dmem_req_wdata    (dmem_req_wdata),
         .dmem_req_wstrb    (dmem_req_wstrb),
-        .mem_out_valid     (mem_out_valid),
         .mem_out_pc        (mem_out_pc),
         .mem_out_rd        (mem_out_rd),
         .mem_out_reg_write (mem_out_reg_write),
@@ -177,7 +169,6 @@ module cpu_backend(
         .rst               (rst),
         .flush             (kill_m && !hold),
         .hold              (hold),
-        .valid_m           (mem_out_valid),
         .pc_m              (mem_out_pc),
         .rd_m              (mem_out_rd),
         .reg_write_m       (mem_out_reg_write),
@@ -187,7 +178,6 @@ module cpu_backend(
         .func3_m           (func3_m),
         .PC_plus_4_M       (PC_plus_4_M),
         .fault_code_m      (mem_out_fault_code),
-        .valid_w           (valid_w),
         .pc_w              (pc_w),
         .rd_w              (rd_w),
         .reg_write_w       (reg_write_w),
@@ -200,7 +190,6 @@ module cpu_backend(
     );
 
     wb_stage u_wb_stage (
-        .valid_w           (valid_w),
         .reg_write_w       (reg_write_w),
         .rd_w              (rd_w),
         .JumpWrite_W       (JumpWrite_W),
