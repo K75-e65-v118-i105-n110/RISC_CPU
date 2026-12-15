@@ -1,7 +1,6 @@
 `timescale 1ns / 1ps
 
 module wb_stage(
-    input wire valid_w,
     input wire reg_write_w,
     input wire [4:0] rd_w,
     input wire JumpWrite_W,
@@ -34,7 +33,7 @@ module wb_stage(
     assign wd3 = JumpWrite_W ? PC_plus_4_W : result_w;
 
     //有效且没有报错的指令才能写入非零寄存器
-    assign we3 = valid_w && reg_write_w && (rd_w != 5'd0) && (fault_code_w == `FAULT_NONE);
+    assign we3 = reg_write_w && (rd_w != 5'd0) && (fault_code_w == `FAULT_NONE);
     assign a3 = rd_w;
 
 endmodule

@@ -17,8 +17,7 @@ module ex_stage(
     output wire [31:0] ALUOut_E,
     output wire [31:0] Branchd1,
     output wire [31:0] Branchd2,
-    output wire [31:0] WriteData_E,
-    output wire [31:0] PC_plus_4_E
+    output wire [31:0] WriteData_E
     );
 
     `include "defs.vh"
@@ -64,8 +63,6 @@ module ex_stage(
     //将前递后的寄存器值送入分支比较模块
     assign Branchd1 = rs1_forwarded;
     assign Branchd2 = rs2_forwarded;
-
-    assign PC_plus_4_E = PC_E + 32'd4;
     assign WriteData_E = rs2_forwarded;
 
 endmodule

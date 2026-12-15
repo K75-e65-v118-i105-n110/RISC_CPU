@@ -3,7 +3,6 @@
 module mem_stage(
     input wire rst,
     input wire hold_m,
-    input wire valid_m,
     input wire [31:0] pc_m,
     input wire [31:0] ALUOut_M,
     input wire [31:0] store_data_m,
@@ -20,7 +19,6 @@ module mem_stage(
     output wire dmem_req_write,
     output wire [31:0] dmem_req_wdata,
     output wire [3:0] dmem_req_wstrb,
-    output wire mem_out_valid,
     output wire [31:0] mem_out_pc,
     output wire [4:0] mem_out_rd,
     output wire mem_out_reg_write,
@@ -56,7 +54,7 @@ module mem_stage(
     );
 
     //暂停时禁止发起新访问，BRAM的输出和MEM/WB同时保持
-    assign needs_request = valid_m && (MemtoReg_M || mem_write_m);
+    assign needs_request = MemtoReg_M || mem_write_m;
     assign dmem_req_addr = {ALUOut_M[31:2], 2'b00};
     assign dmem_req_valid = !rst && !hold_m && needs_request && (mem_out_fault_code == `FAULT_NONE);
     assign dmem_req_write = mem_write_m;
@@ -71,12 +69,9 @@ module mem_stage(
     );
 
     //原始地址的对齐异常优先于RAM越界
-    assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE))
-                              ? `FAULT_DATA_ACCESS : pre_access_fault;
-    assign mem_out_valid = !rst && valid_m;
+    assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE)) ? `FAULT_DATA_ACCESS : pre_access_fault;
     assign mem_out_pc = pc_m;
     assign mem_out_rd = rd_m;
-    assign mem_out_reg_write = mem_out_valid && reg_write_m && !mem_write_m
-                             && (mem_out_fault_code == `FAULT_NONE);
+    assign mem_out_reg_write = !rst && reg_write_m && !mem_write_m && (mem_out_fault_code == `FAULT_NONE);
 
 endmodule
