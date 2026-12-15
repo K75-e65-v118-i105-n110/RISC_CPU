@@ -1,7 +1,5 @@
 `timescale 1ns / 1ps
 
-//固定一拍BRAM的后三级。hold只用于全局暂停，不能接Load-Use的stall。
-//kill_e、kill_m分别取消当前EX、MEM指令。普通分支重定向只冲刷前级。
 module cpu_backend(
     input wire clk,
     input wire rst,
@@ -70,7 +68,7 @@ module cpu_backend(
     wire [31:0] PC_plus_4_W;
     wire write_w;
 
-    //取消MEM指令时禁止写RAM，暂停时保留当前WB，恢复后只写回一次
+    //取消MEM指令时禁止写RAM，暂停时保留当前WB
     assign block_m = hold || kill_m;
     assign we3 = !rst && !hold && write_w;
 

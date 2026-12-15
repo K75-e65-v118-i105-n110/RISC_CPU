@@ -69,11 +69,9 @@ module mem_stage(
     );
 
     //原始地址的对齐异常优先于RAM越界
-    assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE))
-                              ? `FAULT_DATA_ACCESS : pre_access_fault;
+    assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE)) ? `FAULT_DATA_ACCESS : pre_access_fault;
     assign mem_out_pc = pc_m;
     assign mem_out_rd = rd_m;
-    assign mem_out_reg_write = !rst && reg_write_m && !mem_write_m
-                             && (mem_out_fault_code == `FAULT_NONE);
+    assign mem_out_reg_write = !rst && reg_write_m && !mem_write_m && (mem_out_fault_code == `FAULT_NONE);
 
 endmodule
