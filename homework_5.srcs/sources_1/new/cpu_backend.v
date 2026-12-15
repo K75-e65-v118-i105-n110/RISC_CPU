@@ -196,6 +196,7 @@ module cpu_backend(
         .dmem_rsp_rdata    (dmem_rsp_rdata),
         .PC_plus_4_W       (PC_plus_4_W),
         .fault_code_w      (fault_code_w),
+        .rst               (rst),
         .we3               (write_w),
         .a3                (a3),
         .wd3               (wd3)

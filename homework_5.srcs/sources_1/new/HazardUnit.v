@@ -33,7 +33,6 @@ module HazardUnit(
     input RegWrite_M,
     input RegWrite_W,
     input [4:0] rd_W,
-    output flush_F,
     output flush_D,
     output flush_E,
     output stall,
