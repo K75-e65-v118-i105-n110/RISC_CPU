@@ -24,10 +24,10 @@ module cpu_backend(
     input wire MemWrite_E,
     input wire [2:0] func3_E,
     input wire [3:0] fault_code_e,
+    input wire [31:0] PC_plus_4_E,
     output wire [31:0] Branchd1,
     output wire [31:0] Branchd2,
     output wire [31:0] ALUOut_E,
-    output wire [31:0] PC_plus_4_E,
     output wire [4:0] rd_m,
     output wire RegWrite_M,
     output wire MemtoReg_M,
@@ -95,8 +95,7 @@ module cpu_backend(
         .ALUOut_E          (ALUOut_E),
         .Branchd1          (Branchd1),
         .Branchd2          (Branchd2),
-        .WriteData_E       (WriteData_E),
-        .PC_plus_4_E       (PC_plus_4_E)
+        .WriteData_E       (WriteData_E)
     );
 
     ex_mem_reg u_ex_mem_reg (
