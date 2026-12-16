@@ -12,8 +12,6 @@ module ex_stage(
     input wire [31:0] wb_data_w,
     input wire [31:0] Imm_E,
     input wire [3:0] ALUctl_E,
-    output reg [31:0] SrcA_E,
-    output wire [31:0] SrcB_E,
     output wire [31:0] ALUOut_E,
     output wire [31:0] Branchd1,
     output wire [31:0] Branchd2,
@@ -24,6 +22,8 @@ module ex_stage(
 
     reg [31:0] rs1_forwarded;
     reg [31:0] rs2_forwarded;
+    reg [31:0] SrcA_E;
+    wire [31:0] SrcB_E;
 
     //选择前递后的寄存器值
     always @(*) begin
