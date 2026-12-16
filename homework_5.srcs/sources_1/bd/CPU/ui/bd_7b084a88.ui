@@ -2,149 +2,149 @@
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0.19  2019-03-26 bk=1.5019 VDI=41 GEI=35 GUI=JA:9.0 non-TLS
 #  -string -flagsOSRD
-preplace port reset_rtl_0 -pg 1 -lvl 0 -x -1790 -y -660 -defaultsOSRD
-preplace port clk_100MHz -pg 1 -lvl 0 -x -1790 -y -640 -defaultsOSRD
-preplace port reset_rtl_0_0 -pg 1 -lvl 0 -x -1790 -y 30 -defaultsOSRD
-preplace inst PC_0 -pg 1 -lvl 2 -x -1140 -y 500 -defaultsOSRD
-preplace inst InstrMem_0 -pg 1 -lvl 3 -x -790 -y 470 -defaultsOSRD
-preplace inst ID_EX_0 -pg 1 -lvl 8 -x 2020 -y 710 -defaultsOSRD
-preplace inst NPC_0 -pg 1 -lvl 1 -x -1500 -y 540 -defaultsOSRD
-preplace inst clk_wiz -pg 1 -lvl 6 -x 730 -y -650 -defaultsOSRD
-preplace inst rst_clk_wiz_100M -pg 1 -lvl 6 -x 730 -y 50 -defaultsOSRD
-preplace inst xlslice_0 -pg 1 -lvl 5 -x 0 -y 400 -defaultsOSRD
-preplace inst xlslice_1 -pg 1 -lvl 5 -x 0 -y 800 -defaultsOSRD
-preplace inst xlslice_2 -pg 1 -lvl 5 -x 0 -y 700 -defaultsOSRD
-preplace inst xlslice_3 -pg 1 -lvl 5 -x 0 -y 600 -defaultsOSRD
-preplace inst xlslice_4 -pg 1 -lvl 5 -x 0 -y 300 -defaultsOSRD
-preplace inst xlslice_5 -pg 1 -lvl 5 -x 0 -y 500 -defaultsOSRD
-preplace inst mux_2_1_0 -pg 1 -lvl 7 -x 1490 -y 470 -defaultsOSRD
-preplace inst mux_2_1_1 -pg 1 -lvl 7 -x 1490 -y 650 -defaultsOSRD
-preplace inst ex_mem_reg_0 -pg 1 -lvl 10 -x 2990 -y 750 -defaultsOSRD
-preplace inst mem_stage_0 -pg 1 -lvl 11 -x 3490 -y 790 -defaultsOSRD
-preplace inst ram_adapter_0 -pg 1 -lvl 12 -x 4010 -y 410 -defaultsOSRD
-preplace inst mux_2_1_2 -pg 1 -lvl 11 -x 3490 -y 1230 -defaultsOSRD
-preplace inst xlconstant_0 -pg 1 -lvl 10 -x 2990 -y 1380 -defaultsOSRD
-preplace inst xlconstant_1 -pg 1 -lvl 10 -x 2990 -y 1280 -defaultsOSRD
-preplace inst Branch_0 -pg 1 -lvl 6 -x 730 -y -340 -defaultsOSRD -resize 755 334
-preplace inst IF_ID_0 -pg 1 -lvl 4 -x -370 -y 740 -defaultsOSRD
-preplace inst ControlUnit_0 -pg 1 -lvl 6 -x 730 -y 290 -defaultsOSRD
-preplace inst RegisterFiles_0 -pg 1 -lvl 6 -x 730 -y 570 -defaultsOSRD
-preplace inst HazardUnit_0 -pg 1 -lvl 6 -x 730 -y 1410 -defaultsOSRD -resize 260 296
-preplace inst PC_PLUS_4_0 -pg 1 -lvl 2 -x -1140 -y 770 -defaultsOSRD
-preplace inst wb_stage_0 -pg 1 -lvl 13 -x 4410 -y 790 -defaultsOSRD
-preplace inst mem_wb_reg_0 -pg 1 -lvl 12 -x 4010 -y 790 -defaultsOSRD
-preplace inst ImmGen_0 -pg 1 -lvl 6 -x 730 -y 750 -defaultsOSRD
-preplace inst ex_stage_0 -pg 1 -lvl 9 -x 2530 -y 710 -defaultsOSRD
-preplace netloc clk_wiz_clk_out1 1 1 11 -1330 610 N 610 -610 600 -170 910 110 -530 1160 -530 1830 400 2310 500 2790 510 N 510 3790
-preplace netloc clk_wiz_locked 1 5 2 250 -580 1150
-preplace netloc rst_clk_wiz_100M_peripheral_aresetn 1 1 12 -1310 600 N 600 -620 -50 N -50 120 -50 1260 90 1820 330 N 330 2800 540 3290 550 3750 960 4220
-preplace netloc PC_0_PC 1 1 5 -1310 630 -990 410 -660 -468 N -468 N
-preplace netloc InstrMem_0_instr 1 3 3 -650 -436 N -436 N
-preplace netloc NPC_0_next_pc 1 1 1 -1350 460n
-preplace netloc IF_ID_0_instr_D 1 4 2 -140 860 100
-preplace netloc xlslice_4_Dout 1 5 1 100 270n
-preplace netloc xlslice_0_Dout 1 5 3 170 820 N 820 N
-preplace netloc xlslice_5_Dout 1 5 1 120 310n
-preplace netloc xlslice_3_Dout 1 5 3 150 880 N 880 1640
-preplace netloc xlslice_2_Dout 1 5 3 160 920 N 920 N
-preplace netloc ControlUnit_0_PCSel 1 6 2 N 200 1810
-preplace netloc ControlUnit_0_JumpWrite 1 6 2 N 220 1800
-preplace netloc ControlUnit_0_RegWrite 1 6 2 N 240 1790
-preplace netloc ControlUnit_0_MemtoReg 1 6 2 N 260 1750
-preplace netloc ControlUnit_0_MemWrite 1 6 2 N 280 1710
-preplace netloc ControlUnit_0_Branch 1 6 2 N 300 1780
-preplace netloc ControlUnit_0_Jal 1 6 2 N 320 1770
-preplace netloc ControlUnit_0_Jalr 1 6 2 1180 330 1760
-preplace netloc ControlUnit_0_ALUctl 1 6 2 1130 730 1820
-preplace netloc ControlUnit_0_ALUSrc 1 6 2 N 380 1680
-preplace netloc RegisterFiles_0_rd1 1 6 1 1220 450n
-preplace netloc RegisterFiles_0_rd2 1 6 1 1250 580n
-preplace netloc mux_2_1_1_data_seled 1 7 1 1660 650n
-preplace netloc mux_2_1_0_data_seled 1 7 1 1670 470n
-preplace netloc IF_ID_0_PC_D 1 4 4 -150 890 N 890 N 890 1820
-preplace netloc xlslice_1_Dout 1 5 3 120 860 N 860 N
-preplace netloc IF_ID_0_PredTarget_D 1 4 4 -160 870 N 870 1310 740 N
-preplace netloc IF_ID_0_PredTaken_D 1 4 4 -190 900 N 900 N 900 1630
-preplace netloc IF_ID_0_PC_plus_4_D 1 4 4 -200 950 N 950 1310 940 N
-preplace netloc ImmGen_0_Imm 1 6 2 N 750 1650
-preplace netloc Branch_0_PredTarget_F 1 0 7 -1750 830 NJ 830 NJ 830 -630J 920 NJ 920 120J 910 1170
-preplace netloc Branch_0_RedirectPC 1 0 7 -1770 930 NJ 930 NJ 930 NJ 930 NJ 930 NJ 930 1160
-preplace netloc Branch_0_Redirect 1 0 7 -1730 640 -1340J 620 -980J 590 NJ 590 -180J 960 100J 960 1150
-preplace netloc Branch_0_Predtaken_F 1 0 7 -1740 840 NJ 840 NJ 840 -620J 880 NJ 880 140J 850 1140
-preplace netloc ID_EX_0_MentoReg_E 1 5 5 250 1020 N 1020 N 1020 2240 870 2780
-preplace netloc ID_EX_0_rd_E 1 5 5 260 1040 N 1040 N 1040 2230 880 2770
-preplace netloc ID_EX_0_rs1_E 1 5 4 300 1050 NJ 1050 NJ 1050 2200
-preplace netloc ID_EX_0_rs2_E 1 5 4 310 1060 NJ 1060 NJ 1060 2190
-preplace netloc HazardUnit_0_flush_D 1 3 4 -610 970 NJ 970 NJ 970 1130
-preplace netloc HazardUnit_0_flush_E 1 6 2 1290 550 1700J
-preplace netloc HazardUnit_0_stall 1 1 6 -1320 700 N 700 -670 940 NJ 940 130J 940 1140
-preplace netloc HazardUnit_0_forwardA_D 1 6 1 1300 490n
-preplace netloc HazardUnit_0_forwardB_D 1 6 1 1320 670n
-preplace netloc ID_EX_0_Jalr_E 1 5 4 230 680 1270J 560 1690J 410 2190
-preplace netloc ID_EX_0_Jal_E 1 5 4 260 450 1190J 360 NJ 360 2210
-preplace netloc ID_EX_0_Branch_E 1 5 4 310 440 1180J 350 NJ 350 2220
-preplace netloc ID_EX_0_PredTarget_E 1 5 4 280 690 1280J 570 1740J 420 2200
-preplace netloc ID_EX_0_PredTaken_E 1 5 4 270 1000 NJ 1000 NJ 1000 2210
-preplace netloc ID_EX_0_PC_E 1 5 5 220 460 1210J 370 NJ 370 2250 510 2770
-preplace netloc ID_EX_0_func3_E 1 5 5 290 1010 NJ 1010 NJ 1010 2220 890 2800
-preplace netloc ID_EX_0_PC_plus_4_E 1 5 5 300 1030 NJ 1030 NJ 1030 2290 900 2790
-preplace netloc PC_PLUS_4_0_PC_plus_4_F 1 0 6 -1760 710 NJ 710 -980 710 -640 -228 N -228 N
-preplace netloc reset_rtl_0_1 1 0 6 NJ -660 NJ -660 NJ -660 NJ -660 NJ -660 NJ
-preplace netloc clk_100MHz_1 1 0 6 NJ -640 NJ -640 NJ -640 NJ -640 NJ -640 NJ
-preplace netloc reset_rtl_0_0_1 1 0 6 NJ 30 NJ 30 NJ 30 NJ 30 NJ 30 NJ
-preplace netloc ID_EX_0_PCSel_E 1 8 1 2310 570n
-preplace netloc ID_EX_0_ALUctl_E 1 8 1 2190 670n
-preplace netloc ID_EX_0_ALUSrc_E 1 8 1 2270 630n
-preplace netloc ID_EX_0_Data1_E 1 8 1 2280 650n
-preplace netloc ID_EX_0_Data2_E 1 8 1 2290 690n
-preplace netloc ID_EX_0_MenWrite_E 1 8 2 2260J 550 2730
-preplace netloc ID_EX_0_RegWrite_E 1 8 2 2230J 530 2760
-preplace netloc ID_EX_0_JumpWrite_E 1 8 2 2240J 540 2750
-preplace netloc HazardUnit_0_forwardA_E 1 6 3 1230 310 NJ 310 2330J
-preplace netloc HazardUnit_0_forwardB_E 1 6 3 1260J 340 NJ 340 2320
-preplace netloc ID_EX_0_Imm_E 1 8 1 2330 790n
-preplace netloc ex_stage_0_WriteData_E 1 9 1 2740 730n
-preplace netloc ex_stage_0_Branchd1 1 5 5 200 1100 NJ 1100 NJ 1100 NJ 1100 2710
-preplace netloc ex_stage_0_Branchd2 1 5 5 210 1110 NJ 1110 NJ 1110 NJ 1110 2700
-preplace netloc ex_stage_0_ALUOut_E 1 5 5 240 1090 N 1090 N 1090 2330 1070 2720
-preplace netloc ex_mem_reg_0_ALUOut_M 1 10 2 3260 980 3780
-preplace netloc ex_mem_reg_0_pc_m 1 10 1 3280 650n
-preplace netloc ex_mem_reg_0_store_data_m 1 10 1 3270 690n
-preplace netloc ex_mem_reg_0_rd_m 1 5 6 290 1080 N 1080 N 1080 N 1080 N 1080 3210
-preplace netloc ex_mem_reg_0_reg_write_m 1 10 1 3250 750n
-preplace netloc ex_mem_reg_0_MemtoReg_M 1 5 7 270 1070 N 1070 N 1070 2260 1060 N 1060 3170 970 3770
-preplace netloc ex_mem_reg_0_mem_write_m 1 10 1 3220 810n
-preplace netloc ex_mem_reg_0_func3_m 1 10 2 3190 960 3710
-preplace netloc ex_mem_reg_0_fault_code_m 1 10 1 3180 850n
-preplace netloc mem_stage_0_dmem_req_valid 1 11 1 3690 390n
-preplace netloc mem_stage_0_dmem_req_addr 1 11 1 3700 410n
-preplace netloc mem_stage_0_dmem_req_write 1 11 1 3710 430n
-preplace netloc mem_stage_0_dmem_req_wdata 1 11 1 3720 450n
-preplace netloc mem_stage_0_dmem_req_wstrb 1 11 1 3730 470n
-preplace netloc ram_adapter_0_addr_error_m 1 10 3 3300 540 NJ 540 4200
-preplace netloc ram_adapter_0_dmem_rsp_rdata 1 12 1 4250 420n
-preplace netloc mem_wb_reg_0_fault_code_w 1 12 1 N 860
-preplace netloc mem_wb_reg_0_PC_plus_4_W 1 12 1 N 840
-preplace netloc mem_wb_reg_0_func3_W 1 12 1 4240 800n
-preplace netloc mem_wb_reg_0_ALUOut_W 1 12 1 4230 780n
-preplace netloc mem_wb_reg_0_MemtoReg_W 1 12 1 4220 760n
-preplace netloc mem_wb_reg_0_JumpWrite_W 1 12 1 4210 740n
-preplace netloc mem_wb_reg_0_reg_write_w 1 12 1 4200 700n
-preplace netloc mem_wb_reg_0_rd_w 1 12 1 N 720
-preplace netloc mem_stage_0_mem_out_pc 1 11 1 N 810
-preplace netloc mem_stage_0_mem_out_rd 1 11 1 3740 760n
-preplace netloc mem_stage_0_mem_out_reg_write 1 5 7 280 1120 N 1120 N 1120 N 1120 N 1120 N 1120 3790
-preplace netloc mem_stage_0_mem_out_fault_code 1 11 1 3720 870n
-preplace netloc ex_mem_reg_0_JumpWrite_M 1 10 2 3200 1010 3800J
-preplace netloc ex_mem_reg_0_PC_plus_4_M 1 10 2 3230J 1000 3810
-preplace netloc wb_stage_0_we3 1 5 9 180 840 NJ 840 1730J 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 4560
-preplace netloc wb_stage_0_a3 1 5 9 190 830 1200J 290 1720J 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 4580
-preplace netloc wb_stage_0_wd3 1 5 9 310 810 1240J 390 NJ 390 2300J 490 NJ 490 NJ 490 3760J 530 NJ 530 4570
-preplace netloc mux_2_1_2_data_seled 1 8 4 2340 520 NJ 520 NJ 520 3680
-preplace netloc xlconstant_0_dout 1 9 3 2810 550 3240 990 3760
-preplace netloc xlconstant_1_dout 1 9 2 2810 950 3160
-levelinfo -pg 1 -1790 -1500 -1140 -790 -370 0 730 1490 2020 2530 2990 3490 4010 4410 4950
-pagesize -pg 1 -db -bbox -sgen -1930 -1420 4950 1980
+preplace port reset_rtl_0 -pg 1 -lvl 0 -x -2550 -y -400 -defaultsOSRD
+preplace port clk_100MHz -pg 1 -lvl 0 -x -2550 -y -380 -defaultsOSRD
+preplace port reset_rtl_0_0 -pg 1 -lvl 0 -x -2550 -y 30 -defaultsOSRD
+preplace inst PC_0 -pg 1 -lvl 2 -x -2000 -y 500 -defaultsOSRD
+preplace inst InstrMem_0 -pg 1 -lvl 3 -x -1720 -y 470 -defaultsOSRD
+preplace inst ID_EX_0 -pg 1 -lvl 8 -x 710 -y 750 -defaultsOSRD
+preplace inst NPC_0 -pg 1 -lvl 1 -x -2340 -y 540 -defaultsOSRD
+preplace inst clk_wiz -pg 1 -lvl 6 -x -490 -y -390 -defaultsOSRD
+preplace inst rst_clk_wiz_100M -pg 1 -lvl 6 -x -490 -y 150 -defaultsOSRD
+preplace inst xlslice_0 -pg 1 -lvl 5 -x -1040 -y 400 -defaultsOSRD
+preplace inst xlslice_1 -pg 1 -lvl 5 -x -1040 -y 800 -defaultsOSRD
+preplace inst xlslice_2 -pg 1 -lvl 5 -x -1040 -y 700 -defaultsOSRD
+preplace inst xlslice_3 -pg 1 -lvl 5 -x -1040 -y 600 -defaultsOSRD
+preplace inst xlslice_4 -pg 1 -lvl 5 -x -1040 -y 300 -defaultsOSRD
+preplace inst xlslice_5 -pg 1 -lvl 5 -x -1040 -y 500 -defaultsOSRD
+preplace inst mux_2_1_0 -pg 1 -lvl 7 -x 200 -y 360 -defaultsOSRD
+preplace inst mux_2_1_1 -pg 1 -lvl 7 -x 200 -y 630 -defaultsOSRD
+preplace inst ex_mem_reg_0 -pg 1 -lvl 10 -x 1680 -y 710 -defaultsOSRD
+preplace inst mem_stage_0 -pg 1 -lvl 11 -x 2160 -y 660 -defaultsOSRD
+preplace inst ram_adapter_0 -pg 1 -lvl 12 -x 2660 -y 580 -defaultsOSRD
+preplace inst mux_2_1_2 -pg 1 -lvl 13 -x 3110 -y 870 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 10 -x 1680 -y 1050 -defaultsOSRD
+preplace inst xlconstant_1 -pg 1 -lvl 10 -x 1680 -y 950 -defaultsOSRD
+preplace inst Branch_0 -pg 1 -lvl 6 -x -490 -y -130 -defaultsOSRD -resize 380 344
+preplace inst IF_ID_0 -pg 1 -lvl 4 -x -1370 -y 740 -defaultsOSRD
+preplace inst ControlUnit_0 -pg 1 -lvl 6 -x -490 -y 380 -defaultsOSRD
+preplace inst RegisterFiles_0 -pg 1 -lvl 6 -x -490 -y 690 -defaultsOSRD
+preplace inst HazardUnit_0 -pg 1 -lvl 6 -x -490 -y 1150 -defaultsOSRD -resize 260 296
+preplace inst PC_PLUS_4_0 -pg 1 -lvl 2 -x -2000 -y 770 -defaultsOSRD
+preplace inst wb_stage_0 -pg 1 -lvl 13 -x 3110 -y 640 -defaultsOSRD
+preplace inst mem_wb_reg_0 -pg 1 -lvl 12 -x 2660 -y 950 -defaultsOSRD
+preplace inst ImmGen_0 -pg 1 -lvl 6 -x -490 -y 870 -defaultsOSRD
+preplace inst ex_stage_0 -pg 1 -lvl 9 -x 1240 -y 740 -defaultsOSRD
+preplace netloc clk_wiz_clk_out1 1 1 11 -2170 610 N 610 -1540 600 -1150 860 -940 -470 -270 -400 460 380 1060 440 1500 440 N 440 2440
+preplace netloc clk_wiz_locked 1 5 2 -790 -460 -280
+preplace netloc rst_clk_wiz_100M_peripheral_aresetn 1 1 12 -2150 600 N 600 -1550 -198 N -198 -900 -320 -80 190 450 400 1050 470 1490 480 1920 480 2430 730 N
+preplace netloc PC_0_PC 1 1 5 -2150 630 -1850 410 -1590 -263 N -263 N
+preplace netloc InstrMem_0_instr 1 3 3 -1580 -231 N -231 N
+preplace netloc NPC_0_next_pc 1 1 1 -2190 460n
+preplace netloc IF_ID_0_instr_D 1 4 2 -1140 870 N
+preplace netloc xlslice_4_Dout 1 5 1 -890 300n
+preplace netloc xlslice_0_Dout 1 5 3 -930 580 -230 860 N
+preplace netloc xlslice_5_Dout 1 5 1 -920 400n
+preplace netloc xlslice_3_Dout 1 5 3 -920 960 -80 940 N
+preplace netloc xlslice_2_Dout 1 5 3 -910 1380 -20 960 N
+preplace netloc ControlUnit_0_PCSel 1 6 2 -80 520 370
+preplace netloc ControlUnit_0_JumpWrite 1 6 2 -90 510 380
+preplace netloc ControlUnit_0_RegWrite 1 6 2 -240 280 410
+preplace netloc ControlUnit_0_MemtoReg 1 6 2 -130 710 460
+preplace netloc ControlUnit_0_MemWrite 1 6 2 -150 720 N
+preplace netloc ControlUnit_0_Branch 1 6 2 -100 490 430
+preplace netloc ControlUnit_0_Jal 1 6 2 -110 500 420
+preplace netloc ControlUnit_0_Jalr 1 6 2 -170 540 400
+preplace netloc ControlUnit_0_ALUctl 1 6 2 -200 740 N
+preplace netloc ControlUnit_0_ALUSrc 1 6 2 -220 760 N
+preplace netloc RegisterFiles_0_rd1 1 6 1 -240 340n
+preplace netloc RegisterFiles_0_rd2 1 6 1 -210 610n
+preplace netloc mux_2_1_1_data_seled 1 7 1 360 630n
+preplace netloc mux_2_1_0_data_seled 1 7 1 390 360n
+preplace netloc IF_ID_0_PC_D 1 4 4 -1170 930 N 930 -160 880 N
+preplace netloc xlslice_1_Dout 1 5 3 -930 1330 -60 900 N
+preplace netloc IF_ID_0_PredTarget_D 1 4 4 -1180 940 N 940 -170 780 N
+preplace netloc IF_ID_0_PredTaken_D 1 4 4 -1190 970 N 970 -150 800 N
+preplace netloc IF_ID_0_PC_plus_4_D 1 4 4 -1200 980 N 980 N 980 N
+preplace netloc ImmGen_0_Imm 1 6 2 N 870 340
+preplace netloc Branch_0_PredTarget_F 1 0 7 -2510 830 NJ 830 NJ 830 -1560J 880 NJ 880 -880J 800 -260
+preplace netloc Branch_0_RedirectPC 1 0 7 -2530 1470 NJ 1470 NJ 1470 NJ 1470 NJ 1470 NJ 1470 -250
+preplace netloc Branch_0_Redirect 1 0 7 -2490 640 -2180J 620 -1840J 590 NJ 590 -1160J 900 -870J 570 -270
+preplace netloc Branch_0_Predtaken_F 1 0 7 -2500 840 NJ 840 NJ 840 -1550J 890 NJ 890 -890J 560 -280
+preplace netloc ID_EX_0_MentoReg_E 1 5 5 -720 1340 -140 460 370 430 960 540 1470
+preplace netloc ID_EX_0_rd_E 1 5 5 -730 1350 -30 1080 N 1080 950 900 1480
+preplace netloc ID_EX_0_rs1_E 1 5 4 -800 1520 NJ 1520 N 1520 910
+preplace netloc ID_EX_0_rs2_E 1 5 4 -760 1410 NJ 1410 N 1410 880
+preplace netloc HazardUnit_0_flush_D 1 3 4 -1540 1480 NJ 1480 NJ 1480 -270
+preplace netloc HazardUnit_0_flush_E 1 6 2 N 1110 450
+preplace netloc HazardUnit_0_stall 1 1 6 -2160 700 N 700 -1600 910 NJ 910 -900J 1390 -280
+preplace netloc HazardUnit_0_forwardA_D 1 6 1 -190 380n
+preplace netloc HazardUnit_0_forwardB_D 1 6 1 -90 650n
+preplace netloc ID_EX_0_Jalr_E 1 5 4 -860 1500 N 1500 N 1500 940
+preplace netloc ID_EX_0_Jal_E 1 5 4 -850 1490 N 1490 N 1490 930
+preplace netloc ID_EX_0_Branch_E 1 5 4 -830 1440 N 1440 N 1440 900
+preplace netloc ID_EX_0_PredTarget_E 1 5 4 -820 1450 N 1450 N 1450 890
+preplace netloc ID_EX_0_PredTaken_E 1 5 4 -840 1510 N 1510 N 1510 920
+preplace netloc ID_EX_0_PC_E 1 5 5 -800 550 N 550 440 460 970 550 1480
+preplace netloc ID_EX_0_func3_E 1 5 5 -770 950 N 950 340 1050 960 910 1500
+preplace netloc ID_EX_0_PC_plus_4_E 1 5 5 -760 810 N 810 350 1040 980 920 1490
+preplace netloc PC_PLUS_4_0_PC_plus_4_F 1 0 6 -2520 710 NJ 710 -1840 710 -1570 -13 N -13 N
+preplace netloc reset_rtl_0_1 1 0 6 NJ -400 NJ -400 NJ -400 NJ -400 NJ -400 NJ
+preplace netloc clk_100MHz_1 1 0 6 NJ -380 NJ -380 NJ -380 NJ -380 NJ -380 NJ
+preplace netloc reset_rtl_0_0_1 1 0 6 NJ 30 NJ 30 NJ 30 NJ 30 NJ 30 -890J
+preplace netloc ID_EX_0_PCSel_E 1 8 1 1010 610n
+preplace netloc ID_EX_0_ALUctl_E 1 8 1 990 710n
+preplace netloc ID_EX_0_ALUSrc_E 1 8 1 1010 660n
+preplace netloc ID_EX_0_Data1_E 1 8 1 1020 680n
+preplace netloc ID_EX_0_Data2_E 1 8 1 1030 720n
+preplace netloc ID_EX_0_MenWrite_E 1 8 2 1000 580 1430
+preplace netloc ID_EX_0_RegWrite_E 1 8 2 980 560 1460
+preplace netloc ID_EX_0_JumpWrite_E 1 8 2 990 570 1450
+preplace netloc HazardUnit_0_forwardA_E 1 6 3 -40 1100 N 1100 1050
+preplace netloc HazardUnit_0_forwardB_E 1 6 3 -50J 1090 N 1090 1060
+preplace netloc ID_EX_0_Imm_E 1 8 1 1020 820n
+preplace netloc ex_stage_0_WriteData_E 1 9 1 1420 690n
+preplace netloc ex_stage_0_Branchd1 1 5 5 -780 540 -230 480 400 450 1000 460 1410
+preplace netloc ex_stage_0_Branchd2 1 5 5 -810 1420 N 1420 N 1420 N 1420 1410
+preplace netloc ex_stage_0_ALUOut_E 1 5 5 -750 530 N 530 360 390 N 390 1440
+preplace netloc ex_mem_reg_0_ALUOut_M 1 10 3 1870 490 2390 760 2920
+preplace netloc ex_mem_reg_0_pc_m 1 10 1 1850 590n
+preplace netloc ex_mem_reg_0_store_data_m 1 10 1 1880 630n
+preplace netloc ex_mem_reg_0_rd_m 1 5 6 -740 1400 -70 470 350 410 N 410 N 410 1890
+preplace netloc ex_mem_reg_0_reg_write_m 1 10 1 1920 670n
+preplace netloc ex_mem_reg_0_MemtoReg_M 1 5 7 -710 1360 -120 450 380 440 990 480 1450 490 1860 890 2380
+preplace netloc ex_mem_reg_0_mem_write_m 1 10 1 1930 710n
+preplace netloc ex_mem_reg_0_func3_m 1 10 2 1950 880 2370
+preplace netloc ex_mem_reg_0_fault_code_m 1 10 1 1940 750n
+preplace netloc mem_stage_0_dmem_req_valid 1 11 1 2350 560n
+preplace netloc mem_stage_0_dmem_req_addr 1 11 1 2360 580n
+preplace netloc mem_stage_0_dmem_req_write 1 11 1 2370 600n
+preplace netloc mem_stage_0_dmem_req_wdata 1 11 1 2410 620n
+preplace netloc mem_stage_0_dmem_req_wstrb 1 11 1 2420 640n
+preplace netloc ram_adapter_0_addr_error_m 1 10 3 1960 470 2430 460 2850
+preplace netloc ram_adapter_0_dmem_rsp_rdata 1 12 1 2850 590n
+preplace netloc mem_wb_reg_0_fault_code_w 1 12 1 2960 710n
+preplace netloc mem_wb_reg_0_PC_plus_4_W 1 12 1 2950 690n
+preplace netloc mem_wb_reg_0_func3_W 1 12 1 2940 650n
+preplace netloc mem_wb_reg_0_ALUOut_W 1 12 1 2930 630n
+preplace netloc mem_wb_reg_0_MemtoReg_W 1 12 1 2910 610n
+preplace netloc mem_wb_reg_0_JumpWrite_W 1 12 1 2890 590n
+preplace netloc mem_wb_reg_0_reg_write_w 1 12 1 2860 550n
+preplace netloc mem_wb_reg_0_rd_w 1 12 1 2870 570n
+preplace netloc mem_stage_0_mem_out_pc 1 11 1 N 680
+preplace netloc mem_stage_0_mem_out_rd 1 11 1 2420 700n
+preplace netloc mem_stage_0_mem_out_reg_write 1 5 7 -700 1370 N 1370 N 1370 N 1370 N 1370 N 1370 2350
+preplace netloc mem_stage_0_mem_out_fault_code 1 11 1 2360 740n
+preplace netloc ex_mem_reg_0_JumpWrite_M 1 10 3 1920 830 2450 780 2880
+preplace netloc ex_mem_reg_0_PC_plus_4_M 1 10 3 1900 460 2400 770 2900
+preplace netloc wb_stage_0_we3 1 5 9 -790 1460 NJ 1460 N 1460 N 1460 N 1460 N 1460 N 1460 N 1460 3280
+preplace netloc wb_stage_0_a3 1 5 9 -780 1430 NJ 1430 N 1430 N 1430 N 1430 N 1430 N 1430 N 1430 3260
+preplace netloc wb_stage_0_wd3 1 5 9 -750 1320 -180J 440 340 420 1040 450 N 450 N 450 N 450 N 450 3270
+preplace netloc mux_2_1_2_data_seled 1 8 6 1070 430 N 430 N 430 N 430 N 430 3290
+preplace netloc xlconstant_0_dout 1 9 3 1510 510 1910 900 2440
+preplace netloc xlconstant_1_dout 1 9 2 1510 1110 1870
+levelinfo -pg 1 -2550 -2340 -2000 -1720 -1370 -1040 -490 200 710 1240 1680 2160 2660 3110 4080
+pagesize -pg 1 -db -bbox -sgen -2690 -1420 4080 1980
 "
 }
 {
