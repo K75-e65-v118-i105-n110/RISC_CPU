@@ -3,7 +3,6 @@
 module mem_stage(
     input wire rst,
     input wire hold_m,
-    input wire [31:0] pc_m,
     input wire [31:0] ALUOut_M,
     input wire [31:0] store_data_m,
     input wire [4:0] rd_m,
@@ -19,7 +18,6 @@ module mem_stage(
     output wire dmem_req_write,
     output wire [31:0] dmem_req_wdata,
     output wire [3:0] dmem_req_wstrb,
-    output wire [31:0] mem_out_pc,
     output wire [4:0] mem_out_rd,
     output wire mem_out_reg_write,
     output wire [3:0] mem_out_fault_code
@@ -70,7 +68,6 @@ module mem_stage(
 
     //原始地址的对齐异常优先于RAM越界
     assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE)) ? `FAULT_DATA_ACCESS : pre_access_fault;
-    assign mem_out_pc = pc_m;
     assign mem_out_rd = rd_m;
     assign mem_out_reg_write = !rst && reg_write_m && !mem_write_m && (mem_out_fault_code == `FAULT_NONE);
 

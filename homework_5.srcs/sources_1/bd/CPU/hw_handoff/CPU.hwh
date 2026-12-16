@@ -1,0 +1,2371 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 16 17:10:32 2026" VIVADOVERSION="2019.1">
+
+  <SYSTEMINFO ARCH="artix7" DEVICE="7a35t" NAME="CPU" PACKAGE="cpg236" SPEEDGRADE="-1"/>
+
+  <EXTERNALPORTS>
+    <PORT DIR="I" NAME="reset_rtl_0" SIGIS="rst" SIGNAME="External_Ports_reset_rtl_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="clk_wiz" PORT="reset"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk_100MHz" SIGIS="clk" SIGNAME="External_Ports_clk_100MHz">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="clk_wiz" PORT="clk_in1"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="reset_rtl_0_0" SIGIS="rst" SIGNAME="External_Ports_reset_rtl_0_0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="ext_reset_in"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="ALUO" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_ALUOut_W">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ALUOut_W"/>
+      </CONNECTIONS>
+    </PORT>
+  </EXTERNALPORTS>
+
+  <EXTERNALINTERFACES/>
+
+  <MODULES>
+    <MODULE COREREVISION="1" FULLNAME="/Branch_0" HWVERSION="1.0" INSTANCE="Branch_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="Branch" VLNV="xilinx.com:module_ref:Branch:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="RAS_DEPTH" VALUE="16"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_Branch_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="PC_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_0_PC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="PC"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="instr_F" RIGHT="0" SIGIS="undef" SIGNAME="InstrMem_0_instr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="InstrMem_0" PORT="instr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="stall" SIGIS="undef" SIGNAME="HazardUnit_0_stall">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="stall"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Jalr_E" SIGIS="undef" SIGNAME="ID_EX_0_Jalr_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Jalr_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Jal_E" SIGIS="undef" SIGNAME="ID_EX_0_Jal_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Jal_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Branch_E" SIGIS="undef" SIGNAME="ID_EX_0_Branch_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Branch_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Branchd1" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="Branchd1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Branchd2" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="Branchd2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PredTarget_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PredTarget_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PredTarget_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="PredTaken_E" SIGIS="undef" SIGNAME="ID_EX_0_PredTaken_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PredTaken_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="ALUOut" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_ALUOut_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUOut_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_func3_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_PLUS_4_0_PC_plus_4_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_PLUS_4_0" PORT="PC_plus_4_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_plus_4_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_plus_4_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PredTarget_F" RIGHT="0" SIGIS="undef" SIGNAME="Branch_0_PredTarget_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="NPC_0" PORT="pred_target"/>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PredTarget_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="RedirectPC" RIGHT="0" SIGIS="undef" SIGNAME="Branch_0_RedirectPC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="NPC_0" PORT="redirect_pc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Redirect" SIGIS="undef" SIGNAME="Branch_0_Redirect">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="NPC_0" PORT="redirect"/>
+            <CONNECTION INSTANCE="PC_0" PORT="Redirect"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="Redirect"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Predtaken_F" SIGIS="undef" SIGNAME="Branch_0_Predtaken_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="NPC_0" PORT="pred_taken"/>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PredTaken_F"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/ControlUnit_0" HWVERSION="1.0" INSTANCE="ControlUnit_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ControlUnit" VLNV="xilinx.com:module_ref:ControlUnit:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_ControlUnit_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="6" NAME="op" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_4_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_4" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_0_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_0" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="func7" SIGIS="undef" SIGNAME="xlslice_5_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_5" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="PCSel" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_PCSel">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PCSel_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="JumpWrite" SIGIS="undef" SIGNAME="ControlUnit_0_JumpWrite">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="JumpWrite_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="RegWrite" SIGIS="undef" SIGNAME="ControlUnit_0_RegWrite">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="RegWrite_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="MemtoReg" SIGIS="undef" SIGNAME="ControlUnit_0_MemtoReg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="MentoReg_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="MemWrite" SIGIS="undef" SIGNAME="ControlUnit_0_MemWrite">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="MenWrite_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Branch" SIGIS="undef" SIGNAME="ControlUnit_0_Branch">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Branch_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Jal" SIGIS="undef" SIGNAME="ControlUnit_0_Jal">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Jal_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Jalr" SIGIS="undef" SIGNAME="ControlUnit_0_Jalr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Jalr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="ALUctl" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_ALUctl">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUctl_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="ALUSrc" SIGIS="undef" SIGNAME="ControlUnit_0_ALUSrc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUSrc_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/HazardUnit_0" HWVERSION="1.0" INSTANCE="HazardUnit_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="HazardUnit" VLNV="xilinx.com:module_ref:HazardUnit:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_HazardUnit_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="Redirect" SIGIS="undef" SIGNAME="Branch_0_Redirect">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Redirect"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rs1_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_3" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rs2_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_2_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_2" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rs1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs1_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rs1_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rs2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs2_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rs2_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rd_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rd_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemtoReg_E" SIGIS="undef" SIGNAME="ID_EX_0_MentoReg_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="MentoReg_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_rd_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rd_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemtoReg_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_MemtoReg_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemtoReg_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="RegWrite_M" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_reg_write">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="mem_out_reg_write"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="RegWrite_W" SIGIS="undef" SIGNAME="wb_stage_0_we3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="we3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_W" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_a3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="a3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="flush_D" SIGIS="undef" SIGNAME="HazardUnit_0_flush_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="flush"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="flush_E" SIGIS="undef" SIGNAME="HazardUnit_0_flush_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="flush"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="stall" SIGIS="undef" SIGNAME="HazardUnit_0_stall">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="stall"/>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="stall"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="stall"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="forwardA_E" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="forward_a_e"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="forwardB_E" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="forward_b_e"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="forwardA_D" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_0" PORT="sel"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="forwardB_D" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_1" PORT="sel"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/ID_EX_0" HWVERSION="1.0" INSTANCE="ID_EX_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ID_EX" VLNV="xilinx.com:module_ref:ID_EX:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_ID_EX_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="HazardUnit_0_flush_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="flush_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Jalr_D" SIGIS="undef" SIGNAME="ControlUnit_0_Jalr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="Jalr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Jal_D" SIGIS="undef" SIGNAME="ControlUnit_0_Jal">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="Jal"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Branch_D" SIGIS="undef" SIGNAME="ControlUnit_0_Branch">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="Branch"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="PCSel_D" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_PCSel">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="PCSel"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="JumpWrite_D" SIGIS="undef" SIGNAME="ControlUnit_0_JumpWrite">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="JumpWrite"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="RegWrite_D" SIGIS="undef" SIGNAME="ControlUnit_0_RegWrite">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="RegWrite"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MentoReg_D" SIGIS="undef" SIGNAME="ControlUnit_0_MemtoReg">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="MemtoReg"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MenWrite_D" SIGIS="undef" SIGNAME="ControlUnit_0_MemWrite">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="MemWrite"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="ALUctl_D" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_ALUctl">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="ALUctl"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ALUSrc_D" SIGIS="undef" SIGNAME="ControlUnit_0_ALUSrc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="ALUSrc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PredTarget_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PredTarget_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PredTarget_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="PredTaken_D" SIGIS="undef" SIGNAME="IF_ID_0_PredTaken_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PredTaken_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Data1_D" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_0_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_0" PORT="data_seled"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Data2_D" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_1_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_1" PORT="data_seled"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_0_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_0" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PC_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PC_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_1_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_1" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Imm_D" RIGHT="0" SIGIS="undef" SIGNAME="ImmGen_0_Imm">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ImmGen_0" PORT="Imm"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rs1_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_3" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rs2_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_2_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_2" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PC_plus_4_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PC_plus_4_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Jalr_E" SIGIS="undef" SIGNAME="ID_EX_0_Jalr_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Jalr_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Jal_E" SIGIS="undef" SIGNAME="ID_EX_0_Jal_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Jal_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="Branch_E" SIGIS="undef" SIGNAME="ID_EX_0_Branch_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Branch_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="PCSel_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PCSel_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="PCSel_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="JumpWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_JumpWrite_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="JumpWrite_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="RegWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_RegWrite_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="RegWrite_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="MentoReg_E" SIGIS="undef" SIGNAME="ID_EX_0_MentoReg_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="MemtoReg_E"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemtoReg_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="MenWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_MenWrite_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemWrite_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="ALUctl_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_ALUctl_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUctl_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="ALUSrc_E" SIGIS="undef" SIGNAME="ID_EX_0_ALUSrc_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUSrc_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PredTarget_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PredTarget_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="PredTarget_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="PredTaken_E" SIGIS="undef" SIGNAME="ID_EX_0_PredTaken_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="PredTaken_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Data1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data1_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="Data1_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Data2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data2_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="Data2_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="func3_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_func3_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="func3_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="func3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="PC_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PC_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="rd_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rd_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_E"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rd_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Imm_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Imm_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="Imm_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="rs1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs1_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs1_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="rs2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs2_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs2_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_plus_4_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_plus_4_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_plus_4_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PC_plus_4_E"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/IF_ID_0" HWVERSION="1.0" INSTANCE="IF_ID_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="IF_ID" VLNV="xilinx.com:module_ref:IF_ID:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_IF_ID_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="stall" SIGIS="undef" SIGNAME="HazardUnit_0_stall">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="stall"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="HazardUnit_0_flush_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="flush_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_0_PC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="PC"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="instr_F" RIGHT="0" SIGIS="undef" SIGNAME="InstrMem_0_instr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="InstrMem_0" PORT="instr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PredTarget_F" RIGHT="0" SIGIS="undef" SIGNAME="Branch_0_PredTarget_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="PredTarget_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="PredTaken_F" SIGIS="undef" SIGNAME="Branch_0_Predtaken_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Predtaken_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_PLUS_4_0_PC_plus_4_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_PLUS_4_0" PORT="PC_plus_4_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PC_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="instr_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_3" PORT="Din"/>
+            <CONNECTION INSTANCE="xlslice_5" PORT="Din"/>
+            <CONNECTION INSTANCE="xlslice_0" PORT="Din"/>
+            <CONNECTION INSTANCE="xlslice_4" PORT="Din"/>
+            <CONNECTION INSTANCE="xlslice_2" PORT="Din"/>
+            <CONNECTION INSTANCE="xlslice_1" PORT="Din"/>
+            <CONNECTION INSTANCE="ImmGen_0" PORT="instr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PredTarget_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PredTarget_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PredTarget_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="PredTaken_D" SIGIS="undef" SIGNAME="IF_ID_0_PredTaken_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PredTaken_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_plus_4_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PC_plus_4_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_plus_4_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/ImmGen_0" HWVERSION="1.0" INSTANCE="ImmGen_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ImmGen" VLNV="xilinx.com:module_ref:ImmGen:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_ImmGen_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="instr" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Imm" RIGHT="0" SIGIS="undef" SIGNAME="ImmGen_0_Imm">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Imm_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/InstrMem_0" HWVERSION="1.0" INSTANCE="InstrMem_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="InstrMem" VLNV="xilinx.com:module_ref:InstrMem:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DEPTH" VALUE="256"/>
+        <PARAMETER NAME="WIDTH" VALUE="8"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_InstrMem_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="PC" RIGHT="0" SIGIS="undef" SIGNAME="PC_0_PC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="PC"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="instr" RIGHT="0" SIGIS="undef" SIGNAME="InstrMem_0_instr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_F"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="instr_F"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/NPC_0" HWVERSION="1.0" INSTANCE="NPC_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="NPC" VLNV="xilinx.com:module_ref:NPC:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_NPC_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_PLUS_4_0_PC_plus_4_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_PLUS_4_0" PORT="PC_plus_4_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="pred_target" RIGHT="0" SIGIS="undef" SIGNAME="Branch_0_PredTarget_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="PredTarget_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="redirect_pc" RIGHT="0" SIGIS="undef" SIGNAME="Branch_0_RedirectPC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="RedirectPC"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="redirect" SIGIS="undef" SIGNAME="Branch_0_Redirect">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Redirect"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="pred_taken" SIGIS="undef" SIGNAME="Branch_0_Predtaken_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Predtaken_F"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="next_pc" RIGHT="0" SIGIS="undef" SIGNAME="NPC_0_next_pc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="next_pc"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/PC_0" HWVERSION="1.0" INSTANCE="PC_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="PC" VLNV="xilinx.com:module_ref:PC:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_PC_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="next_pc" RIGHT="0" SIGIS="undef" SIGNAME="NPC_0_next_pc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="NPC_0" PORT="next_pc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Redirect" SIGIS="undef" SIGNAME="Branch_0_Redirect">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Redirect"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="stall" SIGIS="undef" SIGNAME="HazardUnit_0_stall">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="stall"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC" RIGHT="0" SIGIS="undef" SIGNAME="PC_0_PC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PC_F"/>
+            <CONNECTION INSTANCE="PC_PLUS_4_0" PORT="PC_F"/>
+            <CONNECTION INSTANCE="InstrMem_0" PORT="PC"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PC_F"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/PC_PLUS_4_0" HWVERSION="1.0" INSTANCE="PC_PLUS_4_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="PC_PLUS_4" VLNV="xilinx.com:module_ref:PC_PLUS_4:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_PC_PLUS_4_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="PC_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_0_PC">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="PC"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_plus_4_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_PLUS_4_0_PC_plus_4_F">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="NPC_0" PORT="PC_plus_4_F"/>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PC_plus_4_F"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PC_plus_4_F"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/RegisterFiles_0" HWVERSION="1.0" INSTANCE="RegisterFiles_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="RegisterFiles" VLNV="xilinx.com:module_ref:RegisterFiles:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_RegisterFiles_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="we" SIGIS="undef" SIGNAME="wb_stage_0_we3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="we3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="addr1" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_3" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="addr2" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_2_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_2" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="addr3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_a3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="a3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="wd3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="rd1" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_0" PORT="data1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="rd2" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_1" PORT="data1"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="3" FULLNAME="/clk_wiz" HWVERSION="6.0" INSTANCE="clk_wiz" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="clk_wiz" VLNV="xilinx.com:ip:clk_wiz:6.0">
+      <DOCUMENTS>
+        <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=clk_wiz;v=v6_0;d=pg065-clk-wiz.pdf"/>
+      </DOCUMENTS>
+      <PARAMETERS>
+        <PARAMETER NAME="C_CLKOUT2_USED" VALUE="0"/>
+        <PARAMETER NAME="C_USER_CLK_FREQ0" VALUE="100.0"/>
+        <PARAMETER NAME="C_AUTO_PRIMITIVE" VALUE="MMCM"/>
+        <PARAMETER NAME="C_USER_CLK_FREQ1" VALUE="100.0"/>
+        <PARAMETER NAME="C_USER_CLK_FREQ2" VALUE="100.0"/>
+        <PARAMETER NAME="C_USER_CLK_FREQ3" VALUE="100.0"/>
+        <PARAMETER NAME="C_ENABLE_CLOCK_MONITOR" VALUE="0"/>
+        <PARAMETER NAME="C_ENABLE_USER_CLOCK0" VALUE="0"/>
+        <PARAMETER NAME="C_ENABLE_USER_CLOCK1" VALUE="0"/>
+        <PARAMETER NAME="C_ENABLE_USER_CLOCK2" VALUE="0"/>
+        <PARAMETER NAME="C_ENABLE_USER_CLOCK3" VALUE="0"/>
+        <PARAMETER NAME="C_Enable_PLL0" VALUE="0"/>
+        <PARAMETER NAME="C_Enable_PLL1" VALUE="0"/>
+        <PARAMETER NAME="C_REF_CLK_FREQ" VALUE="100.0"/>
+        <PARAMETER NAME="C_PRECISION" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT3_USED" VALUE="0"/>
+        <PARAMETER NAME="C_CLKOUT4_USED" VALUE="0"/>
+        <PARAMETER NAME="C_CLKOUT5_USED" VALUE="0"/>
+        <PARAMETER NAME="C_CLKOUT6_USED" VALUE="0"/>
+        <PARAMETER NAME="C_CLKOUT7_USED" VALUE="0"/>
+        <PARAMETER NAME="C_USE_CLKOUT1_BAR" VALUE="0"/>
+        <PARAMETER NAME="C_USE_CLKOUT2_BAR" VALUE="0"/>
+        <PARAMETER NAME="C_USE_CLKOUT3_BAR" VALUE="0"/>
+        <PARAMETER NAME="C_USE_CLKOUT4_BAR" VALUE="0"/>
+        <PARAMETER NAME="c_component_name" VALUE="CPU_clk_wiz_0"/>
+        <PARAMETER NAME="C_PLATFORM" VALUE="UNKNOWN"/>
+        <PARAMETER NAME="C_USE_FREQ_SYNTH" VALUE="1"/>
+        <PARAMETER NAME="C_USE_PHASE_ALIGNMENT" VALUE="1"/>
+        <PARAMETER NAME="C_PRIM_IN_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="C_SECONDARY_IN_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="C_JITTER_SEL" VALUE="No_Jitter"/>
+        <PARAMETER NAME="C_USE_MIN_POWER" VALUE="0"/>
+        <PARAMETER NAME="C_USE_MIN_O_JITTER" VALUE="0"/>
+        <PARAMETER NAME="C_USE_MAX_I_JITTER" VALUE="0"/>
+        <PARAMETER NAME="C_USE_DYN_PHASE_SHIFT" VALUE="0"/>
+        <PARAMETER NAME="C_USE_INCLK_SWITCHOVER" VALUE="0"/>
+        <PARAMETER NAME="C_USE_DYN_RECONFIG" VALUE="0"/>
+        <PARAMETER NAME="C_USE_SPREAD_SPECTRUM" VALUE="0"/>
+        <PARAMETER NAME="C_USE_FAST_SIMULATION" VALUE="0"/>
+        <PARAMETER NAME="C_PRIMTYPE_SEL" VALUE="AUTO"/>
+        <PARAMETER NAME="C_USE_CLK_VALID" VALUE="0"/>
+        <PARAMETER NAME="C_PRIM_IN_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_PRIM_IN_TIMEPERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="C_IN_FREQ_UNITS" VALUE="Units_MHz"/>
+        <PARAMETER NAME="C_SECONDARY_IN_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_SECONDARY_IN_TIMEPERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="C_FEEDBACK_SOURCE" VALUE="FDBK_AUTO"/>
+        <PARAMETER NAME="C_PRIM_SOURCE" VALUE="Single_ended_clock_capable_pin"/>
+        <PARAMETER NAME="C_PHASESHIFT_MODE" VALUE="WAVEFORM"/>
+        <PARAMETER NAME="C_SECONDARY_SOURCE" VALUE="Single_ended_clock_capable_pin"/>
+        <PARAMETER NAME="C_CLKFB_IN_SIGNALING" VALUE="SINGLE"/>
+        <PARAMETER NAME="C_USE_RESET" VALUE="1"/>
+        <PARAMETER NAME="C_RESET_LOW" VALUE="0"/>
+        <PARAMETER NAME="C_USE_LOCKED" VALUE="1"/>
+        <PARAMETER NAME="C_USE_INCLK_STOPPED" VALUE="0"/>
+        <PARAMETER NAME="C_USE_CLKFB_STOPPED" VALUE="0"/>
+        <PARAMETER NAME="C_USE_POWER_DOWN" VALUE="0"/>
+        <PARAMETER NAME="C_USE_STATUS" VALUE="0"/>
+        <PARAMETER NAME="C_USE_FREEZE" VALUE="0"/>
+        <PARAMETER NAME="C_NUM_OUT_CLKS" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT1_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_CLKOUT2_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_CLKOUT3_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_CLKOUT4_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_CLKOUT5_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_CLKOUT6_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_CLKOUT7_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="C_INCLK_SUM_ROW0" VALUE="Input Clock   Freq (MHz)    Input Jitter (UI)"/>
+        <PARAMETER NAME="C_INCLK_SUM_ROW1" VALUE="__primary_________100.000____________0.010"/>
+        <PARAMETER NAME="C_INCLK_SUM_ROW2" VALUE="no_secondary_input_clock"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW0A" VALUE="Output     Output      Phase    Duty Cycle   Pk-to-Pk     Phase"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW0B" VALUE="Clock     Freq (MHz)  (degrees)    (%)     Jitter (ps)  Error (ps)"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW1" VALUE="clk_out1___100.000______0.000______50.0______130.958_____98.575"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW2" VALUE="no_CLK_OUT2_output"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW3" VALUE="no_CLK_OUT3_output"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW4" VALUE="no_CLK_OUT4_output"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW5" VALUE="no_CLK_OUT5_output"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW6" VALUE="no_CLK_OUT6_output"/>
+        <PARAMETER NAME="C_OUTCLK_SUM_ROW7" VALUE="no_CLK_OUT7_output"/>
+        <PARAMETER NAME="C_CLKOUT1_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT2_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT3_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT4_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT5_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT6_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT7_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT1_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT2_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT3_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT4_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT5_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT6_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT7_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT1_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT2_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT3_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT4_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT5_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT6_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT7_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT1_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT2_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT3_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT4_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT5_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT6_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT7_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT1_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT2_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT3_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT4_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT5_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT6_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT7_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLKOUT1_DUTY_CYCLE" VALUE="50.0"/>
+        <PARAMETER NAME="C_CLKOUT2_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT3_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT4_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT5_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT6_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_CLKOUT7_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="C_USE_SAFE_CLOCK_STARTUP" VALUE="0"/>
+        <PARAMETER NAME="C_USE_CLOCK_SEQUENCING" VALUE="0"/>
+        <PARAMETER NAME="C_CLKOUT1_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT2_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT3_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT4_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT5_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT6_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_CLKOUT7_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_NOTES" VALUE="None"/>
+        <PARAMETER NAME="C_MMCM_BANDWIDTH" VALUE="OPTIMIZED"/>
+        <PARAMETER NAME="C_MMCM_CLKFBOUT_MULT_F" VALUE="10.000"/>
+        <PARAMETER NAME="C_MMCM_CLKIN1_PERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="C_MMCM_CLKIN2_PERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT4_CASCADE" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLOCK_HOLD" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_COMPENSATION" VALUE="ZHOLD"/>
+        <PARAMETER NAME="C_MMCM_DIVCLK_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_REF_JITTER1" VALUE="0.010"/>
+        <PARAMETER NAME="C_MMCM_REF_JITTER2" VALUE="0.010"/>
+        <PARAMETER NAME="C_MMCM_STARTUP_WAIT" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT0_DIVIDE_F" VALUE="10.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT1_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT2_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT3_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT4_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT5_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT6_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT0_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT1_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT2_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT3_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT4_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT5_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT6_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_MMCM_CLKFBOUT_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT0_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT1_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT2_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT3_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT4_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT5_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT6_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_MMCM_CLKFBOUT_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT0_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT1_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT2_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT3_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT4_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT5_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_MMCM_CLKOUT6_USE_FINE_PS" VALUE="FALSE"/>
+        <PARAMETER NAME="C_PLL_NOTES" VALUE="No notes"/>
+        <PARAMETER NAME="C_PLL_BANDWIDTH" VALUE="OPTIMIZED"/>
+        <PARAMETER NAME="C_PLL_CLK_FEEDBACK" VALUE="CLKFBOUT"/>
+        <PARAMETER NAME="C_PLL_CLKFBOUT_MULT" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKIN_PERIOD" VALUE="1.000"/>
+        <PARAMETER NAME="C_PLL_COMPENSATION" VALUE="SYSTEM_SYNCHRONOUS"/>
+        <PARAMETER NAME="C_PLL_DIVCLK_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_REF_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="C_PLL_CLKOUT0_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKOUT1_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKOUT2_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKOUT3_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKOUT4_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKOUT5_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="C_PLL_CLKOUT0_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_PLL_CLKOUT1_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_PLL_CLKOUT2_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_PLL_CLKOUT3_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_PLL_CLKOUT4_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_PLL_CLKOUT5_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="C_PLL_CLKFBOUT_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_PLL_CLKOUT0_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_PLL_CLKOUT1_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_PLL_CLKOUT2_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_PLL_CLKOUT3_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_PLL_CLKOUT4_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_PLL_CLKOUT5_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="C_CLOCK_MGR_TYPE" VALUE="NA"/>
+        <PARAMETER NAME="C_OVERRIDE_MMCM" VALUE="0"/>
+        <PARAMETER NAME="C_OVERRIDE_PLL" VALUE="0"/>
+        <PARAMETER NAME="C_PRIMARY_PORT" VALUE="clk_in1"/>
+        <PARAMETER NAME="C_SECONDARY_PORT" VALUE="clk_in2"/>
+        <PARAMETER NAME="C_CLK_OUT1_PORT" VALUE="clk_out1"/>
+        <PARAMETER NAME="C_CLK_OUT2_PORT" VALUE="clk_out2"/>
+        <PARAMETER NAME="C_CLK_OUT3_PORT" VALUE="clk_out3"/>
+        <PARAMETER NAME="C_CLK_OUT4_PORT" VALUE="clk_out4"/>
+        <PARAMETER NAME="C_CLK_OUT5_PORT" VALUE="clk_out5"/>
+        <PARAMETER NAME="C_CLK_OUT6_PORT" VALUE="clk_out6"/>
+        <PARAMETER NAME="C_CLK_OUT7_PORT" VALUE="clk_out7"/>
+        <PARAMETER NAME="C_RESET_PORT" VALUE="reset"/>
+        <PARAMETER NAME="C_LOCKED_PORT" VALUE="locked"/>
+        <PARAMETER NAME="C_CLKFB_IN_PORT" VALUE="clkfb_in"/>
+        <PARAMETER NAME="C_CLKFB_IN_P_PORT" VALUE="clkfb_in_p"/>
+        <PARAMETER NAME="C_CLKFB_IN_N_PORT" VALUE="clkfb_in_n"/>
+        <PARAMETER NAME="C_CLKFB_OUT_PORT" VALUE="clkfb_out"/>
+        <PARAMETER NAME="C_CLKFB_OUT_P_PORT" VALUE="clkfb_out_p"/>
+        <PARAMETER NAME="C_CLKFB_OUT_N_PORT" VALUE="clkfb_out_n"/>
+        <PARAMETER NAME="C_POWER_DOWN_PORT" VALUE="power_down"/>
+        <PARAMETER NAME="C_DADDR_PORT" VALUE="daddr"/>
+        <PARAMETER NAME="C_DCLK_PORT" VALUE="dclk"/>
+        <PARAMETER NAME="C_DRDY_PORT" VALUE="drdy"/>
+        <PARAMETER NAME="C_DWE_PORT" VALUE="dwe"/>
+        <PARAMETER NAME="C_DIN_PORT" VALUE="din"/>
+        <PARAMETER NAME="C_DOUT_PORT" VALUE="dout"/>
+        <PARAMETER NAME="C_DEN_PORT" VALUE="den"/>
+        <PARAMETER NAME="C_PSCLK_PORT" VALUE="psclk"/>
+        <PARAMETER NAME="C_PSEN_PORT" VALUE="psen"/>
+        <PARAMETER NAME="C_PSINCDEC_PORT" VALUE="psincdec"/>
+        <PARAMETER NAME="C_PSDONE_PORT" VALUE="psdone"/>
+        <PARAMETER NAME="C_CLK_VALID_PORT" VALUE="CLK_VALID"/>
+        <PARAMETER NAME="C_STATUS_PORT" VALUE="STATUS"/>
+        <PARAMETER NAME="C_CLK_IN_SEL_PORT" VALUE="clk_in_sel"/>
+        <PARAMETER NAME="C_INPUT_CLK_STOPPED_PORT" VALUE="input_clk_stopped"/>
+        <PARAMETER NAME="C_CLKFB_STOPPED_PORT" VALUE="clkfb_stopped"/>
+        <PARAMETER NAME="C_CLKIN1_JITTER_PS" VALUE="100.0"/>
+        <PARAMETER NAME="C_CLKIN2_JITTER_PS" VALUE="100.0"/>
+        <PARAMETER NAME="C_PRIMITIVE" VALUE="MMCM"/>
+        <PARAMETER NAME="C_SS_MODE" VALUE="CENTER_HIGH"/>
+        <PARAMETER NAME="C_SS_MOD_PERIOD" VALUE="4000"/>
+        <PARAMETER NAME="C_SS_MOD_TIME" VALUE="0.004"/>
+        <PARAMETER NAME="C_HAS_CDDC" VALUE="0"/>
+        <PARAMETER NAME="C_CDDCDONE_PORT" VALUE="cddcdone"/>
+        <PARAMETER NAME="C_CDDCREQ_PORT" VALUE="cddcreq"/>
+        <PARAMETER NAME="C_CLKOUTPHY_MODE" VALUE="VCO"/>
+        <PARAMETER NAME="C_ENABLE_CLKOUTPHY" VALUE="0"/>
+        <PARAMETER NAME="C_INTERFACE_SELECTION" VALUE="0"/>
+        <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="11"/>
+        <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_POWER_REG" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT0_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT0_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT1_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT1_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT2_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT2_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT3_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT3_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT4_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT4_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT5_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT5_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT6_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKOUT6_2" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKFBOUT_1" VALUE="0000"/>
+        <PARAMETER NAME="C_CLKFBOUT_2" VALUE="0000"/>
+        <PARAMETER NAME="C_DIVCLK" VALUE="0000"/>
+        <PARAMETER NAME="C_LOCK_1" VALUE="0000"/>
+        <PARAMETER NAME="C_LOCK_2" VALUE="0000"/>
+        <PARAMETER NAME="C_LOCK_3" VALUE="0000"/>
+        <PARAMETER NAME="C_FILTER_1" VALUE="0000"/>
+        <PARAMETER NAME="C_FILTER_2" VALUE="0000"/>
+        <PARAMETER NAME="C_DIVIDE1_AUTO" VALUE="1"/>
+        <PARAMETER NAME="C_DIVIDE2_AUTO" VALUE="1.0"/>
+        <PARAMETER NAME="C_DIVIDE3_AUTO" VALUE="1.0"/>
+        <PARAMETER NAME="C_DIVIDE4_AUTO" VALUE="1.0"/>
+        <PARAMETER NAME="C_DIVIDE5_AUTO" VALUE="1.0"/>
+        <PARAMETER NAME="C_DIVIDE6_AUTO" VALUE="1.0"/>
+        <PARAMETER NAME="C_DIVIDE7_AUTO" VALUE="1.0"/>
+        <PARAMETER NAME="C_PLLBUFGCEDIV" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV" VALUE="false"/>
+        <PARAMETER NAME="C_PLLBUFGCEDIV1" VALUE="false"/>
+        <PARAMETER NAME="C_PLLBUFGCEDIV2" VALUE="false"/>
+        <PARAMETER NAME="C_PLLBUFGCEDIV3" VALUE="false"/>
+        <PARAMETER NAME="C_PLLBUFGCEDIV4" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV1" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV2" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV3" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV4" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV5" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV6" VALUE="false"/>
+        <PARAMETER NAME="C_MMCMBUFGCEDIV7" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT1_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT2_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT3_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT4_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT5_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT6_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT7_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="C_CLKOUT0_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT1_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT2_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT3_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT4_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT5_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="C_CLKOUT6_ACTUAL_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_clk_wiz_0"/>
+        <PARAMETER NAME="USER_CLK_FREQ0" VALUE="100.0"/>
+        <PARAMETER NAME="USER_CLK_FREQ1" VALUE="100.0"/>
+        <PARAMETER NAME="USER_CLK_FREQ2" VALUE="100.0"/>
+        <PARAMETER NAME="USER_CLK_FREQ3" VALUE="100.0"/>
+        <PARAMETER NAME="ENABLE_CLOCK_MONITOR" VALUE="false"/>
+        <PARAMETER NAME="ENABLE_USER_CLOCK0" VALUE="false"/>
+        <PARAMETER NAME="ENABLE_USER_CLOCK1" VALUE="false"/>
+        <PARAMETER NAME="ENABLE_USER_CLOCK2" VALUE="false"/>
+        <PARAMETER NAME="ENABLE_USER_CLOCK3" VALUE="false"/>
+        <PARAMETER NAME="Enable_PLL0" VALUE="false"/>
+        <PARAMETER NAME="Enable_PLL1" VALUE="false"/>
+        <PARAMETER NAME="REF_CLK_FREQ" VALUE="100.0"/>
+        <PARAMETER NAME="PRECISION" VALUE="1"/>
+        <PARAMETER NAME="PRIMITIVE" VALUE="MMCM"/>
+        <PARAMETER NAME="PRIMTYPE_SEL" VALUE="mmcm_adv"/>
+        <PARAMETER NAME="CLOCK_MGR_TYPE" VALUE="auto"/>
+        <PARAMETER NAME="USE_FREQ_SYNTH" VALUE="true"/>
+        <PARAMETER NAME="USE_SPREAD_SPECTRUM" VALUE="false"/>
+        <PARAMETER NAME="USE_PHASE_ALIGNMENT" VALUE="true"/>
+        <PARAMETER NAME="USE_MIN_POWER" VALUE="false"/>
+        <PARAMETER NAME="USE_DYN_PHASE_SHIFT" VALUE="false"/>
+        <PARAMETER NAME="USE_DYN_RECONFIG" VALUE="false"/>
+        <PARAMETER NAME="JITTER_SEL" VALUE="No_Jitter"/>
+        <PARAMETER NAME="PRIM_IN_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="PRIM_IN_TIMEPERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="IN_FREQ_UNITS" VALUE="Units_MHz"/>
+        <PARAMETER NAME="PHASESHIFT_MODE" VALUE="WAVEFORM"/>
+        <PARAMETER NAME="IN_JITTER_UNITS" VALUE="Units_UI"/>
+        <PARAMETER NAME="RELATIVE_INCLK" VALUE="REL_PRIMARY"/>
+        <PARAMETER NAME="USE_INCLK_SWITCHOVER" VALUE="false"/>
+        <PARAMETER NAME="SECONDARY_IN_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="SECONDARY_IN_TIMEPERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="SECONDARY_PORT" VALUE="clk_in2"/>
+        <PARAMETER NAME="SECONDARY_SOURCE" VALUE="Single_ended_clock_capable_pin"/>
+        <PARAMETER NAME="JITTER_OPTIONS" VALUE="UI"/>
+        <PARAMETER NAME="CLKIN1_UI_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="CLKIN2_UI_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="PRIM_IN_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="SECONDARY_IN_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="CLKIN1_JITTER_PS" VALUE="100.0"/>
+        <PARAMETER NAME="CLKIN2_JITTER_PS" VALUE="100.0"/>
+        <PARAMETER NAME="CLKOUT1_USED" VALUE="true"/>
+        <PARAMETER NAME="CLKOUT2_USED" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT3_USED" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT4_USED" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT5_USED" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT6_USED" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT7_USED" VALUE="false"/>
+        <PARAMETER NAME="NUM_OUT_CLKS" VALUE="1"/>
+        <PARAMETER NAME="CLK_OUT1_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="CLK_OUT2_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="CLK_OUT3_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="CLK_OUT4_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="CLK_OUT5_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="CLK_OUT6_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="CLK_OUT7_USE_FINE_PS_GUI" VALUE="false"/>
+        <PARAMETER NAME="PRIMARY_PORT" VALUE="clk_in1"/>
+        <PARAMETER NAME="CLK_OUT1_PORT" VALUE="clk_out1"/>
+        <PARAMETER NAME="CLK_OUT2_PORT" VALUE="clk_out2"/>
+        <PARAMETER NAME="CLK_OUT3_PORT" VALUE="clk_out3"/>
+        <PARAMETER NAME="CLK_OUT4_PORT" VALUE="clk_out4"/>
+        <PARAMETER NAME="CLK_OUT5_PORT" VALUE="clk_out5"/>
+        <PARAMETER NAME="CLK_OUT6_PORT" VALUE="clk_out6"/>
+        <PARAMETER NAME="CLK_OUT7_PORT" VALUE="clk_out7"/>
+        <PARAMETER NAME="DADDR_PORT" VALUE="daddr"/>
+        <PARAMETER NAME="DCLK_PORT" VALUE="dclk"/>
+        <PARAMETER NAME="DRDY_PORT" VALUE="drdy"/>
+        <PARAMETER NAME="DWE_PORT" VALUE="dwe"/>
+        <PARAMETER NAME="DIN_PORT" VALUE="din"/>
+        <PARAMETER NAME="DOUT_PORT" VALUE="dout"/>
+        <PARAMETER NAME="DEN_PORT" VALUE="den"/>
+        <PARAMETER NAME="PSCLK_PORT" VALUE="psclk"/>
+        <PARAMETER NAME="PSEN_PORT" VALUE="psen"/>
+        <PARAMETER NAME="PSINCDEC_PORT" VALUE="psincdec"/>
+        <PARAMETER NAME="PSDONE_PORT" VALUE="psdone"/>
+        <PARAMETER NAME="CLKOUT1_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT1_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT1_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="CLKOUT2_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT2_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT2_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="CLKOUT3_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT3_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT3_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="CLKOUT4_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT4_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT4_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="CLKOUT5_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT5_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT5_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="CLKOUT6_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT6_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT6_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="CLKOUT7_REQUESTED_OUT_FREQ" VALUE="100.000"/>
+        <PARAMETER NAME="CLKOUT7_REQUESTED_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="CLKOUT7_REQUESTED_DUTY_CYCLE" VALUE="50.000"/>
+        <PARAMETER NAME="USE_MAX_I_JITTER" VALUE="false"/>
+        <PARAMETER NAME="USE_MIN_O_JITTER" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT1_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT2_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT3_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT4_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT5_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT6_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT7_MATCHED_ROUTING" VALUE="false"/>
+        <PARAMETER NAME="PRIM_SOURCE" VALUE="Single_ended_clock_capable_pin"/>
+        <PARAMETER NAME="CLKOUT1_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="CLKOUT2_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="CLKOUT3_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="CLKOUT4_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="CLKOUT5_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="CLKOUT6_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="CLKOUT7_DRIVES" VALUE="BUFG"/>
+        <PARAMETER NAME="FEEDBACK_SOURCE" VALUE="FDBK_AUTO"/>
+        <PARAMETER NAME="CLKFB_IN_SIGNALING" VALUE="SINGLE"/>
+        <PARAMETER NAME="CLKFB_IN_PORT" VALUE="clkfb_in"/>
+        <PARAMETER NAME="CLKFB_IN_P_PORT" VALUE="clkfb_in_p"/>
+        <PARAMETER NAME="CLKFB_IN_N_PORT" VALUE="clkfb_in_n"/>
+        <PARAMETER NAME="CLKFB_OUT_PORT" VALUE="clkfb_out"/>
+        <PARAMETER NAME="CLKFB_OUT_P_PORT" VALUE="clkfb_out_p"/>
+        <PARAMETER NAME="CLKFB_OUT_N_PORT" VALUE="clkfb_out_n"/>
+        <PARAMETER NAME="PLATFORM" VALUE="UNKNOWN"/>
+        <PARAMETER NAME="SUMMARY_STRINGS" VALUE="empty"/>
+        <PARAMETER NAME="USE_LOCKED" VALUE="true"/>
+        <PARAMETER NAME="CALC_DONE" VALUE="empty"/>
+        <PARAMETER NAME="USE_RESET" VALUE="true"/>
+        <PARAMETER NAME="USE_POWER_DOWN" VALUE="false"/>
+        <PARAMETER NAME="USE_STATUS" VALUE="false"/>
+        <PARAMETER NAME="USE_FREEZE" VALUE="false"/>
+        <PARAMETER NAME="USE_CLK_VALID" VALUE="false"/>
+        <PARAMETER NAME="USE_INCLK_STOPPED" VALUE="false"/>
+        <PARAMETER NAME="USE_CLKFB_STOPPED" VALUE="false"/>
+        <PARAMETER NAME="RESET_PORT" VALUE="reset"/>
+        <PARAMETER NAME="LOCKED_PORT" VALUE="locked"/>
+        <PARAMETER NAME="POWER_DOWN_PORT" VALUE="power_down"/>
+        <PARAMETER NAME="CLK_VALID_PORT" VALUE="CLK_VALID"/>
+        <PARAMETER NAME="STATUS_PORT" VALUE="STATUS"/>
+        <PARAMETER NAME="CLK_IN_SEL_PORT" VALUE="clk_in_sel"/>
+        <PARAMETER NAME="INPUT_CLK_STOPPED_PORT" VALUE="input_clk_stopped"/>
+        <PARAMETER NAME="CLKFB_STOPPED_PORT" VALUE="clkfb_stopped"/>
+        <PARAMETER NAME="SS_MODE" VALUE="CENTER_HIGH"/>
+        <PARAMETER NAME="SS_MOD_FREQ" VALUE="250"/>
+        <PARAMETER NAME="SS_MOD_TIME" VALUE="0.004"/>
+        <PARAMETER NAME="OVERRIDE_MMCM" VALUE="false"/>
+        <PARAMETER NAME="MMCM_NOTES" VALUE="None"/>
+        <PARAMETER NAME="MMCM_DIVCLK_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_BANDWIDTH" VALUE="OPTIMIZED"/>
+        <PARAMETER NAME="MMCM_CLKFBOUT_MULT_F" VALUE="10.000"/>
+        <PARAMETER NAME="MMCM_CLKFBOUT_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKFBOUT_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKIN1_PERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="MMCM_CLKIN2_PERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT4_CASCADE" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLOCK_HOLD" VALUE="false"/>
+        <PARAMETER NAME="MMCM_COMPENSATION" VALUE="ZHOLD"/>
+        <PARAMETER NAME="MMCM_REF_JITTER1" VALUE="0.010"/>
+        <PARAMETER NAME="MMCM_REF_JITTER2" VALUE="0.010"/>
+        <PARAMETER NAME="MMCM_STARTUP_WAIT" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT0_DIVIDE_F" VALUE="10.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT0_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT0_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT0_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT1_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_CLKOUT1_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT1_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT1_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT2_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_CLKOUT2_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT2_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT2_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT3_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_CLKOUT3_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT3_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT3_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT4_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_CLKOUT4_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT4_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT4_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT5_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_CLKOUT5_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT5_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT5_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="MMCM_CLKOUT6_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="MMCM_CLKOUT6_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="MMCM_CLKOUT6_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="MMCM_CLKOUT6_USE_FINE_PS" VALUE="false"/>
+        <PARAMETER NAME="OVERRIDE_PLL" VALUE="false"/>
+        <PARAMETER NAME="PLL_NOTES" VALUE="None"/>
+        <PARAMETER NAME="PLL_BANDWIDTH" VALUE="OPTIMIZED"/>
+        <PARAMETER NAME="PLL_CLKFBOUT_MULT" VALUE="4"/>
+        <PARAMETER NAME="PLL_CLKFBOUT_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="PLL_CLK_FEEDBACK" VALUE="CLKFBOUT"/>
+        <PARAMETER NAME="PLL_DIVCLK_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKIN_PERIOD" VALUE="10.000"/>
+        <PARAMETER NAME="PLL_COMPENSATION" VALUE="SYSTEM_SYNCHRONOUS"/>
+        <PARAMETER NAME="PLL_REF_JITTER" VALUE="0.010"/>
+        <PARAMETER NAME="PLL_CLKOUT0_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKOUT0_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="PLL_CLKOUT0_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="PLL_CLKOUT1_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKOUT1_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="PLL_CLKOUT1_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="PLL_CLKOUT2_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKOUT2_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="PLL_CLKOUT2_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="PLL_CLKOUT3_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKOUT3_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="PLL_CLKOUT3_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="PLL_CLKOUT4_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKOUT4_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="PLL_CLKOUT4_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="PLL_CLKOUT5_DIVIDE" VALUE="1"/>
+        <PARAMETER NAME="PLL_CLKOUT5_DUTY_CYCLE" VALUE="0.500"/>
+        <PARAMETER NAME="PLL_CLKOUT5_PHASE" VALUE="0.000"/>
+        <PARAMETER NAME="RESET_TYPE" VALUE="ACTIVE_HIGH"/>
+        <PARAMETER NAME="USE_SAFE_CLOCK_STARTUP" VALUE="false"/>
+        <PARAMETER NAME="USE_CLOCK_SEQUENCING" VALUE="false"/>
+        <PARAMETER NAME="CLKOUT1_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="CLKOUT2_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="CLKOUT3_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="CLKOUT4_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="CLKOUT5_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="CLKOUT6_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="CLKOUT7_SEQUENCE_NUMBER" VALUE="1"/>
+        <PARAMETER NAME="USE_BOARD_FLOW" VALUE="false"/>
+        <PARAMETER NAME="CLK_IN1_BOARD_INTERFACE" VALUE="Custom"/>
+        <PARAMETER NAME="CLK_IN2_BOARD_INTERFACE" VALUE="Custom"/>
+        <PARAMETER NAME="DIFF_CLK_IN1_BOARD_INTERFACE" VALUE="Custom"/>
+        <PARAMETER NAME="DIFF_CLK_IN2_BOARD_INTERFACE" VALUE="Custom"/>
+        <PARAMETER NAME="AUTO_PRIMITIVE" VALUE="MMCM"/>
+        <PARAMETER NAME="RESET_BOARD_INTERFACE" VALUE="Custom"/>
+        <PARAMETER NAME="ENABLE_CDDC" VALUE="false"/>
+        <PARAMETER NAME="CDDCDONE_PORT" VALUE="cddcdone"/>
+        <PARAMETER NAME="CDDCREQ_PORT" VALUE="cddcreq"/>
+        <PARAMETER NAME="ENABLE_CLKOUTPHY" VALUE="false"/>
+        <PARAMETER NAME="CLKOUTPHY_REQUESTED_FREQ" VALUE="600.000"/>
+        <PARAMETER NAME="CLKOUT1_JITTER" VALUE="130.958"/>
+        <PARAMETER NAME="CLKOUT1_PHASE_ERROR" VALUE="98.575"/>
+        <PARAMETER NAME="CLKOUT2_JITTER" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT2_PHASE_ERROR" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT3_JITTER" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT3_PHASE_ERROR" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT4_JITTER" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT4_PHASE_ERROR" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT5_JITTER" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT5_PHASE_ERROR" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT6_JITTER" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT6_PHASE_ERROR" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT7_JITTER" VALUE="0.0"/>
+        <PARAMETER NAME="CLKOUT7_PHASE_ERROR" VALUE="0.0"/>
+        <PARAMETER NAME="INPUT_MODE" VALUE="frequency"/>
+        <PARAMETER NAME="INTERFACE_SELECTION" VALUE="Enable_AXI"/>
+        <PARAMETER NAME="AXI_DRP" VALUE="false"/>
+        <PARAMETER NAME="PHASE_DUTY_CONFIG" VALUE="false"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="reset" SIGIS="rst" SIGNAME="External_Ports_reset_rtl_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="reset_rtl_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk_in1" SIGIS="clk" SIGNAME="External_Ports_clk_100MHz">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk_100MHz"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="O" NAME="clk_out1" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="slowest_sync_clk"/>
+            <CONNECTION INSTANCE="PC_0" PORT="clk"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="clk"/>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="clk"/>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="clk"/>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="clk"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="clk"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="clk"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="locked" SIGIS="undef" SIGNAME="clk_wiz_locked">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="dcm_locked"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/ex_mem_reg_0" HWVERSION="1.0" INSTANCE="ex_mem_reg_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ex_mem_reg" VLNV="xilinx.com:module_ref:ex_mem_reg:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_ex_mem_reg_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="xlconstant_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlconstant_0" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="hold" SIGIS="undef" SIGNAME="xlconstant_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlconstant_0" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_ALUOut_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUOut_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="WriteData_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_WriteData_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="WriteData_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_plus_4_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_plus_4_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rd_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rd_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="RegWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_RegWrite_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="RegWrite_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="JumpWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_JumpWrite_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="JumpWrite_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemtoReg_E" SIGIS="undef" SIGNAME="ID_EX_0_MentoReg_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="MentoReg_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_MenWrite_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="MenWrite_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_func3_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault_code_e" RIGHT="0" SIGIS="undef" SIGNAME="xlconstant_1_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlconstant_1" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="ALUOut_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_ALUOut_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_2" PORT="data1"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ALUOut_M"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="ALUOut_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="store_data_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_store_data_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="store_data_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_plus_4_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_PC_plus_4_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_2" PORT="data2"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="PC_plus_4_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="rd_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_rd_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_M"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="rd_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="reg_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_reg_write_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="reg_write_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="JumpWrite_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_JumpWrite_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_2" PORT="sel"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="JumpWrite_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="MemtoReg_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_MemtoReg_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="MemtoReg_M"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="MemtoReg_M"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="MemtoReg_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mem_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_mem_write_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="mem_write_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="func3_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_func3_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="func3_m"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="func3_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="fault_code_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_fault_code_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="fault_code_m"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/ex_stage_0" HWVERSION="1.0" INSTANCE="ex_stage_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ex_stage" VLNV="xilinx.com:module_ref:ex_stage:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_ex_stage_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="1" NAME="PCSel_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PCSel_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PCSel_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ALUSrc_E" SIGIS="undef" SIGNAME="ID_EX_0_ALUSrc_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUSrc_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Data1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data1_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data1_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Data2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data2_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="forward_a_e" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardA_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="forward_b_e" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardB_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="forward_data_m" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_2_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_2" PORT="data_seled"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="wb_data_w" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Imm_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Imm_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Imm_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="ALUctl_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_ALUctl_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUctl_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="ALUOut_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_ALUOut_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="ALUOut"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Branchd1" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Branchd1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Branchd2" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="Branch_0" PORT="Branchd2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="WriteData_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_WriteData_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="WriteData_E"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/mem_stage_0" HWVERSION="1.0" INSTANCE="mem_stage_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mem_stage" VLNV="xilinx.com:module_ref:mem_stage:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_mem_stage_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="hold_m" SIGIS="undef" SIGNAME="xlconstant_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlconstant_0" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_ALUOut_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="store_data_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_store_data_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="store_data_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_rd_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rd_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="reg_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_reg_write_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="reg_write_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemtoReg_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_MemtoReg_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemtoReg_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="mem_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_mem_write_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="mem_write_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_func3_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="func3_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault_code_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_fault_code_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="fault_code_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="addr_error_m" SIGIS="undef" SIGNAME="ram_adapter_0_addr_error_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="addr_error_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="dmem_req_valid" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_req_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="dmem_req_addr" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_addr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_req_addr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="dmem_req_write" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_write">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_req_write"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="dmem_req_wdata" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_wdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_req_wdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="dmem_req_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_wstrb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_req_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="mem_out_rd" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_rd">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="rd_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mem_out_reg_write" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_reg_write">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_M"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="reg_write_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="mem_out_fault_code" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_fault_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="fault_code_m"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/mem_wb_reg_0" HWVERSION="1.0" INSTANCE="mem_wb_reg_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mem_wb_reg" VLNV="xilinx.com:module_ref:mem_wb_reg:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_mem_wb_reg_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="xlconstant_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlconstant_0" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="hold" SIGIS="undef" SIGNAME="xlconstant_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlconstant_0" PORT="dout"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_m" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_rd">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="mem_out_rd"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="reg_write_m" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_reg_write">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="mem_out_reg_write"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="JumpWrite_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_JumpWrite_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="JumpWrite_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemtoReg_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_MemtoReg_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemtoReg_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_ALUOut_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_func3_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="func3_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_PC_plus_4_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_plus_4_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault_code_m" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_fault_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="mem_out_fault_code"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="rd_w" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_rd_w">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="rd_w"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="reg_write_w" SIGIS="undef" SIGNAME="mem_wb_reg_0_reg_write_w">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="reg_write_w"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="JumpWrite_W" SIGIS="undef" SIGNAME="mem_wb_reg_0_JumpWrite_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="JumpWrite_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="MemtoReg_W" SIGIS="undef" SIGNAME="mem_wb_reg_0_MemtoReg_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="MemtoReg_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="ALUOut_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_ALUOut_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="ALUOut_W"/>
+            <CONNECTION INSTANCE="External_Ports" PORT="ALUO"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="func3_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_func3_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="func3_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="PC_plus_4_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_PC_plus_4_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="PC_plus_4_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="fault_code_w" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_fault_code_w">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="fault_code_w"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/mux_2_1_0" HWVERSION="1.0" INSTANCE="mux_2_1_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mux_2_1" VLNV="xilinx.com:module_ref:mux_2_1:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_mux_2_1_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="data1" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="rd1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="data2" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="sel" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardA_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="data_seled" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_0_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data1_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/mux_2_1_1" HWVERSION="1.0" INSTANCE="mux_2_1_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mux_2_1" VLNV="xilinx.com:module_ref:mux_2_1:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_mux_2_1_0_1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="data1" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="rd2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="data2" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="sel" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardB_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="data_seled" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_1_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/mux_2_1_2" HWVERSION="1.0" INSTANCE="mux_2_1_2" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mux_2_1" VLNV="xilinx.com:module_ref:mux_2_1:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_mux_2_1_2_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="data1" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_ALUOut_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="data2" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_PC_plus_4_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_plus_4_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="sel" SIGIS="undef" SIGNAME="ex_mem_reg_0_JumpWrite_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="JumpWrite_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="data_seled" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_2_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="forward_data_m"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/ram_adapter_0" HWVERSION="1.0" INSTANCE="ram_adapter_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ram_adapter" VLNV="xilinx.com:module_ref:ram_adapter:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_ram_adapter_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="dmem_req_valid" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="dmem_req_valid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="dmem_req_addr" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_addr">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="dmem_req_addr"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="dmem_req_write" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_write">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="dmem_req_write"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="dmem_req_wdata" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_wdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="dmem_req_wdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="dmem_req_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_wstrb">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="dmem_req_wstrb"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="addr_error_m" SIGIS="undef" SIGNAME="ram_adapter_0_addr_error_m">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="addr_error_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="dmem_rsp_rdata" RIGHT="0" SIGIS="undef" SIGNAME="ram_adapter_0_dmem_rsp_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="dmem_rsp_rdata"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="13" FULLNAME="/rst_clk_wiz_100M" HWVERSION="5.0" INSTANCE="rst_clk_wiz_100M" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="proc_sys_reset" VLNV="xilinx.com:ip:proc_sys_reset:5.0">
+      <DOCUMENTS>
+        <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=proc_sys_reset;v=v5_0;d=pg164-proc-sys-reset.pdf"/>
+      </DOCUMENTS>
+      <PARAMETERS>
+        <PARAMETER NAME="C_FAMILY" VALUE="artix7"/>
+        <PARAMETER NAME="C_EXT_RST_WIDTH" VALUE="4"/>
+        <PARAMETER NAME="C_AUX_RST_WIDTH" VALUE="4"/>
+        <PARAMETER NAME="C_EXT_RESET_HIGH" VALUE="0"/>
+        <PARAMETER NAME="C_AUX_RESET_HIGH" VALUE="0"/>
+        <PARAMETER NAME="C_NUM_BUS_RST" VALUE="1"/>
+        <PARAMETER NAME="C_NUM_PERP_RST" VALUE="1"/>
+        <PARAMETER NAME="C_NUM_INTERCONNECT_ARESETN" VALUE="1"/>
+        <PARAMETER NAME="C_NUM_PERP_ARESETN" VALUE="1"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_rst_clk_wiz_100M_0"/>
+        <PARAMETER NAME="USE_BOARD_FLOW" VALUE="false"/>
+        <PARAMETER NAME="RESET_BOARD_INTERFACE" VALUE="Custom"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="slowest_sync_clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ext_reset_in" SIGIS="rst" SIGNAME="External_Ports_reset_rtl_0_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="reset_rtl_0_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="aux_reset_in" SIGIS="rst"/>
+        <PORT DIR="I" NAME="mb_debug_sys_rst" SIGIS="rst"/>
+        <PORT DIR="I" NAME="dcm_locked" SIGIS="undef" SIGNAME="clk_wiz_locked">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="locked"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="mb_reset" SIGIS="rst"/>
+        <PORT DIR="O" LEFT="0" NAME="bus_struct_reset" RIGHT="0" SIGIS="rst"/>
+        <PORT DIR="O" LEFT="0" NAME="peripheral_reset" RIGHT="0" SIGIS="rst"/>
+        <PORT DIR="O" LEFT="0" NAME="interconnect_aresetn" RIGHT="0" SIGIS="rst"/>
+        <PORT DIR="O" LEFT="0" NAME="peripheral_aresetn" RIGHT="0" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="PC_0" PORT="rst"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rst"/>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="rst"/>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="rst"/>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="rst"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="rst"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rst"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="rst"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="rst"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/wb_stage_0" HWVERSION="1.0" INSTANCE="wb_stage_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="wb_stage" VLNV="xilinx.com:module_ref:wb_stage:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_wb_stage_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="reg_write_w" SIGIS="undef" SIGNAME="mem_wb_reg_0_reg_write_w">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="reg_write_w"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="rd_w" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_rd_w">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="rd_w"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="JumpWrite_W" SIGIS="undef" SIGNAME="mem_wb_reg_0_JumpWrite_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="JumpWrite_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="MemtoReg_W" SIGIS="undef" SIGNAME="mem_wb_reg_0_MemtoReg_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="MemtoReg_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_ALUOut_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ALUOut_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="func3_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_func3_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="func3_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="dmem_rsp_rdata" RIGHT="0" SIGIS="undef" SIGNAME="ram_adapter_0_dmem_rsp_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_rsp_rdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_plus_4_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_PC_plus_4_W">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="PC_plus_4_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault_code_w" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_fault_code_w">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="fault_code_w"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="we3" SIGIS="undef" SIGNAME="wb_stage_0_we3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="we"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="a3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_a3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr3"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_W"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="wd3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_0" PORT="data2"/>
+            <CONNECTION INSTANCE="mux_2_1_1" PORT="data2"/>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="wd3"/>
+            <CONNECTION INSTANCE="ex_stage_0" PORT="wb_data_w"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="6" FULLNAME="/xlconstant_0" HWVERSION="1.1" INSTANCE="xlconstant_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconstant" VLNV="xilinx.com:ip:xlconstant:1.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CONST_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="CONST_VAL" VALUE="0x0"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlconstant_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="O" LEFT="0" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="xlconstant_0_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="flush"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="hold"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="flush"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="hold"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="hold_m"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="6" FULLNAME="/xlconstant_1" HWVERSION="1.1" INSTANCE="xlconstant_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconstant" VLNV="xilinx.com:ip:xlconstant:1.1">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="CONST_WIDTH" VALUE="4"/>
+        <PARAMETER NAME="CONST_VAL" VALUE="0x0"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlconstant_1_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="xlconstant_1_dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="fault_code_e"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_0" HWVERSION="1.0" INSTANCE="xlslice_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="14"/>
+        <PARAMETER NAME="DIN_TO" VALUE="12"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_0_0"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="3"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_0_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_D"/>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="func3"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_1" HWVERSION="1.0" INSTANCE="xlslice_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="11"/>
+        <PARAMETER NAME="DIN_TO" VALUE="7"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_0_1"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="5"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_1_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rd_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_2" HWVERSION="1.0" INSTANCE="xlslice_2" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="24"/>
+        <PARAMETER NAME="DIN_TO" VALUE="20"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_0_2"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="5"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_2_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rs2_D"/>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr2"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs2_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_3" HWVERSION="1.0" INSTANCE="xlslice_3" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="19"/>
+        <PARAMETER NAME="DIN_TO" VALUE="15"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_0_3"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="5"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rs1_D"/>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr1"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs1_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_4" HWVERSION="1.0" INSTANCE="xlslice_4" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="6"/>
+        <PARAMETER NAME="DIN_TO" VALUE="0"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_0_4"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="7"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="6" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_4_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="op"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_5" HWVERSION="1.0" INSTANCE="xlslice_5" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="30"/>
+        <PARAMETER NAME="DIN_TO" VALUE="30"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_0_5"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="0" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_5_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="func7"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+  </MODULES>
+
+</EDKSYSTEM>
