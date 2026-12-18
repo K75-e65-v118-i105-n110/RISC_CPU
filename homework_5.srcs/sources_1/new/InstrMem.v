@@ -34,7 +34,7 @@ module InstrMem(
     initial begin
         for (i = 0; i < DEPTH; i = i + 1)
             mem[i] = `NOP;
-        $readmemh("../../homework_5.srcs/sources_1/new/program.hex", mem);
+        $readmemh("program.hex", mem);
     end
 
     always @(*) begin

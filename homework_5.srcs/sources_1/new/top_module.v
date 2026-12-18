@@ -21,9 +21,8 @@
 
 
 module top_module(
-    input clk_100MHz,  
-    input reset_rtl_0, 
-    input endmreset_rtl_0_0,
+    input clk_100MHz,
+    input reset_rtl_0,
     output test
     );
     
@@ -32,7 +31,7 @@ module top_module(
    (.ALUO(ALUO),
     .clk_100MHz(clk_100MHz),
     .reset_rtl_0(reset_rtl_0),
-    .reset_rtl_0_0(reset_rtl_0_0));
+    .reset_rtl_0_0(~reset_rtl_0)); // ext_reset_in is active low
 
     assign test = ^ALUO;
 endmodule
