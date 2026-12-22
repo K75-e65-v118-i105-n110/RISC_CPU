@@ -61,7 +61,6 @@ module CPU_wb_stage_0_0 (
   JumpWrite_W,
   MemtoReg_W,
   ALUOut_W,
-  func3_W,
   dmem_rsp_rdata,
   PC_plus_4_W,
   fault_code_w,
@@ -76,11 +75,10 @@ input wire [4 : 0] rd_w;
 input wire JumpWrite_W;
 input wire MemtoReg_W;
 input wire [31 : 0] ALUOut_W;
-input wire [2 : 0] func3_W;
 input wire [31 : 0] dmem_rsp_rdata;
 input wire [31 : 0] PC_plus_4_W;
 input wire [3 : 0] fault_code_w;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
 input wire rst;
 output wire we3;
@@ -93,7 +91,6 @@ output wire [31 : 0] wd3;
     .JumpWrite_W(JumpWrite_W),
     .MemtoReg_W(MemtoReg_W),
     .ALUOut_W(ALUOut_W),
-    .func3_W(func3_W),
     .dmem_rsp_rdata(dmem_rsp_rdata),
     .PC_plus_4_W(PC_plus_4_W),
     .fault_code_w(fault_code_w),

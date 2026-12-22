@@ -56,7 +56,7 @@
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module CPU_Branch_0_0 (
   PC_F,
-  PC_E,
+  PC_M,
   instr_F,
   clk,
   rst,
@@ -64,12 +64,15 @@ module CPU_Branch_0_0 (
   Jalr_E,
   Jal_E,
   Branch_E,
-  Branchd1,
-  Branchd2,
+  Jalr_M,
+  Jal_M,
+  Branch_M,
+  PostTaken_E,
+  PostTaken_M,
   PredTarget_E,
   PredTaken_E,
-  ALUOut,
-  func3,
+  ALUOut_M,
+  ALUOut_E,
   PC_plus_4_F,
   PC_plus_4_E,
   PredTarget_F,
@@ -79,24 +82,27 @@ module CPU_Branch_0_0 (
 );
 
 input wire [31 : 0] PC_F;
-input wire [31 : 0] PC_E;
+input wire [31 : 0] PC_M;
 input wire [31 : 0] instr_F;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
 input wire rst;
 input wire stall;
 input wire Jalr_E;
 input wire Jal_E;
 input wire Branch_E;
-input wire [31 : 0] Branchd1;
-input wire [31 : 0] Branchd2;
+input wire Jalr_M;
+input wire Jal_M;
+input wire Branch_M;
+input wire PostTaken_E;
+input wire PostTaken_M;
 input wire [31 : 0] PredTarget_E;
 input wire PredTaken_E;
-input wire [31 : 0] ALUOut;
-input wire [2 : 0] func3;
+input wire [31 : 0] ALUOut_M;
+input wire [31 : 0] ALUOut_E;
 input wire [31 : 0] PC_plus_4_F;
 input wire [31 : 0] PC_plus_4_E;
 output wire [31 : 0] PredTarget_F;
@@ -108,7 +114,7 @@ output wire Predtaken_F;
     .RAS_DEPTH(16)
   ) inst (
     .PC_F(PC_F),
-    .PC_E(PC_E),
+    .PC_M(PC_M),
     .instr_F(instr_F),
     .clk(clk),
     .rst(rst),
@@ -116,12 +122,15 @@ output wire Predtaken_F;
     .Jalr_E(Jalr_E),
     .Jal_E(Jal_E),
     .Branch_E(Branch_E),
-    .Branchd1(Branchd1),
-    .Branchd2(Branchd2),
+    .Jalr_M(Jalr_M),
+    .Jal_M(Jal_M),
+    .Branch_M(Branch_M),
+    .PostTaken_E(PostTaken_E),
+    .PostTaken_M(PostTaken_M),
     .PredTarget_E(PredTarget_E),
     .PredTaken_E(PredTaken_E),
-    .ALUOut(ALUOut),
-    .func3(func3),
+    .ALUOut_M(ALUOut_M),
+    .ALUOut_E(ALUOut_E),
     .PC_plus_4_F(PC_plus_4_F),
     .PC_plus_4_E(PC_plus_4_E),
     .PredTarget_F(PredTarget_F),

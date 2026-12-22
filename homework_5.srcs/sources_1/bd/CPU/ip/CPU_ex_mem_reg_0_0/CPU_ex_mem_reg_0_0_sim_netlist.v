@@ -1,7 +1,7 @@
 // Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-// Date        : Wed Dec 16 17:12:37 2026
+// Date        : Tue Dec 22 17:38:45 2026
 // Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_ex_mem_reg_0_0/CPU_ex_mem_reg_0_0_sim_netlist.v
@@ -30,6 +30,11 @@ module CPU_ex_mem_reg_0_0
     MemWrite_E,
     func3_E,
     fault_code_e,
+    PC_E,
+    PostTaken_E,
+    Branch_E,
+    Jal_E,
+    Jalr_E,
     ALUOut_M,
     store_data_m,
     PC_plus_4_M,
@@ -39,9 +44,14 @@ module CPU_ex_mem_reg_0_0
     MemtoReg_M,
     mem_write_m,
     func3_m,
-    fault_code_m);
+    fault_code_m,
+    PC_M,
+    PostTaken_M,
+    Branch_M,
+    Jal_M,
+    Jalr_M);
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *) input clk;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input rst;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *) input rst;
   input flush;
   input hold;
   input [31:0]ALUOut_E;
@@ -54,6 +64,11 @@ module CPU_ex_mem_reg_0_0
   input MemWrite_E;
   input [2:0]func3_E;
   input [3:0]fault_code_e;
+  input [31:0]PC_E;
+  input PostTaken_E;
+  input Branch_E;
+  input Jal_E;
+  input Jalr_E;
   output [31:0]ALUOut_M;
   output [31:0]store_data_m;
   output [31:0]PC_plus_4_M;
@@ -64,16 +79,31 @@ module CPU_ex_mem_reg_0_0
   output mem_write_m;
   output [2:0]func3_m;
   output [3:0]fault_code_m;
+  output [31:0]PC_M;
+  output PostTaken_M;
+  output Branch_M;
+  output Jal_M;
+  output Jalr_M;
 
   wire [31:0]ALUOut_E;
   wire [31:0]ALUOut_M;
+  wire Branch_E;
+  wire Branch_M;
+  wire Jal_E;
+  wire Jal_M;
+  wire Jalr_E;
+  wire Jalr_M;
   wire JumpWrite_E;
   wire JumpWrite_M;
   wire MemWrite_E;
   wire MemtoReg_E;
   wire MemtoReg_M;
+  wire [31:0]PC_E;
+  wire [31:0]PC_M;
   wire [31:0]PC_plus_4_E;
   wire [31:0]PC_plus_4_M;
+  wire PostTaken_E;
+  wire PostTaken_M;
   wire RegWrite_E;
   wire [31:0]WriteData_E;
   wire clk;
@@ -93,13 +123,23 @@ module CPU_ex_mem_reg_0_0
   CPU_ex_mem_reg_0_0_ex_mem_reg inst
        (.ALUOut_E(ALUOut_E),
         .ALUOut_M(ALUOut_M),
+        .Branch_E(Branch_E),
+        .Branch_M(Branch_M),
+        .Jal_E(Jal_E),
+        .Jal_M(Jal_M),
+        .Jalr_E(Jalr_E),
+        .Jalr_M(Jalr_M),
         .JumpWrite_E(JumpWrite_E),
         .JumpWrite_M(JumpWrite_M),
         .MemWrite_E(MemWrite_E),
         .MemtoReg_E(MemtoReg_E),
         .MemtoReg_M(MemtoReg_M),
+        .PC_E(PC_E),
+        .PC_M(PC_M),
         .PC_plus_4_E(PC_plus_4_E),
         .PC_plus_4_M(PC_plus_4_M),
+        .PostTaken_E(PostTaken_E),
+        .PostTaken_M(PostTaken_M),
         .RegWrite_E(RegWrite_E),
         .WriteData_E(WriteData_E),
         .clk(clk),
@@ -129,6 +169,11 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
     mem_write_m,
     func3_m,
     fault_code_m,
+    PC_M,
+    PostTaken_M,
+    Branch_M,
+    Jal_M,
+    Jalr_M,
     ALUOut_E,
     clk,
     WriteData_E,
@@ -140,6 +185,11 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
     MemWrite_E,
     func3_E,
     fault_code_e,
+    PC_E,
+    PostTaken_E,
+    Branch_E,
+    Jal_E,
+    Jalr_E,
     hold,
     rst,
     flush);
@@ -153,6 +203,11 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
   output mem_write_m;
   output [2:0]func3_m;
   output [3:0]fault_code_m;
+  output [31:0]PC_M;
+  output PostTaken_M;
+  output Branch_M;
+  output Jal_M;
+  output Jalr_M;
   input [31:0]ALUOut_E;
   input clk;
   input [31:0]WriteData_E;
@@ -164,6 +219,11 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
   input MemWrite_E;
   input [2:0]func3_E;
   input [3:0]fault_code_e;
+  input [31:0]PC_E;
+  input PostTaken_E;
+  input Branch_E;
+  input Jal_E;
+  input Jalr_E;
   input hold;
   input rst;
   input flush;
@@ -171,13 +231,23 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
   wire [31:0]ALUOut_E;
   wire [31:0]ALUOut_M;
   wire \ALUOut_M[31]_i_1_n_0 ;
+  wire Branch_E;
+  wire Branch_M;
+  wire Jal_E;
+  wire Jal_M;
+  wire Jalr_E;
+  wire Jalr_M;
   wire JumpWrite_E;
   wire JumpWrite_M;
   wire MemWrite_E;
   wire MemtoReg_E;
   wire MemtoReg_M;
+  wire [31:0]PC_E;
+  wire [31:0]PC_M;
   wire [31:0]PC_plus_4_E;
   wire [31:0]PC_plus_4_M;
+  wire PostTaken_E;
+  wire PostTaken_M;
   wire RegWrite_E;
   wire [31:0]WriteData_E;
   wire clk;
@@ -398,6 +468,24 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
         .D(ALUOut_E[9]),
         .Q(ALUOut_M[9]),
         .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE Branch_M_reg
+       (.C(clk),
+        .CE(p_1_in),
+        .D(Branch_E),
+        .Q(Branch_M),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE Jal_M_reg
+       (.C(clk),
+        .CE(p_1_in),
+        .D(Jal_E),
+        .Q(Jal_M),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE Jalr_M_reg
+       (.C(clk),
+        .CE(p_1_in),
+        .D(Jalr_E),
+        .Q(Jalr_M),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
   FDRE JumpWrite_M_reg
        (.C(clk),
         .CE(p_1_in),
@@ -409,6 +497,198 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
         .CE(p_1_in),
         .D(MemtoReg_E),
         .Q(MemtoReg_M),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[0] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[0]),
+        .Q(PC_M[0]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[10] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[10]),
+        .Q(PC_M[10]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[11] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[11]),
+        .Q(PC_M[11]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[12] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[12]),
+        .Q(PC_M[12]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[13] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[13]),
+        .Q(PC_M[13]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[14] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[14]),
+        .Q(PC_M[14]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[15] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[15]),
+        .Q(PC_M[15]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[16] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[16]),
+        .Q(PC_M[16]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[17] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[17]),
+        .Q(PC_M[17]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[18] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[18]),
+        .Q(PC_M[18]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[19] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[19]),
+        .Q(PC_M[19]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[1] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[1]),
+        .Q(PC_M[1]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[20] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[20]),
+        .Q(PC_M[20]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[21] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[21]),
+        .Q(PC_M[21]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[22] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[22]),
+        .Q(PC_M[22]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[23] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[23]),
+        .Q(PC_M[23]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[24] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[24]),
+        .Q(PC_M[24]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[25] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[25]),
+        .Q(PC_M[25]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[26] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[26]),
+        .Q(PC_M[26]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[27] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[27]),
+        .Q(PC_M[27]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[28] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[28]),
+        .Q(PC_M[28]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[29] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[29]),
+        .Q(PC_M[29]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[2] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[2]),
+        .Q(PC_M[2]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[30] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[30]),
+        .Q(PC_M[30]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[31] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[31]),
+        .Q(PC_M[31]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[3] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[3]),
+        .Q(PC_M[3]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[4] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[4]),
+        .Q(PC_M[4]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[5] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[5]),
+        .Q(PC_M[5]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[6] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[6]),
+        .Q(PC_M[6]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[7] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[7]),
+        .Q(PC_M[7]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[8] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[8]),
+        .Q(PC_M[8]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE \PC_M_reg[9] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PC_E[9]),
+        .Q(PC_M[9]),
         .R(\ALUOut_M[31]_i_1_n_0 ));
   FDRE \PC_plus_4_M_reg[0] 
        (.C(clk),
@@ -601,6 +881,12 @@ module CPU_ex_mem_reg_0_0_ex_mem_reg
         .CE(p_1_in),
         .D(PC_plus_4_E[9]),
         .Q(PC_plus_4_M[9]),
+        .R(\ALUOut_M[31]_i_1_n_0 ));
+  FDRE PostTaken_M_reg
+       (.C(clk),
+        .CE(p_1_in),
+        .D(PostTaken_E),
+        .Q(PostTaken_M),
         .R(\ALUOut_M[31]_i_1_n_0 ));
   FDRE \fault_code_m_reg[0] 
        (.C(clk),

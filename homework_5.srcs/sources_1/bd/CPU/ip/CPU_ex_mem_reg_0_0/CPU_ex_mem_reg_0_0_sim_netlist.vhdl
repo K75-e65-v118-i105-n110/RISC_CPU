@@ -1,7 +1,7 @@
 -- Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
--- Date        : Wed Dec 16 17:12:37 2026
+-- Date        : Tue Dec 22 17:38:45 2026
 -- Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_ex_mem_reg_0_0/CPU_ex_mem_reg_0_0_sim_netlist.vhdl
@@ -26,6 +26,11 @@ entity CPU_ex_mem_reg_0_0_ex_mem_reg is
     mem_write_m : out STD_LOGIC;
     func3_m : out STD_LOGIC_VECTOR ( 2 downto 0 );
     fault_code_m : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    PC_M : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    PostTaken_M : out STD_LOGIC;
+    Branch_M : out STD_LOGIC;
+    Jal_M : out STD_LOGIC;
+    Jalr_M : out STD_LOGIC;
     ALUOut_E : in STD_LOGIC_VECTOR ( 31 downto 0 );
     clk : in STD_LOGIC;
     WriteData_E : in STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -37,6 +42,11 @@ entity CPU_ex_mem_reg_0_0_ex_mem_reg is
     MemWrite_E : in STD_LOGIC;
     func3_E : in STD_LOGIC_VECTOR ( 2 downto 0 );
     fault_code_e : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    PC_E : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    PostTaken_E : in STD_LOGIC;
+    Branch_E : in STD_LOGIC;
+    Jal_E : in STD_LOGIC;
+    Jalr_E : in STD_LOGIC;
     hold : in STD_LOGIC;
     rst : in STD_LOGIC;
     flush : in STD_LOGIC
@@ -322,6 +332,30 @@ begin
       Q => ALUOut_M(9),
       R => \ALUOut_M[31]_i_1_n_0\
     );
+Branch_M_reg: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => Branch_E,
+      Q => Branch_M,
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+Jal_M_reg: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => Jal_E,
+      Q => Jal_M,
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+Jalr_M_reg: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => Jalr_E,
+      Q => Jalr_M,
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
 JumpWrite_M_reg: unisim.vcomponents.FDRE
      port map (
       C => clk,
@@ -336,6 +370,262 @@ MemtoReg_M_reg: unisim.vcomponents.FDRE
       CE => p_1_in,
       D => MemtoReg_E,
       Q => MemtoReg_M,
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(0),
+      Q => PC_M(0),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(10),
+      Q => PC_M(10),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(11),
+      Q => PC_M(11),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(12),
+      Q => PC_M(12),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(13),
+      Q => PC_M(13),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(14),
+      Q => PC_M(14),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(15),
+      Q => PC_M(15),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(16),
+      Q => PC_M(16),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(17),
+      Q => PC_M(17),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(18),
+      Q => PC_M(18),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(19),
+      Q => PC_M(19),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(1),
+      Q => PC_M(1),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(20),
+      Q => PC_M(20),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(21),
+      Q => PC_M(21),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(22),
+      Q => PC_M(22),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(23),
+      Q => PC_M(23),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(24),
+      Q => PC_M(24),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(25),
+      Q => PC_M(25),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(26),
+      Q => PC_M(26),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(27),
+      Q => PC_M(27),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(28),
+      Q => PC_M(28),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(29),
+      Q => PC_M(29),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(2),
+      Q => PC_M(2),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(30),
+      Q => PC_M(30),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(31),
+      Q => PC_M(31),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(3),
+      Q => PC_M(3),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(4),
+      Q => PC_M(4),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(5),
+      Q => PC_M(5),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(6),
+      Q => PC_M(6),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(7),
+      Q => PC_M(7),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(8),
+      Q => PC_M(8),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+\PC_M_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PC_E(9),
+      Q => PC_M(9),
       R => \ALUOut_M[31]_i_1_n_0\
     );
 \PC_plus_4_M_reg[0]\: unisim.vcomponents.FDRE
@@ -592,6 +882,14 @@ MemtoReg_M_reg: unisim.vcomponents.FDRE
       CE => p_1_in,
       D => PC_plus_4_E(9),
       Q => PC_plus_4_M(9),
+      R => \ALUOut_M[31]_i_1_n_0\
+    );
+PostTaken_M_reg: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => PostTaken_E,
+      Q => PostTaken_M,
       R => \ALUOut_M[31]_i_1_n_0\
     );
 \fault_code_m_reg[0]\: unisim.vcomponents.FDRE
@@ -983,6 +1281,11 @@ entity CPU_ex_mem_reg_0_0 is
     MemWrite_E : in STD_LOGIC;
     func3_E : in STD_LOGIC_VECTOR ( 2 downto 0 );
     fault_code_e : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    PC_E : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    PostTaken_E : in STD_LOGIC;
+    Branch_E : in STD_LOGIC;
+    Jal_E : in STD_LOGIC;
+    Jalr_E : in STD_LOGIC;
     ALUOut_M : out STD_LOGIC_VECTOR ( 31 downto 0 );
     store_data_m : out STD_LOGIC_VECTOR ( 31 downto 0 );
     PC_plus_4_M : out STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -992,7 +1295,12 @@ entity CPU_ex_mem_reg_0_0 is
     MemtoReg_M : out STD_LOGIC;
     mem_write_m : out STD_LOGIC;
     func3_m : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    fault_code_m : out STD_LOGIC_VECTOR ( 3 downto 0 )
+    fault_code_m : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    PC_M : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    PostTaken_M : out STD_LOGIC;
+    Branch_M : out STD_LOGIC;
+    Jal_M : out STD_LOGIC;
+    Jalr_M : out STD_LOGIC
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of CPU_ex_mem_reg_0_0 : entity is true;
@@ -1012,19 +1320,29 @@ architecture STRUCTURE of CPU_ex_mem_reg_0_0 is
   attribute X_INTERFACE_PARAMETER : string;
   attribute X_INTERFACE_PARAMETER of clk : signal is "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of rst : signal is "xilinx.com:signal:reset:1.0 rst RST";
-  attribute X_INTERFACE_PARAMETER of rst : signal is "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0";
+  attribute X_INTERFACE_PARAMETER of rst : signal is "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0";
 begin
 inst: entity work.CPU_ex_mem_reg_0_0_ex_mem_reg
      port map (
       ALUOut_E(31 downto 0) => ALUOut_E(31 downto 0),
       ALUOut_M(31 downto 0) => ALUOut_M(31 downto 0),
+      Branch_E => Branch_E,
+      Branch_M => Branch_M,
+      Jal_E => Jal_E,
+      Jal_M => Jal_M,
+      Jalr_E => Jalr_E,
+      Jalr_M => Jalr_M,
       JumpWrite_E => JumpWrite_E,
       JumpWrite_M => JumpWrite_M,
       MemWrite_E => MemWrite_E,
       MemtoReg_E => MemtoReg_E,
       MemtoReg_M => MemtoReg_M,
+      PC_E(31 downto 0) => PC_E(31 downto 0),
+      PC_M(31 downto 0) => PC_M(31 downto 0),
       PC_plus_4_E(31 downto 0) => PC_plus_4_E(31 downto 0),
       PC_plus_4_M(31 downto 0) => PC_plus_4_M(31 downto 0),
+      PostTaken_E => PostTaken_E,
+      PostTaken_M => PostTaken_M,
       RegWrite_E => RegWrite_E,
       WriteData_E(31 downto 0) => WriteData_E(31 downto 0),
       clk => clk,

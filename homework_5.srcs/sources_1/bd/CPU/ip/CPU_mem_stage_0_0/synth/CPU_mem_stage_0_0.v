@@ -64,6 +64,7 @@ module CPU_mem_stage_0_0 (
   reg_write_m,
   MemtoReg_M,
   mem_write_m,
+  dmem_rsp_rdata,
   func3_m,
   fault_code_m,
   addr_error_m,
@@ -74,10 +75,11 @@ module CPU_mem_stage_0_0 (
   dmem_req_wstrb,
   mem_out_rd,
   mem_out_reg_write,
-  mem_out_fault_code
+  mem_out_fault_code,
+  ReadData_M
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
 input wire rst;
 input wire hold_m;
@@ -87,6 +89,7 @@ input wire [4 : 0] rd_m;
 input wire reg_write_m;
 input wire MemtoReg_M;
 input wire mem_write_m;
+input wire [31 : 0] dmem_rsp_rdata;
 input wire [2 : 0] func3_m;
 input wire [3 : 0] fault_code_m;
 input wire addr_error_m;
@@ -98,6 +101,7 @@ output wire [3 : 0] dmem_req_wstrb;
 output wire [4 : 0] mem_out_rd;
 output wire mem_out_reg_write;
 output wire [3 : 0] mem_out_fault_code;
+output wire [31 : 0] ReadData_M;
 
   mem_stage inst (
     .rst(rst),
@@ -108,6 +112,7 @@ output wire [3 : 0] mem_out_fault_code;
     .reg_write_m(reg_write_m),
     .MemtoReg_M(MemtoReg_M),
     .mem_write_m(mem_write_m),
+    .dmem_rsp_rdata(dmem_rsp_rdata),
     .func3_m(func3_m),
     .fault_code_m(fault_code_m),
     .addr_error_m(addr_error_m),
@@ -118,6 +123,7 @@ output wire [3 : 0] mem_out_fault_code;
     .dmem_req_wstrb(dmem_req_wstrb),
     .mem_out_rd(mem_out_rd),
     .mem_out_reg_write(mem_out_reg_write),
-    .mem_out_fault_code(mem_out_fault_code)
+    .mem_out_fault_code(mem_out_fault_code),
+    .ReadData_M(ReadData_M)
   );
 endmodule

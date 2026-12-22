@@ -2,10 +2,10 @@
 <Root MajorVersion="0" MinorVersion="37">
   <CompositeFile CompositeFileTopName="CPU" CanBeSetAsTop="false" CanDisplayChildGraph="true">
     <Description>Composite Fileset</Description>
-    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1797412232"/>
-    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1797412232"/>
-    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1797412232"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1797412232"/>
+    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1797932273"/>
+    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1797932273"/>
+    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1797932273"/>
+    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1797932273"/>
     <FileCollection Name="SOURCES" Type="SOURCES">
       <File Name="ip\CPU_Branch_0_0\CPU_Branch_0_0.xci" Type="IP">
         <Instance HierarchyPath="Branch_0"/>
@@ -151,32 +151,8 @@
         <UsedIn Val="IMPLEMENTATION"/>
         <UsedIn Val="SIMULATION"/>
       </File>
-      <File Name="ip\CPU_mux_2_1_0_0\CPU_mux_2_1_0_0.xci" Type="IP">
-        <Instance HierarchyPath="mux_2_1_0"/>
-        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-      </File>
-      <File Name="ip\CPU_mux_2_1_0_1\CPU_mux_2_1_0_1.xci" Type="IP">
-        <Instance HierarchyPath="mux_2_1_1"/>
-        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-      </File>
       <File Name="ip\CPU_PC_PLUS_4_0_0\CPU_PC_PLUS_4_0_0.xci" Type="IP">
         <Instance HierarchyPath="PC_PLUS_4_0"/>
-        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-      </File>
-      <File Name="ip\CPU_ex_stage_0_0\CPU_ex_stage_0_0.xci" Type="IP">
-        <Instance HierarchyPath="ex_stage_0"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>
@@ -241,6 +217,30 @@
       </File>
       <File Name="ip\CPU_xlconstant_1_0\CPU_xlconstant_1_0.xci" Type="IP">
         <Instance HierarchyPath="xlconstant_1"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\CPU_BranchCompare_0_0\CPU_BranchCompare_0_0.xci" Type="IP">
+        <Instance HierarchyPath="BranchCompare_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\CPU_DataMux_0_0\CPU_DataMux_0_0.xci" Type="IP">
+        <Instance HierarchyPath="DataMux_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\CPU_alu_0_0\CPU_alu_0_0.xci" Type="IP">
+        <Instance HierarchyPath="alu_0"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>

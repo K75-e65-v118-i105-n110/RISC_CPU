@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 16 17:10:32 2026" VIVADOVERSION="2019.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec 22 17:37:52 2026" VIVADOVERSION="2019.1">
 
   <SYSTEMINFO ARCH="artix7" DEVICE="7a35t" NAME="CPU" PACKAGE="cpg236" SPEEDGRADE="-1"/>
 
@@ -29,6 +29,37 @@
   <EXTERNALINTERFACES/>
 
   <MODULES>
+    <MODULE COREREVISION="1" FULLNAME="/BranchCompare_0" HWVERSION="1.0" INSTANCE="BranchCompare_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="BranchCompare" VLNV="xilinx.com:module_ref:BranchCompare:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_BranchCompare_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="2" NAME="func3" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_func3_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Branchd1" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data1_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data1_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Branchd2" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data2_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="PostTaken" SIGIS="undef" SIGNAME="BranchCompare_0_PostTaken">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PostTaken_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PostTaken_E"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
     <MODULE COREREVISION="1" FULLNAME="/Branch_0" HWVERSION="1.0" INSTANCE="Branch_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="Branch" VLNV="xilinx.com:module_ref:Branch:1.0">
       <DOCUMENTS/>
       <PARAMETERS>
@@ -42,9 +73,9 @@
             <CONNECTION INSTANCE="PC_0" PORT="PC"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
+        <PORT DIR="I" LEFT="31" NAME="PC_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_PC_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_E"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_M"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="instr_F" RIGHT="0" SIGIS="undef" SIGNAME="InstrMem_0_instr">
@@ -57,9 +88,9 @@
             <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="stall" SIGIS="undef" SIGNAME="HazardUnit_0_stall">
@@ -82,14 +113,29 @@
             <CONNECTION INSTANCE="ID_EX_0" PORT="Branch_E"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Branchd1" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd1">
+        <PORT DIR="I" NAME="Jalr_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_Jalr_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="Branchd1"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Jalr_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Branchd2" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd2">
+        <PORT DIR="I" NAME="Jal_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_Jal_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="Branchd2"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Jal_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Branch_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_Branch_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Branch_M"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="PostTaken_E" SIGIS="undef" SIGNAME="BranchCompare_0_PostTaken">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="BranchCompare_0" PORT="PostTaken"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="PostTaken_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_PostTaken_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PostTaken_M"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="PredTarget_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PredTarget_E">
@@ -102,14 +148,14 @@
             <CONNECTION INSTANCE="ID_EX_0" PORT="PredTaken_E"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="ALUOut" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_ALUOut_E">
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_ALUOut_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUOut_E"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="func3" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_func3_E">
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_E" RIGHT="0" SIGIS="undef" SIGNAME="alu_0_result">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_E"/>
+            <CONNECTION INSTANCE="alu_0" PORT="result"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="PC_plus_4_F" RIGHT="0" SIGIS="undef" SIGNAME="PC_PLUS_4_0_PC_plus_4_F">
@@ -173,7 +219,7 @@
         </PORT>
         <PORT DIR="O" LEFT="1" NAME="PCSel" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_PCSel">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="PCSel_D"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="PCSel_D"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="JumpWrite" SIGIS="undef" SIGNAME="ControlUnit_0_JumpWrite">
@@ -218,7 +264,87 @@
         </PORT>
         <PORT DIR="O" NAME="ALUSrc" SIGIS="undef" SIGNAME="ControlUnit_0_ALUSrc">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUSrc_D"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="ALUSrc_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/DataMux_0" HWVERSION="1.0" INSTANCE="DataMux_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="DataMux" VLNV="xilinx.com:module_ref:DataMux:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_DataMux_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="D1_D" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="rd1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="D2_D" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="RegisterFiles_0" PORT="rd2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Imm_D" RIGHT="0" SIGIS="undef" SIGNAME="ImmGen_0_Imm">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ImmGen_0" PORT="Imm"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PC_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="PC_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Write_Back" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="forward_data_M" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_2_data_seled">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mux_2_1_2" PORT="data_seled"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="forward_A" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardA_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="forward_B" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardB_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="PCSel_D" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_PCSel">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="PCSel"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="ALUSrc_D" SIGIS="undef" SIGNAME="ControlUnit_0_ALUSrc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="ALUSrc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="SrcA_D" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_SrcA_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="SrcA_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="SrcB_D" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_SrcB_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="SrcB_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Data1" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_Data1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data1_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="Data2" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_Data2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_D"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -246,24 +372,14 @@
             <CONNECTION INSTANCE="xlslice_2" PORT="Dout"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="4" NAME="rs1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs1_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="rs1_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="4" NAME="rs2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs2_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="rs2_E"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="I" LEFT="4" NAME="rd_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rd_E">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ID_EX_0" PORT="rd_E"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="MemtoReg_E" SIGIS="undef" SIGNAME="ID_EX_0_MentoReg_E">
+        <PORT DIR="I" NAME="RegWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_RegWrite_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="MentoReg_E"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="RegWrite_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="4" NAME="rd_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_rd_m">
@@ -276,14 +392,14 @@
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemtoReg_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="RegWrite_M" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_reg_write">
+        <PORT DIR="I" NAME="RegWrite_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_reg_write_m">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mem_stage_0" PORT="mem_out_reg_write"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="reg_write_m"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="RegWrite_W" SIGIS="undef" SIGNAME="wb_stage_0_we3">
+        <PORT DIR="I" NAME="RegWrite_W" SIGIS="undef" SIGNAME="mem_wb_reg_0_reg_write_w">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="we3"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="reg_write_w"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="4" NAME="rd_W" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_a3">
@@ -308,24 +424,14 @@
             <CONNECTION INSTANCE="Branch_0" PORT="stall"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="forwardA_E" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_E">
+        <PORT DIR="O" LEFT="1" NAME="forwardA_D" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="forward_a_e"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="forward_A"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="1" NAME="forwardB_E" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_E">
+        <PORT DIR="O" LEFT="1" NAME="forwardB_D" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_D">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="forward_b_e"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="forwardA_D" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_0" PORT="sel"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="forwardB_D" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_D">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_1" PORT="sel"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="forward_B"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -343,9 +449,9 @@
             <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="HazardUnit_0_flush_E">
@@ -366,11 +472,6 @@
         <PORT DIR="I" NAME="Branch_D" SIGIS="undef" SIGNAME="ControlUnit_0_Branch">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ControlUnit_0" PORT="Branch"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="PCSel_D" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_PCSel">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ControlUnit_0" PORT="PCSel"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="JumpWrite_D" SIGIS="undef" SIGNAME="ControlUnit_0_JumpWrite">
@@ -398,11 +499,6 @@
             <CONNECTION INSTANCE="ControlUnit_0" PORT="ALUctl"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="ALUSrc_D" SIGIS="undef" SIGNAME="ControlUnit_0_ALUSrc">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ControlUnit_0" PORT="ALUSrc"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="I" LEFT="31" NAME="PredTarget_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PredTarget_D">
           <CONNECTIONS>
             <CONNECTION INSTANCE="IF_ID_0" PORT="PredTarget_D"/>
@@ -413,14 +509,24 @@
             <CONNECTION INSTANCE="IF_ID_0" PORT="PredTaken_D"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Data1_D" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_0_data_seled">
+        <PORT DIR="I" LEFT="31" NAME="SrcA_D" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_SrcA_D">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_0" PORT="data_seled"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="SrcA_D"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Data2_D" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_1_data_seled">
+        <PORT DIR="I" LEFT="31" NAME="SrcB_D" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_SrcB_D">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_1" PORT="data_seled"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="SrcB_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Data1_D" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_Data1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="DataMux_0" PORT="Data1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="Data2_D" RIGHT="0" SIGIS="undef" SIGNAME="DataMux_0_Data2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="DataMux_0" PORT="Data2"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="2" NAME="func3_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_0_Dout">
@@ -436,11 +542,6 @@
         <PORT DIR="I" LEFT="4" NAME="rd_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_1_Dout">
           <CONNECTIONS>
             <CONNECTION INSTANCE="xlslice_1" PORT="Dout"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Imm_D" RIGHT="0" SIGIS="undef" SIGNAME="ImmGen_0_Imm">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ImmGen_0" PORT="Imm"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="4" NAME="rs1_D" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
@@ -460,22 +561,20 @@
         </PORT>
         <PORT DIR="O" NAME="Jalr_E" SIGIS="undef" SIGNAME="ID_EX_0_Jalr_E">
           <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Jalr_E"/>
             <CONNECTION INSTANCE="Branch_0" PORT="Jalr_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="Jal_E" SIGIS="undef" SIGNAME="ID_EX_0_Jal_E">
           <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Jal_E"/>
             <CONNECTION INSTANCE="Branch_0" PORT="Jal_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="Branch_E" SIGIS="undef" SIGNAME="ID_EX_0_Branch_E">
           <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Branch_E"/>
             <CONNECTION INSTANCE="Branch_0" PORT="Branch_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="1" NAME="PCSel_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PCSel_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="PCSel_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="JumpWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_JumpWrite_E">
@@ -486,11 +585,11 @@
         <PORT DIR="O" NAME="RegWrite_E" SIGIS="undef" SIGNAME="ID_EX_0_RegWrite_E">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="RegWrite_E"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="MentoReg_E" SIGIS="undef" SIGNAME="ID_EX_0_MentoReg_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="MemtoReg_E"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="MemtoReg_E"/>
           </CONNECTIONS>
         </PORT>
@@ -501,12 +600,7 @@
         </PORT>
         <PORT DIR="O" LEFT="3" NAME="ALUctl_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_ALUctl_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUctl_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="ALUSrc_E" SIGIS="undef" SIGNAME="ID_EX_0_ALUSrc_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUSrc_E"/>
+            <CONNECTION INSTANCE="alu_0" PORT="alu_op"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="PredTarget_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PredTarget_E">
@@ -519,49 +613,46 @@
             <CONNECTION INSTANCE="Branch_0" PORT="PredTaken_E"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="31" NAME="SrcA_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_SrcA_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="alu_0" PORT="a"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="SrcB_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_SrcB_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="alu_0" PORT="b"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="31" NAME="Data1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data1_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="Data1_E"/>
+            <CONNECTION INSTANCE="BranchCompare_0" PORT="Branchd1"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="Data2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data2_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="Data2_E"/>
+            <CONNECTION INSTANCE="BranchCompare_0" PORT="Branchd2"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="WriteData_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="2" NAME="func3_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_func3_E">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="func3_E"/>
-            <CONNECTION INSTANCE="Branch_0" PORT="func3"/>
+            <CONNECTION INSTANCE="BranchCompare_0" PORT="func3"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="PC_E"/>
-            <CONNECTION INSTANCE="Branch_0" PORT="PC_E"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="rd_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rd_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_E"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rd_E"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_E"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="Imm_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Imm_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="Imm_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="4" NAME="rs1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs1_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs1_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="4" NAME="rs2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_rs2_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs2_E"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="rs1_E" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="4" NAME="rs2_E" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="O" LEFT="31" NAME="PC_plus_4_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_plus_4_E">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_plus_4_E"/>
@@ -578,9 +669,9 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
@@ -626,6 +717,7 @@
         <PORT DIR="O" LEFT="31" NAME="PC_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PC_D">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ID_EX_0" PORT="PC_D"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="PC_D"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="instr_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
@@ -671,7 +763,7 @@
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="Imm" RIGHT="0" SIGIS="undef" SIGNAME="ImmGen_0_Imm">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="Imm_D"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="Imm_D"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -757,9 +849,9 @@
             <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="Redirect" SIGIS="undef" SIGNAME="Branch_0_Redirect">
@@ -844,12 +936,43 @@
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="rd1" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd1">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_0" PORT="data1"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="D1_D"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="rd2" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd2">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_1" PORT="data1"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="D2_D"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/alu_0" HWVERSION="1.0" INSTANCE="alu_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="alu" VLNV="xilinx.com:module_ref:alu:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_alu_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="a" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_SrcA_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="SrcA_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="b" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_SrcB_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="SrcB_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="alu_op" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_ALUctl_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUctl_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="result" RIGHT="0" SIGIS="undef" SIGNAME="alu_0_result">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="ALUOut_E"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1439,12 +1562,12 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="slowest_sync_clk"/>
             <CONNECTION INSTANCE="PC_0" PORT="clk"/>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="clk"/>
-            <CONNECTION INSTANCE="ram_adapter_0" PORT="clk"/>
             <CONNECTION INSTANCE="IF_ID_0" PORT="clk"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="clk"/>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="clk"/>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="clk"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="clk"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="clk"/>
             <CONNECTION INSTANCE="Branch_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
@@ -1468,9 +1591,9 @@
             <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="xlconstant_0_dout">
@@ -1483,14 +1606,14 @@
             <CONNECTION INSTANCE="xlconstant_0" PORT="dout"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="ALUOut_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_ALUOut_E">
+        <PORT DIR="I" LEFT="31" NAME="ALUOut_E" RIGHT="0" SIGIS="undef" SIGNAME="alu_0_result">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="ALUOut_E"/>
+            <CONNECTION INSTANCE="alu_0" PORT="result"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="WriteData_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_WriteData_E">
+        <PORT DIR="I" LEFT="31" NAME="WriteData_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data2_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="WriteData_E"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="PC_plus_4_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_plus_4_E">
@@ -1533,11 +1656,37 @@
             <CONNECTION INSTANCE="xlconstant_1" PORT="dout"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="PostTaken_E" SIGIS="undef" SIGNAME="BranchCompare_0_PostTaken">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="BranchCompare_0" PORT="PostTaken"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Branch_E" SIGIS="undef" SIGNAME="ID_EX_0_Branch_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Branch_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Jal_E" SIGIS="undef" SIGNAME="ID_EX_0_Jal_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Jal_E"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="Jalr_E" SIGIS="undef" SIGNAME="ID_EX_0_Jalr_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="Jalr_E"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="31" NAME="ALUOut_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_ALUOut_M">
           <CONNECTIONS>
             <CONNECTION INSTANCE="mux_2_1_2" PORT="data1"/>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ALUOut_M"/>
             <CONNECTION INSTANCE="mem_stage_0" PORT="ALUOut_M"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="ALUOut_M"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="store_data_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_store_data_m">
@@ -1553,13 +1702,14 @@
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="rd_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_rd_m">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_M"/>
             <CONNECTION INSTANCE="mem_stage_0" PORT="rd_m"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_M"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="reg_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_reg_write_m">
           <CONNECTIONS>
             <CONNECTION INSTANCE="mem_stage_0" PORT="reg_write_m"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_M"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="JumpWrite_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_JumpWrite_M">
@@ -1570,9 +1720,9 @@
         </PORT>
         <PORT DIR="O" NAME="MemtoReg_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_MemtoReg_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="MemtoReg_M"/>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="MemtoReg_M"/>
             <CONNECTION INSTANCE="mem_stage_0" PORT="MemtoReg_M"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="MemtoReg_M"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="mem_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_mem_write_m">
@@ -1582,7 +1732,6 @@
         </PORT>
         <PORT DIR="O" LEFT="2" NAME="func3_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_func3_m">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="func3_m"/>
             <CONNECTION INSTANCE="mem_stage_0" PORT="func3_m"/>
           </CONNECTIONS>
         </PORT>
@@ -1591,90 +1740,29 @@
             <CONNECTION INSTANCE="mem_stage_0" PORT="fault_code_m"/>
           </CONNECTIONS>
         </PORT>
-      </PORTS>
-      <BUSINTERFACES/>
-    </MODULE>
-    <MODULE COREREVISION="1" FULLNAME="/ex_stage_0" HWVERSION="1.0" INSTANCE="ex_stage_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="ex_stage" VLNV="xilinx.com:module_ref:ex_stage:1.0">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="Component_Name" VALUE="CPU_ex_stage_0_0"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT DIR="I" LEFT="1" NAME="PCSel_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PCSel_E">
+        <PORT DIR="O" LEFT="31" NAME="PC_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_PC_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="PCSel_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PC_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="ALUSrc_E" SIGIS="undef" SIGNAME="ID_EX_0_ALUSrc_E">
+        <PORT DIR="O" NAME="PostTaken_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_PostTaken_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUSrc_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="PostTaken_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Data1_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data1_E">
+        <PORT DIR="O" NAME="Branch_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_Branch_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="Data1_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="Branch_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
+        <PORT DIR="O" NAME="Jal_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_Jal_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="PC_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="Jal_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Data2_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Data2_E">
+        <PORT DIR="O" NAME="Jalr_M" SIGIS="undef" SIGNAME="ex_mem_reg_0_Jalr_M">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="forward_a_e" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardA_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="1" NAME="forward_b_e" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardB_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="forward_data_m" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_2_data_seled">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_2" PORT="data_seled"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="wb_data_w" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="Imm_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_Imm_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="Imm_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="3" NAME="ALUctl_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_ALUctl_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="ALUctl_E"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="ALUOut_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_ALUOut_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_E"/>
-            <CONNECTION INSTANCE="Branch_0" PORT="ALUOut"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="Branchd1" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd1">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="Branch_0" PORT="Branchd1"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="Branchd2" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_Branchd2">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="Branch_0" PORT="Branchd2"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="WriteData_E" RIGHT="0" SIGIS="undef" SIGNAME="ex_stage_0_WriteData_E">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="WriteData_E"/>
+            <CONNECTION INSTANCE="Branch_0" PORT="Jalr_M"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1687,9 +1775,9 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="hold_m" SIGIS="undef" SIGNAME="xlconstant_0_dout">
@@ -1725,6 +1813,11 @@
         <PORT DIR="I" NAME="mem_write_m" SIGIS="undef" SIGNAME="ex_mem_reg_0_mem_write_m">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="mem_write_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="31" NAME="dmem_rsp_rdata" RIGHT="0" SIGIS="undef" SIGNAME="ram_adapter_0_dmem_rsp_rdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_rsp_rdata"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="2" NAME="func3_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_func3_m">
@@ -1774,13 +1867,17 @@
         </PORT>
         <PORT DIR="O" NAME="mem_out_reg_write" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_reg_write">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_M"/>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="reg_write_m"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="3" NAME="mem_out_fault_code" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_mem_out_fault_code">
           <CONNECTIONS>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="fault_code_m"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="ReadData_M" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_ReadData_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ReadData_M"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1798,9 +1895,9 @@
             <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="flush" SIGIS="undef" SIGNAME="xlconstant_0_dout">
@@ -1838,11 +1935,6 @@
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="ALUOut_M"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="func3_m" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_func3_m">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="func3_m"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="I" LEFT="31" NAME="PC_plus_4_M" RIGHT="0" SIGIS="undef" SIGNAME="ex_mem_reg_0_PC_plus_4_M">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="PC_plus_4_M"/>
@@ -1853,6 +1945,11 @@
             <CONNECTION INSTANCE="mem_stage_0" PORT="mem_out_fault_code"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" LEFT="31" NAME="ReadData_M" RIGHT="0" SIGIS="undef" SIGNAME="mem_stage_0_ReadData_M">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="ReadData_M"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="4" NAME="rd_w" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_rd_w">
           <CONNECTIONS>
             <CONNECTION INSTANCE="wb_stage_0" PORT="rd_w"/>
@@ -1861,6 +1958,7 @@
         <PORT DIR="O" NAME="reg_write_w" SIGIS="undef" SIGNAME="mem_wb_reg_0_reg_write_w">
           <CONNECTIONS>
             <CONNECTION INSTANCE="wb_stage_0" PORT="reg_write_w"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_W"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="JumpWrite_W" SIGIS="undef" SIGNAME="mem_wb_reg_0_JumpWrite_W">
@@ -1875,13 +1973,8 @@
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="ALUOut_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_ALUOut_W">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="ALUOut_W"/>
             <CONNECTION INSTANCE="External_Ports" PORT="ALUO"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="2" NAME="func3_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_func3_W">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="func3_W"/>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="ALUOut_W"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="PC_plus_4_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_PC_plus_4_W">
@@ -1894,64 +1987,9 @@
             <CONNECTION INSTANCE="wb_stage_0" PORT="fault_code_w"/>
           </CONNECTIONS>
         </PORT>
-      </PORTS>
-      <BUSINTERFACES/>
-    </MODULE>
-    <MODULE COREREVISION="1" FULLNAME="/mux_2_1_0" HWVERSION="1.0" INSTANCE="mux_2_1_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mux_2_1" VLNV="xilinx.com:module_ref:mux_2_1:1.0">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="Component_Name" VALUE="CPU_mux_2_1_0_0"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT DIR="I" LEFT="31" NAME="data1" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd1">
+        <PORT DIR="O" LEFT="31" NAME="ReadData_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_ReadData_W">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="RegisterFiles_0" PORT="rd1"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="data2" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="sel" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardA_D"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="data_seled" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_0_data_seled">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="Data1_D"/>
-          </CONNECTIONS>
-        </PORT>
-      </PORTS>
-      <BUSINTERFACES/>
-    </MODULE>
-    <MODULE COREREVISION="1" FULLNAME="/mux_2_1_1" HWVERSION="1.0" INSTANCE="mux_2_1_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="mux_2_1" VLNV="xilinx.com:module_ref:mux_2_1:1.0">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="Component_Name" VALUE="CPU_mux_2_1_0_1"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT DIR="I" LEFT="31" NAME="data1" RIGHT="0" SIGIS="undef" SIGNAME="RegisterFiles_0_rd2">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="RegisterFiles_0" PORT="rd2"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="data2" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="wd3"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="sel" SIGIS="undef" SIGNAME="HazardUnit_0_forwardB_D">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="forwardB_D"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="31" NAME="data_seled" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_1_data_seled">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="Data2_D"/>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="dmem_rsp_rdata"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1981,7 +2019,7 @@
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="data_seled" RIGHT="0" SIGIS="undef" SIGNAME="mux_2_1_2_data_seled">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="forward_data_m"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="forward_data_M"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1999,9 +2037,9 @@
             <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="dmem_req_valid" SIGIS="undef" SIGNAME="mem_stage_0_dmem_req_valid">
@@ -2036,7 +2074,7 @@
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="dmem_rsp_rdata" RIGHT="0" SIGIS="undef" SIGNAME="ram_adapter_0_dmem_rsp_rdata">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="dmem_rsp_rdata"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="dmem_rsp_rdata"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2081,21 +2119,21 @@
         </PORT>
         <PORT DIR="O" NAME="mb_reset" SIGIS="rst"/>
         <PORT DIR="O" LEFT="0" NAME="bus_struct_reset" RIGHT="0" SIGIS="rst"/>
-        <PORT DIR="O" LEFT="0" NAME="peripheral_reset" RIGHT="0" SIGIS="rst"/>
-        <PORT DIR="O" LEFT="0" NAME="interconnect_aresetn" RIGHT="0" SIGIS="rst"/>
-        <PORT DIR="O" LEFT="0" NAME="peripheral_aresetn" RIGHT="0" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="O" LEFT="0" NAME="peripheral_reset" RIGHT="0" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
             <CONNECTION INSTANCE="PC_0" PORT="rst"/>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="rst"/>
-            <CONNECTION INSTANCE="ram_adapter_0" PORT="rst"/>
             <CONNECTION INSTANCE="IF_ID_0" PORT="rst"/>
-            <CONNECTION INSTANCE="wb_stage_0" PORT="rst"/>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="rst"/>
-            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rst"/>
+            <CONNECTION INSTANCE="ram_adapter_0" PORT="rst"/>
             <CONNECTION INSTANCE="mem_stage_0" PORT="rst"/>
+            <CONNECTION INSTANCE="wb_stage_0" PORT="rst"/>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="rst"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rst"/>
             <CONNECTION INSTANCE="Branch_0" PORT="rst"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="0" NAME="interconnect_aresetn" RIGHT="0" SIGIS="rst"/>
+        <PORT DIR="O" LEFT="0" NAME="peripheral_aresetn" RIGHT="0" SIGIS="rst"/>
       </PORTS>
       <BUSINTERFACES/>
     </MODULE>
@@ -2131,14 +2169,9 @@
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ALUOut_W"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="2" NAME="func3_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_func3_W">
+        <PORT DIR="I" LEFT="31" NAME="dmem_rsp_rdata" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_ReadData_W">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="func3_W"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="31" NAME="dmem_rsp_rdata" RIGHT="0" SIGIS="undef" SIGNAME="ram_adapter_0_dmem_rsp_rdata">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ram_adapter_0" PORT="dmem_rsp_rdata"/>
+            <CONNECTION INSTANCE="mem_wb_reg_0" PORT="ReadData_W"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="PC_plus_4_W" RIGHT="0" SIGIS="undef" SIGNAME="mem_wb_reg_0_PC_plus_4_W">
@@ -2151,15 +2184,14 @@
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="fault_code_w"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_aresetn">
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_aresetn"/>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="we3" SIGIS="undef" SIGNAME="wb_stage_0_we3">
           <CONNECTIONS>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="we"/>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="RegWrite_W"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="a3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_a3">
@@ -2170,10 +2202,8 @@
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="wd3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="mux_2_1_0" PORT="data2"/>
-            <CONNECTION INSTANCE="mux_2_1_1" PORT="data2"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="wd3"/>
-            <CONNECTION INSTANCE="ex_stage_0" PORT="wb_data_w"/>
+            <CONNECTION INSTANCE="DataMux_0" PORT="Write_Back"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2192,9 +2222,9 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="flush"/>
             <CONNECTION INSTANCE="mem_wb_reg_0" PORT="hold"/>
+            <CONNECTION INSTANCE="mem_stage_0" PORT="hold_m"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="flush"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="hold"/>
-            <CONNECTION INSTANCE="mem_stage_0" PORT="hold_m"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2235,8 +2265,8 @@
         </PORT>
         <PORT DIR="O" LEFT="2" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_0_Dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_D"/>
             <CONNECTION INSTANCE="ControlUnit_0" PORT="func3"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="func3_D"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2284,8 +2314,8 @@
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_2_Dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="rs2_D"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr2"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rs2_D"/>
             <CONNECTION INSTANCE="HazardUnit_0" PORT="rs2_D"/>
           </CONNECTIONS>
         </PORT>
@@ -2310,8 +2340,8 @@
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="ID_EX_0" PORT="rs1_D"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr1"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="rs1_D"/>
             <CONNECTION INSTANCE="HazardUnit_0" PORT="rs1_D"/>
           </CONNECTIONS>
         </PORT>

@@ -1,7 +1,7 @@
 -- Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
--- Date        : Wed Dec 16 17:12:37 2026
+-- Date        : Mon Dec 21 21:22:58 2026
 -- Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_mem_wb_reg_0_0/CPU_mem_wb_reg_0_0_sim_netlist.vhdl
@@ -21,18 +21,18 @@ entity CPU_mem_wb_reg_0_0_mem_wb_reg is
     JumpWrite_W : out STD_LOGIC;
     MemtoReg_W : out STD_LOGIC;
     ALUOut_W : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    func3_W : out STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_plus_4_W : out STD_LOGIC_VECTOR ( 31 downto 0 );
     fault_code_w : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    ReadData_W : out STD_LOGIC_VECTOR ( 31 downto 0 );
     rd_m : in STD_LOGIC_VECTOR ( 4 downto 0 );
     clk : in STD_LOGIC;
     reg_write_m : in STD_LOGIC;
     JumpWrite_M : in STD_LOGIC;
     MemtoReg_M : in STD_LOGIC;
     ALUOut_M : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    func3_m : in STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_plus_4_M : in STD_LOGIC_VECTOR ( 31 downto 0 );
     fault_code_m : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    ReadData_M : in STD_LOGIC_VECTOR ( 31 downto 0 );
     hold : in STD_LOGIC;
     rst : in STD_LOGIC;
     flush : in STD_LOGIC
@@ -573,6 +573,262 @@ MemtoReg_W_reg: unisim.vcomponents.FDRE
       Q => PC_plus_4_W(9),
       R => \rd_w[4]_i_1_n_0\
     );
+\ReadData_W_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(0),
+      Q => ReadData_W(0),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[10]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(10),
+      Q => ReadData_W(10),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[11]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(11),
+      Q => ReadData_W(11),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[12]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(12),
+      Q => ReadData_W(12),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(13),
+      Q => ReadData_W(13),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[14]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(14),
+      Q => ReadData_W(14),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[15]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(15),
+      Q => ReadData_W(15),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[16]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(16),
+      Q => ReadData_W(16),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[17]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(17),
+      Q => ReadData_W(17),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[18]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(18),
+      Q => ReadData_W(18),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[19]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(19),
+      Q => ReadData_W(19),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(1),
+      Q => ReadData_W(1),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[20]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(20),
+      Q => ReadData_W(20),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[21]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(21),
+      Q => ReadData_W(21),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[22]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(22),
+      Q => ReadData_W(22),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[23]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(23),
+      Q => ReadData_W(23),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[24]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(24),
+      Q => ReadData_W(24),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[25]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(25),
+      Q => ReadData_W(25),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[26]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(26),
+      Q => ReadData_W(26),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[27]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(27),
+      Q => ReadData_W(27),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[28]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(28),
+      Q => ReadData_W(28),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[29]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(29),
+      Q => ReadData_W(29),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(2),
+      Q => ReadData_W(2),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[30]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(30),
+      Q => ReadData_W(30),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[31]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(31),
+      Q => ReadData_W(31),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(3),
+      Q => ReadData_W(3),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[4]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(4),
+      Q => ReadData_W(4),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[5]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(5),
+      Q => ReadData_W(5),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[6]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(6),
+      Q => ReadData_W(6),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[7]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(7),
+      Q => ReadData_W(7),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[8]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(8),
+      Q => ReadData_W(8),
+      R => \rd_w[4]_i_1_n_0\
+    );
+\ReadData_W_reg[9]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => p_1_in,
+      D => ReadData_M(9),
+      Q => ReadData_W(9),
+      R => \rd_w[4]_i_1_n_0\
+    );
 \fault_code_w_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => clk,
@@ -603,30 +859,6 @@ MemtoReg_W_reg: unisim.vcomponents.FDRE
       CE => p_1_in,
       D => fault_code_m(3),
       Q => fault_code_w(3),
-      R => \rd_w[4]_i_1_n_0\
-    );
-\func3_W_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => p_1_in,
-      D => func3_m(0),
-      Q => func3_W(0),
-      R => \rd_w[4]_i_1_n_0\
-    );
-\func3_W_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => p_1_in,
-      D => func3_m(1),
-      Q => func3_W(1),
-      R => \rd_w[4]_i_1_n_0\
-    );
-\func3_W_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => p_1_in,
-      D => func3_m(2),
-      Q => func3_W(2),
       R => \rd_w[4]_i_1_n_0\
     );
 \rd_w[4]_i_1\: unisim.vcomponents.LUT2
@@ -710,17 +942,17 @@ entity CPU_mem_wb_reg_0_0 is
     JumpWrite_M : in STD_LOGIC;
     MemtoReg_M : in STD_LOGIC;
     ALUOut_M : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    func3_m : in STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_plus_4_M : in STD_LOGIC_VECTOR ( 31 downto 0 );
     fault_code_m : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    ReadData_M : in STD_LOGIC_VECTOR ( 31 downto 0 );
     rd_w : out STD_LOGIC_VECTOR ( 4 downto 0 );
     reg_write_w : out STD_LOGIC;
     JumpWrite_W : out STD_LOGIC;
     MemtoReg_W : out STD_LOGIC;
     ALUOut_W : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    func3_W : out STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_plus_4_W : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    fault_code_w : out STD_LOGIC_VECTOR ( 3 downto 0 )
+    fault_code_w : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    ReadData_W : out STD_LOGIC_VECTOR ( 31 downto 0 )
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of CPU_mem_wb_reg_0_0 : entity is true;
@@ -740,7 +972,7 @@ architecture STRUCTURE of CPU_mem_wb_reg_0_0 is
   attribute X_INTERFACE_PARAMETER : string;
   attribute X_INTERFACE_PARAMETER of clk : signal is "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of rst : signal is "xilinx.com:signal:reset:1.0 rst RST";
-  attribute X_INTERFACE_PARAMETER of rst : signal is "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0";
+  attribute X_INTERFACE_PARAMETER of rst : signal is "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0";
 begin
 inst: entity work.CPU_mem_wb_reg_0_0_mem_wb_reg
      port map (
@@ -752,12 +984,12 @@ inst: entity work.CPU_mem_wb_reg_0_0_mem_wb_reg
       MemtoReg_W => MemtoReg_W,
       PC_plus_4_M(31 downto 0) => PC_plus_4_M(31 downto 0),
       PC_plus_4_W(31 downto 0) => PC_plus_4_W(31 downto 0),
+      ReadData_M(31 downto 0) => ReadData_M(31 downto 0),
+      ReadData_W(31 downto 0) => ReadData_W(31 downto 0),
       clk => clk,
       fault_code_m(3 downto 0) => fault_code_m(3 downto 0),
       fault_code_w(3 downto 0) => fault_code_w(3 downto 0),
       flush => flush,
-      func3_W(2 downto 0) => func3_W(2 downto 0),
-      func3_m(2 downto 0) => func3_m(2 downto 0),
       hold => hold,
       rd_m(4 downto 0) => rd_m(4 downto 0),
       rd_w(4 downto 0) => rd_w(4 downto 0),

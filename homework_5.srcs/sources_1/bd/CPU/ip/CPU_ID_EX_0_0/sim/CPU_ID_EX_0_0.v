@@ -61,42 +61,40 @@ module CPU_ID_EX_0_0 (
   Jalr_D,
   Jal_D,
   Branch_D,
-  PCSel_D,
   JumpWrite_D,
   RegWrite_D,
   MentoReg_D,
   MenWrite_D,
   ALUctl_D,
-  ALUSrc_D,
   PredTarget_D,
   PredTaken_D,
+  SrcA_D,
+  SrcB_D,
   Data1_D,
   Data2_D,
   func3_D,
   PC_D,
   rd_D,
-  Imm_D,
   rs1_D,
   rs2_D,
   PC_plus_4_D,
   Jalr_E,
   Jal_E,
   Branch_E,
-  PCSel_E,
   JumpWrite_E,
   RegWrite_E,
   MentoReg_E,
   MenWrite_E,
   ALUctl_E,
-  ALUSrc_E,
   PredTarget_E,
   PredTaken_E,
+  SrcA_E,
+  SrcB_E,
   Data1_E,
   Data2_E,
   func3_E,
   PC_E,
   rd_E,
-  Imm_E,
   rs1_E,
   rs2_E,
   PC_plus_4_E
@@ -105,49 +103,47 @@ module CPU_ID_EX_0_0 (
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
 input wire rst;
 input wire flush;
 input wire Jalr_D;
 input wire Jal_D;
 input wire Branch_D;
-input wire [1 : 0] PCSel_D;
 input wire JumpWrite_D;
 input wire RegWrite_D;
 input wire MentoReg_D;
 input wire MenWrite_D;
 input wire [3 : 0] ALUctl_D;
-input wire ALUSrc_D;
 input wire [31 : 0] PredTarget_D;
 input wire PredTaken_D;
+input wire [31 : 0] SrcA_D;
+input wire [31 : 0] SrcB_D;
 input wire [31 : 0] Data1_D;
 input wire [31 : 0] Data2_D;
 input wire [2 : 0] func3_D;
 input wire [31 : 0] PC_D;
 input wire [4 : 0] rd_D;
-input wire [31 : 0] Imm_D;
 input wire [4 : 0] rs1_D;
 input wire [4 : 0] rs2_D;
 input wire [31 : 0] PC_plus_4_D;
 output wire Jalr_E;
 output wire Jal_E;
 output wire Branch_E;
-output wire [1 : 0] PCSel_E;
 output wire JumpWrite_E;
 output wire RegWrite_E;
 output wire MentoReg_E;
 output wire MenWrite_E;
 output wire [3 : 0] ALUctl_E;
-output wire ALUSrc_E;
 output wire [31 : 0] PredTarget_E;
 output wire PredTaken_E;
+output wire [31 : 0] SrcA_E;
+output wire [31 : 0] SrcB_E;
 output wire [31 : 0] Data1_E;
 output wire [31 : 0] Data2_E;
 output wire [2 : 0] func3_E;
 output wire [31 : 0] PC_E;
 output wire [4 : 0] rd_E;
-output wire [31 : 0] Imm_E;
 output wire [4 : 0] rs1_E;
 output wire [4 : 0] rs2_E;
 output wire [31 : 0] PC_plus_4_E;
@@ -159,42 +155,40 @@ output wire [31 : 0] PC_plus_4_E;
     .Jalr_D(Jalr_D),
     .Jal_D(Jal_D),
     .Branch_D(Branch_D),
-    .PCSel_D(PCSel_D),
     .JumpWrite_D(JumpWrite_D),
     .RegWrite_D(RegWrite_D),
     .MentoReg_D(MentoReg_D),
     .MenWrite_D(MenWrite_D),
     .ALUctl_D(ALUctl_D),
-    .ALUSrc_D(ALUSrc_D),
     .PredTarget_D(PredTarget_D),
     .PredTaken_D(PredTaken_D),
+    .SrcA_D(SrcA_D),
+    .SrcB_D(SrcB_D),
     .Data1_D(Data1_D),
     .Data2_D(Data2_D),
     .func3_D(func3_D),
     .PC_D(PC_D),
     .rd_D(rd_D),
-    .Imm_D(Imm_D),
     .rs1_D(rs1_D),
     .rs2_D(rs2_D),
     .PC_plus_4_D(PC_plus_4_D),
     .Jalr_E(Jalr_E),
     .Jal_E(Jal_E),
     .Branch_E(Branch_E),
-    .PCSel_E(PCSel_E),
     .JumpWrite_E(JumpWrite_E),
     .RegWrite_E(RegWrite_E),
     .MentoReg_E(MentoReg_E),
     .MenWrite_E(MenWrite_E),
     .ALUctl_E(ALUctl_E),
-    .ALUSrc_E(ALUSrc_E),
     .PredTarget_E(PredTarget_E),
     .PredTaken_E(PredTaken_E),
+    .SrcA_E(SrcA_E),
+    .SrcB_E(SrcB_E),
     .Data1_E(Data1_E),
     .Data2_E(Data2_E),
     .func3_E(func3_E),
     .PC_E(PC_E),
     .rd_E(rd_E),
-    .Imm_E(Imm_E),
     .rs1_E(rs1_E),
     .rs2_E(rs2_E),
     .PC_plus_4_E(PC_plus_4_E)

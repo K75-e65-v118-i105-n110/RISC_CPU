@@ -1,7 +1,7 @@
 // Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-// Date        : Wed Dec 16 17:11:53 2026
+// Date        : Mon Dec 21 21:22:45 2026
 // Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_InstrMem_0_0/CPU_InstrMem_0_0_sim_netlist.v
@@ -24,132 +24,263 @@ module CPU_InstrMem_0_0
   wire \<const0> ;
   wire \<const1> ;
   wire [31:0]PC;
-  wire [22:3]\^instr ;
-  wire \instr[10]_INST_0_i_1_n_0 ;
+  wire [31:2]\^instr ;
+  wire \instr[27]_INST_0_i_1_n_0 ;
 
-  assign instr[31] = \^instr [10];
-  assign instr[30] = \^instr [10];
-  assign instr[29] = \^instr [10];
-  assign instr[28] = \^instr [10];
-  assign instr[27] = \^instr [10];
-  assign instr[26] = \^instr [10];
-  assign instr[25] = \^instr [10];
-  assign instr[24] = \<const0> ;
-  assign instr[23] = \<const0> ;
-  assign instr[22:20] = \^instr [22:20];
+  assign instr[31] = \^instr [31];
+  assign instr[30] = \^instr [31];
+  assign instr[29] = \^instr [31];
+  assign instr[28] = \^instr [31];
+  assign instr[27] = \^instr [31];
+  assign instr[26:20] = \^instr [26:20];
   assign instr[19] = \<const0> ;
-  assign instr[18] = \<const0> ;
-  assign instr[17] = \<const0> ;
-  assign instr[16] = \<const0> ;
-  assign instr[15] = \^instr [15];
-  assign instr[14] = \<const0> ;
-  assign instr[13] = \<const0> ;
-  assign instr[12] = \^instr [10];
-  assign instr[11] = \^instr [10];
-  assign instr[10] = \^instr [10];
-  assign instr[9] = \<const0> ;
-  assign instr[8:3] = \^instr [8:3];
-  assign instr[2] = \^instr [3];
+  assign instr[18:17] = \^instr [18:17];
+  assign instr[16] = \^instr [18];
+  assign instr[15:12] = \^instr [15:12];
+  assign instr[11] = \^instr [25];
+  assign instr[10:2] = \^instr [10:2];
   assign instr[1] = \<const1> ;
   assign instr[0] = \<const1> ;
   GND GND
        (.G(\<const0> ));
   VCC VCC
        (.P(\<const1> ));
-  LUT4 #(
-    .INIT(16'h0400)) 
+  LUT6 #(
+    .INIT(64'h0000000011338588)) 
     \instr[10]_INST_0 
-       (.I0(PC[2]),
-        .I1(\instr[10]_INST_0_i_1_n_0 ),
-        .I2(PC[3]),
+       (.I0(PC[3]),
+        .I1(PC[5]),
+        .I2(PC[2]),
         .I3(PC[4]),
+        .I4(PC[6]),
+        .I5(\instr[27]_INST_0_i_1_n_0 ),
         .O(\^instr [10]));
-  LUT5 #(
-    .INIT(32'h00000001)) 
-    \instr[10]_INST_0_i_1 
-       (.I0(PC[9]),
-        .I1(PC[7]),
+  LUT6 #(
+    .INIT(64'h0000100100000000)) 
+    \instr[11]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[5]),
         .I2(PC[6]),
-        .I3(PC[8]),
-        .I4(PC[5]),
-        .O(\instr[10]_INST_0_i_1_n_0 ));
-  LUT4 #(
-    .INIT(16'h04C0)) 
-    \instr[15]_INST_0 
-       (.I0(PC[2]),
-        .I1(\instr[10]_INST_0_i_1_n_0 ),
-        .I2(PC[3]),
-        .I3(PC[4]),
-        .O(\^instr [15]));
-  LUT4 #(
-    .INIT(16'h0440)) 
-    \instr[20]_INST_0 
-       (.I0(PC[4]),
-        .I1(\instr[10]_INST_0_i_1_n_0 ),
-        .I2(PC[3]),
-        .I3(PC[2]),
-        .O(\^instr [20]));
-  LUT4 #(
-    .INIT(16'h0280)) 
-    \instr[21]_INST_0 
-       (.I0(\instr[10]_INST_0_i_1_n_0 ),
-        .I1(PC[3]),
-        .I2(PC[2]),
-        .I3(PC[4]),
-        .O(\^instr [21]));
-  LUT4 #(
-    .INIT(16'h0040)) 
-    \instr[22]_INST_0 
-       (.I0(PC[4]),
-        .I1(\instr[10]_INST_0_i_1_n_0 ),
-        .I2(PC[2]),
         .I3(PC[3]),
-        .O(\^instr [22]));
-  LUT4 #(
-    .INIT(16'h0800)) 
-    \instr[2]_INST_0 
-       (.I0(PC[2]),
-        .I1(\instr[10]_INST_0_i_1_n_0 ),
-        .I2(PC[3]),
-        .I3(PC[4]),
-        .O(\^instr [3]));
-  LUT3 #(
-    .INIT(8'hDF)) 
-    \instr[4]_INST_0 
-       (.I0(PC[4]),
-        .I1(PC[3]),
-        .I2(\instr[10]_INST_0_i_1_n_0 ),
-        .O(\^instr [4]));
-  LUT4 #(
-    .INIT(16'h2280)) 
-    \instr[5]_INST_0 
-       (.I0(\instr[10]_INST_0_i_1_n_0 ),
-        .I1(PC[3]),
+        .I4(PC[2]),
+        .I5(PC[4]),
+        .O(\^instr [25]));
+  LUT6 #(
+    .INIT(64'h0110010000000100)) 
+    \instr[12]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[6]),
         .I2(PC[2]),
         .I3(PC[4]),
-        .O(\^instr [5]));
-  LUT3 #(
-    .INIT(8'h20)) 
-    \instr[6]_INST_0 
-       (.I0(\instr[10]_INST_0_i_1_n_0 ),
+        .I4(PC[3]),
+        .I5(PC[5]),
+        .O(\^instr [12]));
+  LUT6 #(
+    .INIT(64'h1000100000001000)) 
+    \instr[13]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[6]),
+        .I2(PC[4]),
+        .I3(PC[3]),
+        .I4(PC[5]),
+        .I5(PC[2]),
+        .O(\^instr [13]));
+  LUT6 #(
+    .INIT(64'h0000000001100000)) 
+    \instr[14]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[6]),
+        .I2(PC[4]),
+        .I3(PC[3]),
+        .I4(PC[5]),
+        .I5(PC[2]),
+        .O(\^instr [14]));
+  LUT6 #(
+    .INIT(64'h0000001000010110)) 
+    \instr[15]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[6]),
+        .I2(PC[3]),
+        .I3(PC[4]),
+        .I4(PC[5]),
+        .I5(PC[2]),
+        .O(\^instr [15]));
+  LUT6 #(
+    .INIT(64'h0000000000000020)) 
+    \instr[16]_INST_0 
+       (.I0(PC[6]),
         .I1(PC[3]),
         .I2(PC[4]),
-        .O(\^instr [6]));
-  LUT4 #(
-    .INIT(16'h202A)) 
-    \instr[7]_INST_0 
-       (.I0(\instr[10]_INST_0_i_1_n_0 ),
-        .I1(PC[4]),
-        .I2(PC[3]),
         .I3(PC[2]),
-        .O(\^instr [7]));
-  LUT3 #(
-    .INIT(8'h08)) 
-    \instr[8]_INST_0 
-       (.I0(\instr[10]_INST_0_i_1_n_0 ),
+        .I4(\instr[27]_INST_0_i_1_n_0 ),
+        .I5(PC[5]),
+        .O(\^instr [18]));
+  LUT6 #(
+    .INIT(64'h0000000100001000)) 
+    \instr[17]_INST_0 
+       (.I0(PC[3]),
         .I1(PC[2]),
         .I2(PC[4]),
+        .I3(PC[6]),
+        .I4(\instr[27]_INST_0_i_1_n_0 ),
+        .I5(PC[5]),
+        .O(\^instr [17]));
+  LUT6 #(
+    .INIT(64'h0000000000003106)) 
+    \instr[20]_INST_0 
+       (.I0(PC[2]),
+        .I1(PC[5]),
+        .I2(PC[6]),
+        .I3(PC[3]),
+        .I4(PC[4]),
+        .I5(\instr[27]_INST_0_i_1_n_0 ),
+        .O(\^instr [20]));
+  LUT6 #(
+    .INIT(64'h0110000000011000)) 
+    \instr[21]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[5]),
+        .I2(PC[3]),
+        .I3(PC[2]),
+        .I4(PC[4]),
+        .I5(PC[6]),
+        .O(\^instr [21]));
+  LUT6 #(
+    .INIT(64'h0000000101000000)) 
+    \instr[22]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[5]),
+        .I2(PC[6]),
+        .I3(PC[4]),
+        .I4(PC[3]),
+        .I5(PC[2]),
+        .O(\^instr [22]));
+  LUT6 #(
+    .INIT(64'h0000000000604A00)) 
+    \instr[23]_INST_0 
+       (.I0(PC[2]),
+        .I1(PC[3]),
+        .I2(PC[4]),
+        .I3(PC[6]),
+        .I4(PC[5]),
+        .I5(\instr[27]_INST_0_i_1_n_0 ),
+        .O(\^instr [23]));
+  LUT6 #(
+    .INIT(64'h0000000000004000)) 
+    \instr[24]_INST_0 
+       (.I0(PC[4]),
+        .I1(PC[3]),
+        .I2(PC[2]),
+        .I3(PC[6]),
+        .I4(\instr[27]_INST_0_i_1_n_0 ),
+        .I5(PC[5]),
+        .O(\^instr [24]));
+  LUT6 #(
+    .INIT(64'h0002000000000100)) 
+    \instr[26]_INST_0 
+       (.I0(PC[2]),
+        .I1(\instr[27]_INST_0_i_1_n_0 ),
+        .I2(PC[5]),
+        .I3(PC[4]),
+        .I4(PC[6]),
+        .I5(PC[3]),
+        .O(\^instr [26]));
+  LUT5 #(
+    .INIT(32'h00000010)) 
+    \instr[27]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[5]),
+        .I2(PC[4]),
+        .I3(PC[6]),
+        .I4(PC[3]),
+        .O(\^instr [31]));
+  LUT3 #(
+    .INIT(8'hFE)) 
+    \instr[27]_INST_0_i_1 
+       (.I0(PC[9]),
+        .I1(PC[8]),
+        .I2(PC[7]),
+        .O(\instr[27]_INST_0_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h1000001000001000)) 
+    \instr[2]_INST_0 
+       (.I0(PC[5]),
+        .I1(\instr[27]_INST_0_i_1_n_0 ),
+        .I2(PC[6]),
+        .I3(PC[4]),
+        .I4(PC[3]),
+        .I5(PC[2]),
+        .O(\^instr [2]));
+  LUT6 #(
+    .INIT(64'h1000000000001000)) 
+    \instr[3]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[5]),
+        .I2(PC[6]),
+        .I3(PC[2]),
+        .I4(PC[3]),
+        .I5(PC[4]),
+        .O(\^instr [3]));
+  LUT6 #(
+    .INIT(64'hEFFEFEFFABBBAABF)) 
+    \instr[4]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[5]),
+        .I2(PC[3]),
+        .I3(PC[4]),
+        .I4(PC[2]),
+        .I5(PC[6]),
+        .O(\^instr [4]));
+  LUT6 #(
+    .INIT(64'h0004411004000444)) 
+    \instr[5]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[4]),
+        .I2(PC[6]),
+        .I3(PC[3]),
+        .I4(PC[5]),
+        .I5(PC[2]),
+        .O(\^instr [5]));
+  LUT6 #(
+    .INIT(64'h0000000000008230)) 
+    \instr[6]_INST_0 
+       (.I0(PC[6]),
+        .I1(PC[3]),
+        .I2(PC[4]),
+        .I3(PC[2]),
+        .I4(\instr[27]_INST_0_i_1_n_0 ),
+        .I5(PC[5]),
+        .O(\^instr [6]));
+  LUT6 #(
+    .INIT(64'h000000AB000600A5)) 
+    \instr[7]_INST_0 
+       (.I0(PC[2]),
+        .I1(PC[4]),
+        .I2(PC[5]),
+        .I3(\instr[27]_INST_0_i_1_n_0 ),
+        .I4(PC[6]),
+        .I5(PC[3]),
+        .O(\^instr [7]));
+  LUT6 #(
+    .INIT(64'h1000051110140010)) 
+    \instr[8]_INST_0 
+       (.I0(\instr[27]_INST_0_i_1_n_0 ),
+        .I1(PC[6]),
+        .I2(PC[5]),
+        .I3(PC[3]),
+        .I4(PC[4]),
+        .I5(PC[2]),
         .O(\^instr [8]));
+  LUT6 #(
+    .INIT(64'h0002030203000330)) 
+    \instr[9]_INST_0 
+       (.I0(PC[2]),
+        .I1(\instr[27]_INST_0_i_1_n_0 ),
+        .I2(PC[5]),
+        .I3(PC[6]),
+        .I4(PC[3]),
+        .I5(PC[4]),
+        .O(\^instr [9]));
 endmodule
 `ifndef GLBL
 `define GLBL

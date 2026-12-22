@@ -1,7 +1,7 @@
 // Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-// Date        : Wed Dec 16 17:12:37 2026
+// Date        : Mon Dec 21 21:22:58 2026
 // Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_mem_wb_reg_0_0/CPU_mem_wb_reg_0_0_sim_netlist.v
@@ -25,19 +25,19 @@ module CPU_mem_wb_reg_0_0
     JumpWrite_M,
     MemtoReg_M,
     ALUOut_M,
-    func3_m,
     PC_plus_4_M,
     fault_code_m,
+    ReadData_M,
     rd_w,
     reg_write_w,
     JumpWrite_W,
     MemtoReg_W,
     ALUOut_W,
-    func3_W,
     PC_plus_4_W,
-    fault_code_w);
+    fault_code_w,
+    ReadData_W);
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *) input clk;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input rst;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *) input rst;
   input flush;
   input hold;
   input [4:0]rd_m;
@@ -45,17 +45,17 @@ module CPU_mem_wb_reg_0_0
   input JumpWrite_M;
   input MemtoReg_M;
   input [31:0]ALUOut_M;
-  input [2:0]func3_m;
   input [31:0]PC_plus_4_M;
   input [3:0]fault_code_m;
+  input [31:0]ReadData_M;
   output [4:0]rd_w;
   output reg_write_w;
   output JumpWrite_W;
   output MemtoReg_W;
   output [31:0]ALUOut_W;
-  output [2:0]func3_W;
   output [31:0]PC_plus_4_W;
   output [3:0]fault_code_w;
+  output [31:0]ReadData_W;
 
   wire [31:0]ALUOut_M;
   wire [31:0]ALUOut_W;
@@ -65,12 +65,12 @@ module CPU_mem_wb_reg_0_0
   wire MemtoReg_W;
   wire [31:0]PC_plus_4_M;
   wire [31:0]PC_plus_4_W;
+  wire [31:0]ReadData_M;
+  wire [31:0]ReadData_W;
   wire clk;
   wire [3:0]fault_code_m;
   wire [3:0]fault_code_w;
   wire flush;
-  wire [2:0]func3_W;
-  wire [2:0]func3_m;
   wire hold;
   wire [4:0]rd_m;
   wire [4:0]rd_w;
@@ -87,12 +87,12 @@ module CPU_mem_wb_reg_0_0
         .MemtoReg_W(MemtoReg_W),
         .PC_plus_4_M(PC_plus_4_M),
         .PC_plus_4_W(PC_plus_4_W),
+        .ReadData_M(ReadData_M),
+        .ReadData_W(ReadData_W),
         .clk(clk),
         .fault_code_m(fault_code_m),
         .fault_code_w(fault_code_w),
         .flush(flush),
-        .func3_W(func3_W),
-        .func3_m(func3_m),
         .hold(hold),
         .rd_m(rd_m),
         .rd_w(rd_w),
@@ -108,18 +108,18 @@ module CPU_mem_wb_reg_0_0_mem_wb_reg
     JumpWrite_W,
     MemtoReg_W,
     ALUOut_W,
-    func3_W,
     PC_plus_4_W,
     fault_code_w,
+    ReadData_W,
     rd_m,
     clk,
     reg_write_m,
     JumpWrite_M,
     MemtoReg_M,
     ALUOut_M,
-    func3_m,
     PC_plus_4_M,
     fault_code_m,
+    ReadData_M,
     hold,
     rst,
     flush);
@@ -128,18 +128,18 @@ module CPU_mem_wb_reg_0_0_mem_wb_reg
   output JumpWrite_W;
   output MemtoReg_W;
   output [31:0]ALUOut_W;
-  output [2:0]func3_W;
   output [31:0]PC_plus_4_W;
   output [3:0]fault_code_w;
+  output [31:0]ReadData_W;
   input [4:0]rd_m;
   input clk;
   input reg_write_m;
   input JumpWrite_M;
   input MemtoReg_M;
   input [31:0]ALUOut_M;
-  input [2:0]func3_m;
   input [31:0]PC_plus_4_M;
   input [3:0]fault_code_m;
+  input [31:0]ReadData_M;
   input hold;
   input rst;
   input flush;
@@ -152,12 +152,12 @@ module CPU_mem_wb_reg_0_0_mem_wb_reg
   wire MemtoReg_W;
   wire [31:0]PC_plus_4_M;
   wire [31:0]PC_plus_4_W;
+  wire [31:0]ReadData_M;
+  wire [31:0]ReadData_W;
   wire clk;
   wire [3:0]fault_code_m;
   wire [3:0]fault_code_w;
   wire flush;
-  wire [2:0]func3_W;
-  wire [2:0]func3_m;
   wire hold;
   wire p_1_in;
   wire [4:0]rd_m;
@@ -563,6 +563,198 @@ module CPU_mem_wb_reg_0_0_mem_wb_reg
         .D(PC_plus_4_M[9]),
         .Q(PC_plus_4_W[9]),
         .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[0] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[0]),
+        .Q(ReadData_W[0]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[10] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[10]),
+        .Q(ReadData_W[10]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[11] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[11]),
+        .Q(ReadData_W[11]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[12] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[12]),
+        .Q(ReadData_W[12]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[13] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[13]),
+        .Q(ReadData_W[13]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[14] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[14]),
+        .Q(ReadData_W[14]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[15] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[15]),
+        .Q(ReadData_W[15]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[16] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[16]),
+        .Q(ReadData_W[16]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[17] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[17]),
+        .Q(ReadData_W[17]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[18] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[18]),
+        .Q(ReadData_W[18]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[19] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[19]),
+        .Q(ReadData_W[19]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[1] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[1]),
+        .Q(ReadData_W[1]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[20] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[20]),
+        .Q(ReadData_W[20]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[21] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[21]),
+        .Q(ReadData_W[21]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[22] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[22]),
+        .Q(ReadData_W[22]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[23] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[23]),
+        .Q(ReadData_W[23]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[24] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[24]),
+        .Q(ReadData_W[24]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[25] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[25]),
+        .Q(ReadData_W[25]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[26] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[26]),
+        .Q(ReadData_W[26]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[27] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[27]),
+        .Q(ReadData_W[27]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[28] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[28]),
+        .Q(ReadData_W[28]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[29] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[29]),
+        .Q(ReadData_W[29]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[2] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[2]),
+        .Q(ReadData_W[2]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[30] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[30]),
+        .Q(ReadData_W[30]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[31] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[31]),
+        .Q(ReadData_W[31]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[3] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[3]),
+        .Q(ReadData_W[3]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[4] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[4]),
+        .Q(ReadData_W[4]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[5] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[5]),
+        .Q(ReadData_W[5]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[6] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[6]),
+        .Q(ReadData_W[6]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[7] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[7]),
+        .Q(ReadData_W[7]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[8] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[8]),
+        .Q(ReadData_W[8]),
+        .R(\rd_w[4]_i_1_n_0 ));
+  FDRE \ReadData_W_reg[9] 
+       (.C(clk),
+        .CE(p_1_in),
+        .D(ReadData_M[9]),
+        .Q(ReadData_W[9]),
+        .R(\rd_w[4]_i_1_n_0 ));
   FDRE \fault_code_w_reg[0] 
        (.C(clk),
         .CE(p_1_in),
@@ -586,24 +778,6 @@ module CPU_mem_wb_reg_0_0_mem_wb_reg
         .CE(p_1_in),
         .D(fault_code_m[3]),
         .Q(fault_code_w[3]),
-        .R(\rd_w[4]_i_1_n_0 ));
-  FDRE \func3_W_reg[0] 
-       (.C(clk),
-        .CE(p_1_in),
-        .D(func3_m[0]),
-        .Q(func3_W[0]),
-        .R(\rd_w[4]_i_1_n_0 ));
-  FDRE \func3_W_reg[1] 
-       (.C(clk),
-        .CE(p_1_in),
-        .D(func3_m[1]),
-        .Q(func3_W[1]),
-        .R(\rd_w[4]_i_1_n_0 ));
-  FDRE \func3_W_reg[2] 
-       (.C(clk),
-        .CE(p_1_in),
-        .D(func3_m[2]),
-        .Q(func3_W[2]),
         .R(\rd_w[4]_i_1_n_0 ));
   LUT2 #(
     .INIT(4'hE)) 

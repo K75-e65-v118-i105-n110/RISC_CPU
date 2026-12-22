@@ -22,7 +22,7 @@
 
 module Branch(
     input [31:0] PC_F,
-    input [31:0] PC_E,
+    input [31:0] PC_M,
     input [31:0] instr_F,
     input clk,
     input rst,
@@ -30,12 +30,15 @@ module Branch(
     input Jalr_E,
     input Jal_E,
     input Branch_E,
-    input [31:0] Branchd1,
-    input [31:0] Branchd2,
+    input Jalr_M,
+    input Jal_M,
+    input Branch_M,
+    input PostTaken_E,
+    input PostTaken_M,
     input [31:0] PredTarget_E,
     input PredTaken_E,
-    input [31:0] ALUOut,
-    input [2:0] func3,
+    input [31:0] ALUOut_M,
+    input [31:0] ALUOut_E,
     input [31:0] PC_plus_4_F,
     input [31:0] PC_plus_4_E,
     output reg [31:0] PredTarget_F,
@@ -48,20 +51,12 @@ module Branch(
     localparam RAS_WIDTH = $clog2(RAS_DEPTH);
 
     wire [5:0] PC_low_F = PC_F[7:2],
-               PC_low_E = PC_E[7:2];
+               PC_low_M = PC_M[7:2];
     wire [23:0] PC_high_F = PC_F[31:8],
-                PC_high_E = PC_E[31:8];
-    wire PostTaken;//branch的比较结果是否跳
-
-    BranchCompare u_BranchCompare (
-        .func3(func3),
-        .Branchd1(Branchd1),
-        .Branchd2(Branchd2),
-        .PostTaken(PostTaken)
-    );
+                PC_high_M = PC_M[31:8];
 
     //BHT
-    reg [1:0] bht [63:0];
+    (* ram_style = "distributed" *)reg [1:0] bht [63:0];
     integer i;
     always @(posedge clk) begin
         if(rst) begin
@@ -69,29 +64,29 @@ module Branch(
                 bht[i] <= 2'b01;
             end
         end
-        else if(Branch_E) begin
-            if(PostTaken) begin
-                if(bht[PC_low_E] == 2'b11) bht[PC_low_E] <= bht[PC_low_E];
-                else bht[PC_low_E] <= bht[PC_low_E] +2'd1;
+        else if(Branch_M) begin
+            if(PostTaken_M) begin
+                if(bht[PC_low_M] == 2'b11) bht[PC_low_M] <= bht[PC_low_M];
+                else bht[PC_low_M] <= bht[PC_low_M] +2'd1;
             end
             else begin
-                if(bht[PC_low_E] == 2'b00) bht[PC_low_E] <= bht[PC_low_E];
-                else bht[PC_low_E] <= bht[PC_low_E] - 2'd1;
+                if(bht[PC_low_M] == 2'b00) bht[PC_low_M] <= bht[PC_low_M];
+                else bht[PC_low_M] <= bht[PC_low_M] - 2'd1;
             end
-        end else bht[PC_low_E] <= bht[PC_low_E];
+        end else bht[PC_low_M] <= bht[PC_low_M];
     end
 
     //BTB
-    reg [55:0] btb [63:0]; //tag:btb[i][55:32] target:btb[i][31:0]
-    wire btb_we = (Branch_E && PostTaken) || (Jalr_E) || (Jal_E);
+    (* ram_style = "distributed" *)reg [55:0] btb [63:0]; //tag:btb[i][55:32] target:btb[i][31:0]
+    wire btb_we = (Branch_M && PostTaken_M) || (Jalr_M) || (Jal_M);
     always @(posedge clk) begin
         if(rst) begin
             for(i=0;i<64;i=i+1) begin
                 btb[i][55:32] <= 24'hFF_FFFF;
             end
         end else if(btb_we) begin
-            btb[PC_low_E][31:0] <= {ALUOut[31:1],1'b0};
-            btb[PC_low_E][55:32] <= PC_high_E;
+            btb[PC_low_M][31:0] <= {ALUOut_M[31:1],1'b0};
+            btb[PC_low_M][55:32] <= PC_high_M;
         end
     end
 
@@ -155,23 +150,23 @@ module Branch(
 
         //E阶段
         if(PredTaken_E) begin
-            if(Branch_E && (!PostTaken)) begin
+            if(Branch_E && (!PostTaken_E)) begin
                 Redirect = 1'b1;
                 RedirectPC = PC_plus_4_E;
-            end else if(Jalr_E && ({ALUOut[31:1],1'b0} != PredTarget_E)) begin
+            end else if(Jalr_E && ({ALUOut_E[31:1],1'b0} != PredTarget_E)) begin
                 Redirect = 1'b1;
-                RedirectPC = {ALUOut[31:1],1'b0};
+                RedirectPC = {ALUOut_E[31:1],1'b0};
             end
         end else begin
-            if(Branch_E && PostTaken) begin
+            if(Branch_E && PostTaken_E) begin
                 Redirect = 1'b1;
-                RedirectPC = ALUOut;
+                RedirectPC = ALUOut_E;
             end else if (Jal_E) begin
                 Redirect = 1'b1;
-                RedirectPC = ALUOut;
+                RedirectPC = ALUOut_E;
             end else if(Jalr_E) begin
                 Redirect = 1'b1;
-                RedirectPC = {ALUOut[31:1],1'b0};
+                RedirectPC = {ALUOut_E[31:1],1'b0};
             end
         end
     end

@@ -59,10 +59,8 @@ module CPU_HazardUnit_0_0 (
   Redirect,
   rs1_D,
   rs2_D,
-  rs1_E,
-  rs2_E,
   rd_E,
-  MemtoReg_E,
+  RegWrite_E,
   rd_M,
   MemtoReg_M,
   RegWrite_M,
@@ -71,8 +69,6 @@ module CPU_HazardUnit_0_0 (
   flush_D,
   flush_E,
   stall,
-  forwardA_E,
-  forwardB_E,
   forwardA_D,
   forwardB_D
 );
@@ -80,10 +76,8 @@ module CPU_HazardUnit_0_0 (
 input wire Redirect;
 input wire [4 : 0] rs1_D;
 input wire [4 : 0] rs2_D;
-input wire [4 : 0] rs1_E;
-input wire [4 : 0] rs2_E;
 input wire [4 : 0] rd_E;
-input wire MemtoReg_E;
+input wire RegWrite_E;
 input wire [4 : 0] rd_M;
 input wire MemtoReg_M;
 input wire RegWrite_M;
@@ -92,19 +86,15 @@ input wire [4 : 0] rd_W;
 output wire flush_D;
 output wire flush_E;
 output wire stall;
-output wire [1 : 0] forwardA_E;
-output wire [1 : 0] forwardB_E;
-output wire forwardA_D;
-output wire forwardB_D;
+output wire [1 : 0] forwardA_D;
+output wire [1 : 0] forwardB_D;
 
   HazardUnit inst (
     .Redirect(Redirect),
     .rs1_D(rs1_D),
     .rs2_D(rs2_D),
-    .rs1_E(rs1_E),
-    .rs2_E(rs2_E),
     .rd_E(rd_E),
-    .MemtoReg_E(MemtoReg_E),
+    .RegWrite_E(RegWrite_E),
     .rd_M(rd_M),
     .MemtoReg_M(MemtoReg_M),
     .RegWrite_M(RegWrite_M),
@@ -113,8 +103,6 @@ output wire forwardB_D;
     .flush_D(flush_D),
     .flush_E(flush_E),
     .stall(stall),
-    .forwardA_E(forwardA_E),
-    .forwardB_E(forwardB_E),
     .forwardA_D(forwardA_D),
     .forwardB_D(forwardB_D)
   );

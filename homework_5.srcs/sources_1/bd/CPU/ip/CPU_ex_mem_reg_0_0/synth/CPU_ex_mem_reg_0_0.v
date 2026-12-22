@@ -70,6 +70,11 @@ module CPU_ex_mem_reg_0_0 (
   MemWrite_E,
   func3_E,
   fault_code_e,
+  PC_E,
+  PostTaken_E,
+  Branch_E,
+  Jal_E,
+  Jalr_E,
   ALUOut_M,
   store_data_m,
   PC_plus_4_M,
@@ -79,13 +84,18 @@ module CPU_ex_mem_reg_0_0 (
   MemtoReg_M,
   mem_write_m,
   func3_m,
-  fault_code_m
+  fault_code_m,
+  PC_M,
+  PostTaken_M,
+  Branch_M,
+  Jal_M,
+  Jalr_M
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
 input wire rst;
 input wire flush;
@@ -100,6 +110,11 @@ input wire MemtoReg_E;
 input wire MemWrite_E;
 input wire [2 : 0] func3_E;
 input wire [3 : 0] fault_code_e;
+input wire [31 : 0] PC_E;
+input wire PostTaken_E;
+input wire Branch_E;
+input wire Jal_E;
+input wire Jalr_E;
 output wire [31 : 0] ALUOut_M;
 output wire [31 : 0] store_data_m;
 output wire [31 : 0] PC_plus_4_M;
@@ -110,6 +125,11 @@ output wire MemtoReg_M;
 output wire mem_write_m;
 output wire [2 : 0] func3_m;
 output wire [3 : 0] fault_code_m;
+output wire [31 : 0] PC_M;
+output wire PostTaken_M;
+output wire Branch_M;
+output wire Jal_M;
+output wire Jalr_M;
 
   ex_mem_reg inst (
     .clk(clk),
@@ -126,6 +146,11 @@ output wire [3 : 0] fault_code_m;
     .MemWrite_E(MemWrite_E),
     .func3_E(func3_E),
     .fault_code_e(fault_code_e),
+    .PC_E(PC_E),
+    .PostTaken_E(PostTaken_E),
+    .Branch_E(Branch_E),
+    .Jal_E(Jal_E),
+    .Jalr_E(Jalr_E),
     .ALUOut_M(ALUOut_M),
     .store_data_m(store_data_m),
     .PC_plus_4_M(PC_plus_4_M),
@@ -135,6 +160,11 @@ output wire [3 : 0] fault_code_m;
     .MemtoReg_M(MemtoReg_M),
     .mem_write_m(mem_write_m),
     .func3_m(func3_m),
-    .fault_code_m(fault_code_m)
+    .fault_code_m(fault_code_m),
+    .PC_M(PC_M),
+    .PostTaken_M(PostTaken_M),
+    .Branch_M(Branch_M),
+    .Jal_M(Jal_M),
+    .Jalr_M(Jalr_M)
   );
 endmodule

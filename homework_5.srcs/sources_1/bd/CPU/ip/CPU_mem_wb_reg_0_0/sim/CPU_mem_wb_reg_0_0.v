@@ -64,23 +64,23 @@ module CPU_mem_wb_reg_0_0 (
   JumpWrite_M,
   MemtoReg_M,
   ALUOut_M,
-  func3_m,
   PC_plus_4_M,
   fault_code_m,
+  ReadData_M,
   rd_w,
   reg_write_w,
   JumpWrite_W,
   MemtoReg_W,
   ALUOut_W,
-  func3_W,
   PC_plus_4_W,
-  fault_code_w
+  fault_code_w,
+  ReadData_W
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
 input wire clk;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
 input wire rst;
 input wire flush;
@@ -90,17 +90,17 @@ input wire reg_write_m;
 input wire JumpWrite_M;
 input wire MemtoReg_M;
 input wire [31 : 0] ALUOut_M;
-input wire [2 : 0] func3_m;
 input wire [31 : 0] PC_plus_4_M;
 input wire [3 : 0] fault_code_m;
+input wire [31 : 0] ReadData_M;
 output wire [4 : 0] rd_w;
 output wire reg_write_w;
 output wire JumpWrite_W;
 output wire MemtoReg_W;
 output wire [31 : 0] ALUOut_W;
-output wire [2 : 0] func3_W;
 output wire [31 : 0] PC_plus_4_W;
 output wire [3 : 0] fault_code_w;
+output wire [31 : 0] ReadData_W;
 
   mem_wb_reg inst (
     .clk(clk),
@@ -112,16 +112,16 @@ output wire [3 : 0] fault_code_w;
     .JumpWrite_M(JumpWrite_M),
     .MemtoReg_M(MemtoReg_M),
     .ALUOut_M(ALUOut_M),
-    .func3_m(func3_m),
     .PC_plus_4_M(PC_plus_4_M),
     .fault_code_m(fault_code_m),
+    .ReadData_M(ReadData_M),
     .rd_w(rd_w),
     .reg_write_w(reg_write_w),
     .JumpWrite_W(JumpWrite_W),
     .MemtoReg_W(MemtoReg_W),
     .ALUOut_W(ALUOut_W),
-    .func3_W(func3_W),
     .PC_plus_4_W(PC_plus_4_W),
-    .fault_code_w(fault_code_w)
+    .fault_code_w(fault_code_w),
+    .ReadData_W(ReadData_W)
   );
 endmodule
