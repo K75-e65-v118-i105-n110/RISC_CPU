@@ -3,26 +3,26 @@
 module mem_stage(
     input wire rst,
     input wire hold_m,
-    input wire [31:0] pc_m,
     input wire [31:0] ALUOut_M,
     input wire [31:0] store_data_m,
     input wire [4:0] rd_m,
     input wire reg_write_m,
     input wire MemtoReg_M,
     input wire mem_write_m,
+    input wire [31:0] dmem_rsp_rdata,
     input wire [2:0] func3_m,
     input wire [3:0] fault_code_m,
-    //地址检查在本拍完成，读数据由BRAM直接送到WB
+    //异步读数据在 MEM 级完成提取和扩展
     input wire addr_error_m,
     output wire dmem_req_valid,
     output wire [31:0] dmem_req_addr,
     output wire dmem_req_write,
     output wire [31:0] dmem_req_wdata,
     output wire [3:0] dmem_req_wstrb,
-    output wire [31:0] mem_out_pc,
     output wire [4:0] mem_out_rd,
     output wire mem_out_reg_write,
-    output wire [3:0] mem_out_fault_code
+    output wire [3:0] mem_out_fault_code,
+    output wire [31:0] ReadData_M
     );
 
     `include "defs.vh"
@@ -53,7 +53,7 @@ module mem_stage(
         .pre_access_fault (pre_access_fault)
     );
 
-    //暂停时禁止发起新访问，BRAM的输出和MEM/WB同时保持
+    //暂停时禁止发起新访问
     assign needs_request = MemtoReg_M || mem_write_m;
     assign dmem_req_addr = {ALUOut_M[31:2], 2'b00};
     assign dmem_req_valid = !rst && !hold_m && needs_request && (mem_out_fault_code == `FAULT_NONE);
@@ -68,9 +68,14 @@ module mem_stage(
         .write_strobe (dmem_req_wstrb)
     );
 
-    //原始地址的对齐异常优先于RAM越界
+    load_data u_load_data (
+        .func3       (func3_m),
+        .byte_offset (ALUOut_M[1:0]),
+        .read_data   (dmem_rsp_rdata),
+        .load_data   (ReadData_M)
+    );
+
     assign mem_out_fault_code = (needs_request && addr_error_m && (pre_access_fault == `FAULT_NONE)) ? `FAULT_DATA_ACCESS : pre_access_fault;
-    assign mem_out_pc = pc_m;
     assign mem_out_rd = rd_m;
     assign mem_out_reg_write = !rst && reg_write_m && !mem_write_m && (mem_out_fault_code == `FAULT_NONE);
 

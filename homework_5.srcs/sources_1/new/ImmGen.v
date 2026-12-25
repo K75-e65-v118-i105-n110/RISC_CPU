@@ -21,23 +21,23 @@
 
 
 module ImmGen(  //生成立即数
-    input [31:0] in,
+    input [31:0] instr,
     output reg [31:0] Imm
     );
     `include "defs.vh"
 
-    wire [31:0] imm_b = {{19{in[31]}},in[31],in[7],in[30:25],in[11:8],1'b0};
-    wire [31:0] imm_s = {{20{in[31]}},in[31:25],in[11:7]};
-    wire [31:0] imm_i = {{20{in[31]}},in[31:20]};
-    wire [31:0] imm_shamt = {27'd0,in[24:20]};
-    wire [31:0] imm_j = {{19{in[31]}},in[31],in[19:12],in[20],in[30:21],1'b0};
-    wire [31:0] imm_u = {in[31:12],12'd0};
+    wire [31:0] imm_b = {{19{instr[31]}},instr[31],instr[7],instr[30:25],instr[11:8],1'b0};
+    wire [31:0] imm_s = {{20{instr[31]}},instr[31:25],instr[11:7]};
+    wire [31:0] imm_i = {{20{instr[31]}},instr[31:20]};
+    wire [31:0] imm_shamt = {27'd0,instr[24:20]};
+    wire [31:0] imm_j = {{19{instr[31]}},instr[31],instr[19:12],instr[20],instr[30:21],1'b0};
+    wire [31:0] imm_u = {instr[31:12],12'd0};
 
     always @(*) begin
-        case(in[6:0])
+        case(instr[6:0])
             `OP_LOAD,`OP_JALR: Imm = imm_i;
             `OP_ALU_IMM: begin
-                if(in[14:12] == 3'b001 || in[14:12] == 3'b101)
+                if(instr[14:12] == 3'b001 || instr[14:12] == 3'b101)
                     Imm = imm_shamt;
                 else
                     Imm = imm_i;

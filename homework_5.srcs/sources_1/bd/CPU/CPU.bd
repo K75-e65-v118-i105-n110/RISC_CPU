@@ -1,23 +1,16 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xC6BF2C2C98603512",
+      "boundary_crc": "0x5747FAC36B6EABB7",
       "device": "xc7a35tcpg236-1",
       "name": "CPU",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2019.1"
+      "tool_version": "2019.1",
+      "validated": "true"
     },
     "design_tree": {
-      "Branch_0": "",
       "PC_0": "",
-      "InstrMem_0": "",
-      "IF_ID_0": "",
-      "ControlUnit_0": "",
-      "ImmGen_0": "",
-      "RegisterFiles_0": "",
-      "ID_EX_0": "",
       "NPC_0": "",
-      "HazardUnit_0": "",
       "clk_wiz": "",
       "rst_clk_wiz_100M": "",
       "xlslice_0": "",
@@ -26,20 +19,36 @@
       "xlslice_3": "",
       "xlslice_4": "",
       "xlslice_5": "",
-      "mux_2_1_0": "",
-      "mux_2_1_1": "",
+      "mux_2_1_2": "",
+      "xlconstant_0": "",
+      "xlconstant_1": "",
+      "IF_ID_0": "",
+      "ControlUnit_0": "",
+      "RegisterFiles_0": "",
       "PC_PLUS_4_0": "",
-      "ex_stage_0": "",
-      "ex_mem_reg_0": "",
-      "mem_stage_0": "",
+      "ImmGen_0": "",
+      "InstrMem_0": "",
       "mem_wb_reg_0": "",
-      "wb_stage_0": ""
+      "ram_adapter_0": "",
+      "mem_stage_0": "",
+      "wb_stage_0": "",
+      "ex_mem_reg_0": "",
+      "BranchCompare_0": "",
+      "ID_EX_0": "",
+      "DataMux_0": "",
+      "alu_0": "",
+      "Branch_0": "",
+      "HazardUnit_0": ""
     },
     "ports": {
       "reset_rtl_0": {
         "type": "rst",
         "direction": "I",
         "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
           "POLARITY": {
             "value": "ACTIVE_HIGH"
           }
@@ -49,8 +58,20 @@
         "type": "clk",
         "direction": "I",
         "parameters": {
+          "CLK_DOMAIN": {
+            "value": "CPU_clk_100MHz",
+            "value_src": "default"
+          },
           "FREQ_HZ": {
             "value": "100000000"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.000",
+            "value_src": "default"
           }
         }
       },
@@ -58,113 +79,22 @@
         "type": "rst",
         "direction": "I",
         "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
           "POLARITY": {
             "value": "ACTIVE_LOW"
           }
         }
+      },
+      "ALUO": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
       }
     },
     "components": {
-      "Branch_0": {
-        "vlnv": "xilinx.com:module_ref:Branch:1.0",
-        "xci_name": "CPU_Branch_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "Branch",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I"
-          },
-          "rst": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "PC_F": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PC_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "instr_F": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "stall": {
-            "direction": "I"
-          },
-          "Jalr_E": {
-            "direction": "I"
-          },
-          "Jal_E": {
-            "direction": "I"
-          },
-          "Branch_E": {
-            "direction": "I"
-          },
-          "Branchd1": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Branchd2": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PredTarget_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PredTaken_E": {
-            "direction": "I"
-          },
-          "ALUOut": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "func3": {
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          },
-          "PC_plus_4_F": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PC_plus_4_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PredTarget_F": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "RedirectPC": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "Redirect": {
-            "direction": "O"
-          },
-          "Predtaken_F": {
-            "direction": "O"
-          }
-        }
-      },
       "PC_0": {
         "vlnv": "xilinx.com:module_ref:PC:1.0",
         "xci_name": "CPU_PC_0_0",
@@ -176,11 +106,35 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
           },
           "next_pc": {
             "direction": "I",
@@ -200,24 +154,185 @@
           }
         }
       },
-      "InstrMem_0": {
-        "vlnv": "xilinx.com:module_ref:InstrMem:1.0",
-        "xci_name": "CPU_InstrMem_0_0",
+      "NPC_0": {
+        "vlnv": "xilinx.com:module_ref:NPC:1.0",
+        "xci_name": "CPU_NPC_0_0",
         "reference_info": {
           "ref_type": "hdl",
-          "ref_name": "InstrMem",
+          "ref_name": "NPC",
           "boundary_crc": "0x0"
         },
         "ports": {
-          "PC": {
+          "PC_plus_4_F": {
             "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "instr": {
+          "pred_target": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "redirect_pc": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "redirect": {
+            "direction": "I"
+          },
+          "pred_taken": {
+            "direction": "I"
+          },
+          "next_pc": {
             "direction": "O",
             "left": "31",
             "right": "0"
+          }
+        }
+      },
+      "clk_wiz": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "xci_name": "CPU_clk_wiz_0"
+      },
+      "rst_clk_wiz_100M": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "xci_name": "CPU_rst_clk_wiz_100M_0"
+      },
+      "xlslice_0": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_0_0",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "14"
+          },
+          "DIN_TO": {
+            "value": "12"
+          },
+          "DOUT_WIDTH": {
+            "value": "3"
+          }
+        }
+      },
+      "xlslice_1": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_0_1",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "11"
+          },
+          "DIN_TO": {
+            "value": "7"
+          },
+          "DOUT_WIDTH": {
+            "value": "5"
+          }
+        }
+      },
+      "xlslice_2": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_0_2",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "24"
+          },
+          "DIN_TO": {
+            "value": "20"
+          },
+          "DOUT_WIDTH": {
+            "value": "5"
+          }
+        }
+      },
+      "xlslice_3": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_0_3",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "19"
+          },
+          "DIN_TO": {
+            "value": "15"
+          },
+          "DOUT_WIDTH": {
+            "value": "5"
+          }
+        }
+      },
+      "xlslice_4": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_0_4",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "6"
+          },
+          "DOUT_WIDTH": {
+            "value": "7"
+          }
+        }
+      },
+      "xlslice_5": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_0_5",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "30"
+          },
+          "DIN_TO": {
+            "value": "30"
+          },
+          "DOUT_WIDTH": {
+            "value": "1"
+          }
+        }
+      },
+      "mux_2_1_2": {
+        "vlnv": "xilinx.com:module_ref:mux_2_1:1.0",
+        "xci_name": "CPU_mux_2_1_2_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "mux_2_1",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "data1": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "data2": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "sel": {
+            "direction": "I"
+          },
+          "data_seled": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "xlconstant_0": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "CPU_xlconstant_0_0",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "0"
+          }
+        }
+      },
+      "xlconstant_1": {
+        "vlnv": "xilinx.com:ip:xlconstant:1.1",
+        "xci_name": "CPU_xlconstant_1_0",
+        "parameters": {
+          "CONST_VAL": {
+            "value": "0000"
+          },
+          "CONST_WIDTH": {
+            "value": "4"
           }
         }
       },
@@ -232,11 +347,35 @@
         "ports": {
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
           },
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "stall": {
             "direction": "I"
@@ -350,27 +489,6 @@
           }
         }
       },
-      "ImmGen_0": {
-        "vlnv": "xilinx.com:module_ref:ImmGen:1.0",
-        "xci_name": "CPU_ImmGen_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "ImmGen",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "in": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Imm": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
       "RegisterFiles_0": {
         "vlnv": "xilinx.com:module_ref:RegisterFiles:1.0",
         "xci_name": "CPU_RegisterFiles_0_0",
@@ -382,7 +500,21 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "we": {
             "direction": "I"
@@ -419,481 +551,6 @@
           }
         }
       },
-      "ID_EX_0": {
-        "vlnv": "xilinx.com:module_ref:ID_EX:1.0",
-        "xci_name": "CPU_ID_EX_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "ID_EX",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I"
-          },
-          "rst": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "flush": {
-            "direction": "I"
-          },
-          "Jalr_D": {
-            "direction": "I"
-          },
-          "Jal_D": {
-            "direction": "I"
-          },
-          "Branch_D": {
-            "direction": "I"
-          },
-          "PCSel_D": {
-            "direction": "I",
-            "left": "1",
-            "right": "0"
-          },
-          "JumpWrite_D": {
-            "direction": "I"
-          },
-          "RegWrite_D": {
-            "direction": "I"
-          },
-          "MentoReg_D": {
-            "direction": "I"
-          },
-          "MenWrite_D": {
-            "direction": "I"
-          },
-          "ALUctl_D": {
-            "direction": "I",
-            "left": "3",
-            "right": "0"
-          },
-          "ALUSrc_D": {
-            "direction": "I"
-          },
-          "PredTarget_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PredTaken_D": {
-            "direction": "I"
-          },
-          "Data1_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Data2_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "func3_D": {
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          },
-          "PC_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "rd_D": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "Imm_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "rs1_D": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "rs2_D": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "PC_plus_4_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Jalr_E": {
-            "direction": "O"
-          },
-          "Jal_E": {
-            "direction": "O"
-          },
-          "Branch_E": {
-            "direction": "O"
-          },
-          "PCSel_E": {
-            "direction": "O",
-            "left": "1",
-            "right": "0"
-          },
-          "JumpWrite_E": {
-            "direction": "O"
-          },
-          "RegWrite_E": {
-            "direction": "O"
-          },
-          "MentoReg_E": {
-            "direction": "O"
-          },
-          "MenWrite_E": {
-            "direction": "O"
-          },
-          "ALUctl_E": {
-            "direction": "O",
-            "left": "3",
-            "right": "0"
-          },
-          "ALUSrc_E": {
-            "direction": "O"
-          },
-          "PredTarget_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "PredTaken_E": {
-            "direction": "O"
-          },
-          "Data1_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "Data2_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "func3_E": {
-            "direction": "O",
-            "left": "2",
-            "right": "0"
-          },
-          "PC_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "rd_E": {
-            "direction": "O",
-            "left": "4",
-            "right": "0"
-          },
-          "Imm_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "rs1_E": {
-            "direction": "O",
-            "left": "4",
-            "right": "0"
-          },
-          "rs2_E": {
-            "direction": "O",
-            "left": "4",
-            "right": "0"
-          },
-          "PC_plus_4_E": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
-      "NPC_0": {
-        "vlnv": "xilinx.com:module_ref:NPC:1.0",
-        "xci_name": "CPU_NPC_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "NPC",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "PC_plus_4_F": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "pred_target": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "redirect_pc": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "redirect": {
-            "direction": "I"
-          },
-          "pred_taken": {
-            "direction": "I"
-          },
-          "next_pc": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
-      "HazardUnit_0": {
-        "vlnv": "xilinx.com:module_ref:HazardUnit:1.0",
-        "xci_name": "CPU_HazardUnit_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "HazardUnit",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "Redirect": {
-            "direction": "I"
-          },
-          "rs1_D": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "rs2_D": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "rs1_E": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "rs2_E": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "rd_E": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "MemtoReg_E": {
-            "direction": "I"
-          },
-          "rd_M": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "MemtoReg_M": {
-            "direction": "I"
-          },
-          "RegWrite_M": {
-            "direction": "I"
-          },
-          "RegWrite_W": {
-            "direction": "I"
-          },
-          "rd_W": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "flush_F": {
-            "direction": "O"
-          },
-          "flush_D": {
-            "direction": "O"
-          },
-          "flush_E": {
-            "direction": "O"
-          },
-          "stall": {
-            "direction": "O"
-          },
-          "forwardA_E": {
-            "direction": "O",
-            "left": "1",
-            "right": "0"
-          },
-          "forwardB_E": {
-            "direction": "O",
-            "left": "1",
-            "right": "0"
-          },
-          "forwardA_D": {
-            "direction": "O"
-          },
-          "forwardB_D": {
-            "direction": "O"
-          }
-        }
-      },
-      "clk_wiz": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "xci_name": "CPU_clk_wiz_0"
-      },
-      "rst_clk_wiz_100M": {
-        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "xci_name": "CPU_rst_clk_wiz_100M_0"
-      },
-      "xlslice_0": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_0_0",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "14"
-          },
-          "DIN_TO": {
-            "value": "12"
-          },
-          "DOUT_WIDTH": {
-            "value": "3"
-          }
-        }
-      },
-      "xlslice_1": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_0_1",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "11"
-          },
-          "DIN_TO": {
-            "value": "7"
-          },
-          "DOUT_WIDTH": {
-            "value": "5"
-          }
-        }
-      },
-      "xlslice_2": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_0_2",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "24"
-          },
-          "DIN_TO": {
-            "value": "20"
-          },
-          "DOUT_WIDTH": {
-            "value": "5"
-          }
-        }
-      },
-      "xlslice_3": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_0_3",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "19"
-          },
-          "DIN_TO": {
-            "value": "15"
-          },
-          "DOUT_WIDTH": {
-            "value": "5"
-          }
-        }
-      },
-      "xlslice_4": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_0_4",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "6"
-          },
-          "DOUT_WIDTH": {
-            "value": "7"
-          }
-        }
-      },
-      "xlslice_5": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_0_5",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "30"
-          },
-          "DIN_TO": {
-            "value": "30"
-          },
-          "DOUT_WIDTH": {
-            "value": "1"
-          }
-        }
-      },
-      "mux_2_1_0": {
-        "vlnv": "xilinx.com:module_ref:mux_2_1:1.0",
-        "xci_name": "CPU_mux_2_1_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "mux_2_1",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "data1": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "data2": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "sel": {
-            "direction": "I"
-          },
-          "data_seled": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
-      "mux_2_1_1": {
-        "vlnv": "xilinx.com:module_ref:mux_2_1:1.0",
-        "xci_name": "CPU_mux_2_1_0_1",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "mux_2_1",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "data1": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "data2": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "sel": {
-            "direction": "I"
-          },
-          "data_seled": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
       "PC_PLUS_4_0": {
         "vlnv": "xilinx.com:module_ref:PC_PLUS_4:1.0",
         "xci_name": "CPU_PC_PLUS_4_0_0",
@@ -915,99 +572,404 @@
           }
         }
       },
-      "ex_stage_0": {
-        "vlnv": "xilinx.com:module_ref:ex_stage:1.0",
-        "xci_name": "CPU_ex_stage_0_0",
+      "ImmGen_0": {
+        "vlnv": "xilinx.com:module_ref:ImmGen:1.0",
+        "xci_name": "CPU_ImmGen_0_0",
         "reference_info": {
           "ref_type": "hdl",
-          "ref_name": "ex_stage",
+          "ref_name": "ImmGen",
           "boundary_crc": "0x0"
         },
         "ports": {
-          "PCSel_E": {
+          "instr": {
             "direction": "I",
-            "left": "1",
+            "left": "31",
             "right": "0"
           },
-          "ALUSrc_E": {
+          "Imm": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "InstrMem_0": {
+        "vlnv": "xilinx.com:module_ref:InstrMem:1.0",
+        "xci_name": "CPU_InstrMem_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "InstrMem",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "PC": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "instr": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "mem_wb_reg_0": {
+        "vlnv": "xilinx.com:module_ref:mem_wb_reg:1.0",
+        "xci_name": "CPU_mem_wb_reg_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "mem_wb_reg",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "flush": {
             "direction": "I"
           },
-          "Data1_E": {
+          "hold": {
+            "direction": "I"
+          },
+          "rd_m": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "reg_write_m": {
+            "direction": "I"
+          },
+          "JumpWrite_M": {
+            "direction": "I"
+          },
+          "MemtoReg_M": {
+            "direction": "I"
+          },
+          "ALUOut_M": {
             "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "PC_E": {
+          "PC_plus_4_M": {
             "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "Data2_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "forward_a_e": {
-            "direction": "I",
-            "left": "1",
-            "right": "0"
-          },
-          "forward_b_e": {
-            "direction": "I",
-            "left": "1",
-            "right": "0"
-          },
-          "forward_data_m": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "wb_data_w": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Imm_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "ALUctl_E": {
+          "fault_code_m": {
             "direction": "I",
             "left": "3",
             "right": "0"
           },
-          "SrcA_E": {
+          "ReadData_M": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "rd_w": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "reg_write_w": {
+            "direction": "O"
+          },
+          "JumpWrite_W": {
+            "direction": "O"
+          },
+          "MemtoReg_W": {
+            "direction": "O"
+          },
+          "ALUOut_W": {
             "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "SrcB_E": {
+          "PC_plus_4_W": {
             "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "ALUOut_E": {
+          "fault_code_w": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "ReadData_W": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "ram_adapter_0": {
+        "vlnv": "xilinx.com:module_ref:ram_adapter:1.0",
+        "xci_name": "CPU_ram_adapter_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ram_adapter",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "dmem_req_valid": {
+            "direction": "I"
+          },
+          "dmem_req_addr": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "dmem_req_write": {
+            "direction": "I"
+          },
+          "dmem_req_wdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "dmem_req_wstrb": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "addr_error_m": {
+            "direction": "O"
+          },
+          "dmem_rsp_rdata": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "mem_stage_0": {
+        "vlnv": "xilinx.com:module_ref:mem_stage:1.0",
+        "xci_name": "CPU_mem_stage_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "mem_stage",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "hold_m": {
+            "direction": "I"
+          },
+          "ALUOut_M": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "store_data_m": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "rd_m": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "reg_write_m": {
+            "direction": "I"
+          },
+          "MemtoReg_M": {
+            "direction": "I"
+          },
+          "mem_write_m": {
+            "direction": "I"
+          },
+          "dmem_rsp_rdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "func3_m": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "fault_code_m": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "addr_error_m": {
+            "direction": "I"
+          },
+          "dmem_req_valid": {
+            "direction": "O"
+          },
+          "dmem_req_addr": {
             "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "Branchd1": {
+          "dmem_req_write": {
+            "direction": "O"
+          },
+          "dmem_req_wdata": {
             "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "Branchd2": {
+          "dmem_req_wstrb": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "mem_out_rd": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "mem_out_reg_write": {
+            "direction": "O"
+          },
+          "mem_out_fault_code": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "ReadData_M": {
             "direction": "O",
             "left": "31",
             "right": "0"
+          }
+        }
+      },
+      "wb_stage_0": {
+        "vlnv": "xilinx.com:module_ref:wb_stage:1.0",
+        "xci_name": "CPU_wb_stage_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "wb_stage",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
           },
-          "WriteData_E": {
-            "direction": "O",
+          "reg_write_w": {
+            "direction": "I"
+          },
+          "rd_w": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "JumpWrite_W": {
+            "direction": "I"
+          },
+          "MemtoReg_W": {
+            "direction": "I"
+          },
+          "ALUOut_W": {
+            "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "PC_plus_4_E": {
+          "dmem_rsp_rdata": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_plus_4_W": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "fault_code_w": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "we3": {
+            "direction": "O"
+          },
+          "a3": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "wd3": {
             "direction": "O",
             "left": "31",
             "right": "0"
@@ -1025,25 +987,41 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
           },
           "flush": {
             "direction": "I"
           },
           "hold": {
             "direction": "I"
-          },
-          "valid_e": {
-            "direction": "I"
-          },
-          "PC_E": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
           },
           "ALUOut_E": {
             "direction": "I",
@@ -1087,13 +1065,22 @@
             "left": "3",
             "right": "0"
           },
-          "valid_m": {
-            "direction": "O"
-          },
-          "pc_m": {
-            "direction": "O",
+          "PC_E": {
+            "direction": "I",
             "left": "31",
             "right": "0"
+          },
+          "PostTaken_E": {
+            "direction": "I"
+          },
+          "Branch_E": {
+            "direction": "I"
+          },
+          "Jal_E": {
+            "direction": "I"
+          },
+          "Jalr_E": {
+            "direction": "I"
           },
           "ALUOut_M": {
             "direction": "O",
@@ -1136,157 +1123,468 @@
             "direction": "O",
             "left": "3",
             "right": "0"
+          },
+          "PC_M": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "PostTaken_M": {
+            "direction": "O"
+          },
+          "Branch_M": {
+            "direction": "O"
+          },
+          "Jal_M": {
+            "direction": "O"
+          },
+          "Jalr_M": {
+            "direction": "O"
           }
         }
       },
-      "mem_stage_0": {
-        "vlnv": "xilinx.com:module_ref:mem_stage:1.0",
-        "xci_name": "CPU_mem_stage_0_0",
+      "BranchCompare_0": {
+        "vlnv": "xilinx.com:module_ref:BranchCompare:1.0",
+        "xci_name": "CPU_BranchCompare_0_0",
         "reference_info": {
           "ref_type": "hdl",
-          "ref_name": "mem_stage",
+          "ref_name": "BranchCompare",
           "boundary_crc": "0x0"
         },
         "ports": {
-          "rst": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "hold_m": {
-            "direction": "I"
-          },
-          "valid_m": {
-            "direction": "I"
-          },
-          "pc_m": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "ALUOut_M": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "store_data_m": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "rd_m": {
-            "direction": "I",
-            "left": "4",
-            "right": "0"
-          },
-          "reg_write_m": {
-            "direction": "I"
-          },
-          "MemtoReg_M": {
-            "direction": "I"
-          },
-          "mem_write_m": {
-            "direction": "I"
-          },
-          "func3_m": {
+          "func3": {
             "direction": "I",
             "left": "2",
             "right": "0"
           },
-          "fault_code_m": {
+          "Branchd1": {
             "direction": "I",
-            "left": "3",
-            "right": "0"
-          },
-          "addr_error_m": {
-            "direction": "I"
-          },
-          "dmem_req_valid": {
-            "direction": "O"
-          },
-          "dmem_req_addr": {
-            "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "dmem_req_write": {
-            "direction": "O"
-          },
-          "dmem_req_wdata": {
-            "direction": "O",
+          "Branchd2": {
+            "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "dmem_req_wstrb": {
-            "direction": "O",
-            "left": "3",
-            "right": "0"
-          },
-          "mem_out_valid": {
+          "PostTaken": {
             "direction": "O"
-          },
-          "mem_out_pc": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "mem_out_rd": {
-            "direction": "O",
-            "left": "4",
-            "right": "0"
-          },
-          "mem_out_reg_write": {
-            "direction": "O"
-          },
-          "mem_out_fault_code": {
-            "direction": "O",
-            "left": "3",
-            "right": "0"
           }
         }
       },
-      "mem_wb_reg_0": {
-        "vlnv": "xilinx.com:module_ref:mem_wb_reg:1.0",
-        "xci_name": "CPU_mem_wb_reg_0_0",
+      "ID_EX_0": {
+        "vlnv": "xilinx.com:module_ref:ID_EX:1.0",
+        "xci_name": "CPU_ID_EX_0_0",
         "reference_info": {
           "ref_type": "hdl",
-          "ref_name": "mem_wb_reg",
+          "ref_name": "ID_EX",
           "boundary_crc": "0x0"
         },
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
           },
           "rst": {
             "type": "rst",
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
           },
           "flush": {
             "direction": "I"
           },
-          "hold": {
+          "Jalr_D": {
             "direction": "I"
           },
-          "valid_m": {
+          "Jal_D": {
             "direction": "I"
           },
-          "pc_m": {
+          "Branch_D": {
+            "direction": "I"
+          },
+          "JumpWrite_D": {
+            "direction": "I"
+          },
+          "RegWrite_D": {
+            "direction": "I"
+          },
+          "MentoReg_D": {
+            "direction": "I"
+          },
+          "MenWrite_D": {
+            "direction": "I"
+          },
+          "ALUctl_D": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "PredTarget_D": {
             "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "rd_m": {
+          "PredTaken_D": {
+            "direction": "I"
+          },
+          "SrcA_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "SrcB_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Data1_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Data2_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "func3_D": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "PC_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "rd_D": {
             "direction": "I",
             "left": "4",
             "right": "0"
           },
-          "reg_write_m": {
+          "rs1_D": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "rs2_D": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "PC_plus_4_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Jalr_E": {
+            "direction": "O"
+          },
+          "Jal_E": {
+            "direction": "O"
+          },
+          "Branch_E": {
+            "direction": "O"
+          },
+          "JumpWrite_E": {
+            "direction": "O"
+          },
+          "RegWrite_E": {
+            "direction": "O"
+          },
+          "MentoReg_E": {
+            "direction": "O"
+          },
+          "MenWrite_E": {
+            "direction": "O"
+          },
+          "ALUctl_E": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "PredTarget_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "PredTaken_E": {
+            "direction": "O"
+          },
+          "SrcA_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "SrcB_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "Data1_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "Data2_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "func3_E": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "PC_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "rd_E": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "rs1_E": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "rs2_E": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "PC_plus_4_E": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "DataMux_0": {
+        "vlnv": "xilinx.com:module_ref:DataMux:1.0",
+        "xci_name": "CPU_DataMux_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "DataMux",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "D1_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "D2_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Imm_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Write_Back": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "forward_data_M": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "forward_A": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "forward_B": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "PCSel_D": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "ALUSrc_D": {
             "direction": "I"
           },
-          "JumpWrite_M": {
+          "SrcA_D": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "SrcB_D": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "Data1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "Data2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "alu_0": {
+        "vlnv": "xilinx.com:module_ref:alu:1.0",
+        "xci_name": "CPU_alu_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "alu",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "a": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "b": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "alu_op": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "result": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "Branch_0": {
+        "vlnv": "xilinx.com:module_ref:Branch:1.0",
+        "xci_name": "CPU_Branch_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Branch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_clk_out1",
+                "value_src": "ip_prop"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "PC_F": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_M": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "instr_F": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "stall": {
             "direction": "I"
           },
-          "MemtoReg_M": {
+          "Jalr_E": {
+            "direction": "I"
+          },
+          "Jal_E": {
+            "direction": "I"
+          },
+          "Branch_E": {
+            "direction": "I"
+          },
+          "Jalr_M": {
+            "direction": "I"
+          },
+          "Jal_M": {
+            "direction": "I"
+          },
+          "Branch_M": {
+            "direction": "I"
+          },
+          "PostTaken_E": {
+            "direction": "I"
+          },
+          "PostTaken_M": {
+            "direction": "I"
+          },
+          "PredTarget_E": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PredTaken_E": {
             "direction": "I"
           },
           "ALUOut_M": {
@@ -1294,127 +1592,105 @@
             "left": "31",
             "right": "0"
           },
-          "func3_m": {
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          },
-          "PC_plus_4_M": {
+          "ALUOut_E": {
             "direction": "I",
             "left": "31",
             "right": "0"
           },
-          "fault_code_m": {
+          "PC_plus_4_F": {
             "direction": "I",
-            "left": "3",
+            "left": "31",
             "right": "0"
           },
-          "valid_w": {
-            "direction": "O"
+          "PC_plus_4_E": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
           },
-          "pc_w": {
+          "PredTarget_F": {
             "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "rd_w": {
-            "direction": "O",
-            "left": "4",
-            "right": "0"
-          },
-          "reg_write_w": {
-            "direction": "O"
-          },
-          "JumpWrite_W": {
-            "direction": "O"
-          },
-          "MemtoReg_W": {
-            "direction": "O"
-          },
-          "ALUOut_W": {
+          "RedirectPC": {
             "direction": "O",
             "left": "31",
             "right": "0"
           },
-          "func3_W": {
-            "direction": "O",
-            "left": "2",
-            "right": "0"
+          "Redirect": {
+            "direction": "O"
           },
-          "PC_plus_4_W": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "fault_code_w": {
-            "direction": "O",
-            "left": "3",
-            "right": "0"
+          "Predtaken_F": {
+            "direction": "O"
           }
         }
       },
-      "wb_stage_0": {
-        "vlnv": "xilinx.com:module_ref:wb_stage:1.0",
-        "xci_name": "CPU_wb_stage_0_0",
+      "HazardUnit_0": {
+        "vlnv": "xilinx.com:module_ref:HazardUnit:1.0",
+        "xci_name": "CPU_HazardUnit_0_0",
         "reference_info": {
           "ref_type": "hdl",
-          "ref_name": "wb_stage",
+          "ref_name": "HazardUnit",
           "boundary_crc": "0x0"
         },
         "ports": {
-          "valid_w": {
+          "Redirect": {
             "direction": "I"
           },
-          "reg_write_w": {
-            "direction": "I"
-          },
-          "rd_w": {
+          "rs1_D": {
             "direction": "I",
             "left": "4",
             "right": "0"
           },
-          "JumpWrite_W": {
+          "rs2_D": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "rd_E": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "RegWrite_E": {
             "direction": "I"
           },
-          "MemtoReg_W": {
+          "rd_M": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "MemtoReg_M": {
             "direction": "I"
           },
-          "ALUOut_W": {
+          "RegWrite_M": {
+            "direction": "I"
+          },
+          "RegWrite_W": {
+            "direction": "I"
+          },
+          "rd_W": {
             "direction": "I",
-            "left": "31",
+            "left": "4",
             "right": "0"
           },
-          "func3_W": {
-            "direction": "I",
-            "left": "2",
-            "right": "0"
-          },
-          "dmem_rsp_rdata": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PC_plus_4_W": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "fault_code_w": {
-            "direction": "I",
-            "left": "3",
-            "right": "0"
-          },
-          "we3": {
+          "flush_D": {
             "direction": "O"
           },
-          "a3": {
+          "flush_E": {
+            "direction": "O"
+          },
+          "stall": {
+            "direction": "O"
+          },
+          "forwardA_D": {
             "direction": "O",
-            "left": "4",
+            "left": "1",
             "right": "0"
           },
-          "wd3": {
+          "forwardB_D": {
             "direction": "O",
-            "left": "31",
+            "left": "1",
             "right": "0"
           }
         }
@@ -1424,12 +1700,15 @@
       "clk_wiz_clk_out1": {
         "ports": [
           "clk_wiz/clk_out1",
-          "Branch_0/clk",
           "rst_clk_wiz_100M/slowest_sync_clk",
           "PC_0/clk",
           "IF_ID_0/clk",
+          "RegisterFiles_0/clk",
+          "mem_wb_reg_0/clk",
+          "ram_adapter_0/clk",
+          "ex_mem_reg_0/clk",
           "ID_EX_0/clk",
-          "RegisterFiles_0/clk"
+          "Branch_0/clk"
         ]
       },
       "clk_wiz_locked": {
@@ -1438,22 +1717,27 @@
           "rst_clk_wiz_100M/dcm_locked"
         ]
       },
-      "rst_clk_wiz_100M_peripheral_aresetn": {
+      "cpu_reset": {
         "ports": [
-          "rst_clk_wiz_100M/peripheral_aresetn",
-          "Branch_0/rst",
+          "rst_clk_wiz_100M/peripheral_reset",
           "PC_0/rst",
           "IF_ID_0/rst",
-          "ID_EX_0/rst"
+          "mem_wb_reg_0/rst",
+          "ram_adapter_0/rst",
+          "mem_stage_0/rst",
+          "wb_stage_0/rst",
+          "ex_mem_reg_0/rst",
+          "ID_EX_0/rst",
+          "Branch_0/rst"
         ]
       },
       "PC_0_PC": {
         "ports": [
           "PC_0/PC",
-          "InstrMem_0/PC",
           "IF_ID_0/PC_F",
-          "Branch_0/PC_F",
-          "PC_PLUS_4_0/PC_F"
+          "PC_PLUS_4_0/PC_F",
+          "InstrMem_0/PC",
+          "Branch_0/PC_F"
         ]
       },
       "InstrMem_0_instr": {
@@ -1478,7 +1762,7 @@
           "xlslice_4/Din",
           "xlslice_2/Din",
           "xlslice_1/Din",
-          "ImmGen_0/in"
+          "ImmGen_0/instr"
         ]
       },
       "xlslice_4_Dout": {
@@ -1519,7 +1803,7 @@
       "ControlUnit_0_PCSel": {
         "ports": [
           "ControlUnit_0/PCSel",
-          "ID_EX_0/PCSel_D"
+          "DataMux_0/PCSel_D"
         ]
       },
       "ControlUnit_0_JumpWrite": {
@@ -1573,37 +1857,14 @@
       "ControlUnit_0_ALUSrc": {
         "ports": [
           "ControlUnit_0/ALUSrc",
-          "ID_EX_0/ALUSrc_D"
-        ]
-      },
-      "RegisterFiles_0_rd1": {
-        "ports": [
-          "RegisterFiles_0/rd1",
-          "mux_2_1_0/data1"
-        ]
-      },
-      "RegisterFiles_0_rd2": {
-        "ports": [
-          "RegisterFiles_0/rd2",
-          "mux_2_1_1/data1"
-        ]
-      },
-      "mux_2_1_1_data_seled": {
-        "ports": [
-          "mux_2_1_1/data_seled",
-          "ID_EX_0/Data2_D"
-        ]
-      },
-      "mux_2_1_0_data_seled": {
-        "ports": [
-          "mux_2_1_0/data_seled",
-          "ID_EX_0/Data1_D"
+          "DataMux_0/ALUSrc_D"
         ]
       },
       "IF_ID_0_PC_D": {
         "ports": [
           "IF_ID_0/PC_D",
-          "ID_EX_0/PC_D"
+          "ID_EX_0/PC_D",
+          "DataMux_0/PC_D"
         ]
       },
       "xlslice_1_Dout": {
@@ -1633,7 +1894,7 @@
       "ImmGen_0_Imm": {
         "ports": [
           "ImmGen_0/Imm",
-          "ID_EX_0/Imm_D"
+          "DataMux_0/Imm_D"
         ]
       },
       "Branch_0_PredTarget_F": {
@@ -1653,8 +1914,8 @@
         "ports": [
           "Branch_0/Redirect",
           "NPC_0/redirect",
-          "HazardUnit_0/Redirect",
-          "PC_0/Redirect"
+          "PC_0/Redirect",
+          "HazardUnit_0/Redirect"
         ]
       },
       "Branch_0_Predtaken_F": {
@@ -1667,27 +1928,24 @@
       "ID_EX_0_MentoReg_E": {
         "ports": [
           "ID_EX_0/MentoReg_E",
-          "HazardUnit_0/MemtoReg_E",
           "ex_mem_reg_0/MemtoReg_E"
         ]
       },
       "ID_EX_0_rd_E": {
         "ports": [
           "ID_EX_0/rd_E",
-          "HazardUnit_0/rd_E",
-          "ex_mem_reg_0/rd_E"
+          "ex_mem_reg_0/rd_E",
+          "HazardUnit_0/rd_E"
         ]
       },
       "ID_EX_0_rs1_E": {
         "ports": [
-          "ID_EX_0/rs1_E",
-          "HazardUnit_0/rs1_E"
+          "ID_EX_0/rs1_E"
         ]
       },
       "ID_EX_0_rs2_E": {
         "ports": [
-          "ID_EX_0/rs2_E",
-          "HazardUnit_0/rs2_E"
+          "ID_EX_0/rs2_E"
         ]
       },
       "HazardUnit_0_flush_D": {
@@ -1705,38 +1963,29 @@
       "HazardUnit_0_stall": {
         "ports": [
           "HazardUnit_0/stall",
-          "IF_ID_0/stall",
           "PC_0/stall",
+          "IF_ID_0/stall",
           "Branch_0/stall"
-        ]
-      },
-      "HazardUnit_0_forwardA_D": {
-        "ports": [
-          "HazardUnit_0/forwardA_D",
-          "mux_2_1_0/sel"
-        ]
-      },
-      "HazardUnit_0_forwardB_D": {
-        "ports": [
-          "HazardUnit_0/forwardB_D",
-          "mux_2_1_1/sel"
         ]
       },
       "ID_EX_0_Jalr_E": {
         "ports": [
           "ID_EX_0/Jalr_E",
+          "ex_mem_reg_0/Jalr_E",
           "Branch_0/Jalr_E"
         ]
       },
       "ID_EX_0_Jal_E": {
         "ports": [
           "ID_EX_0/Jal_E",
+          "ex_mem_reg_0/Jal_E",
           "Branch_0/Jal_E"
         ]
       },
       "ID_EX_0_Branch_E": {
         "ports": [
           "ID_EX_0/Branch_E",
+          "ex_mem_reg_0/Branch_E",
           "Branch_0/Branch_E"
         ]
       },
@@ -1755,22 +2004,21 @@
       "ID_EX_0_PC_E": {
         "ports": [
           "ID_EX_0/PC_E",
-          "Branch_0/PC_E",
-          "ex_stage_0/PC_E",
           "ex_mem_reg_0/PC_E"
         ]
       },
       "ID_EX_0_func3_E": {
         "ports": [
           "ID_EX_0/func3_E",
-          "Branch_0/func3"
+          "ex_mem_reg_0/func3_E",
+          "BranchCompare_0/func3"
         ]
       },
       "ID_EX_0_PC_plus_4_E": {
         "ports": [
           "ID_EX_0/PC_plus_4_E",
-          "Branch_0/PC_plus_4_E",
-          "ex_mem_reg_0/PC_plus_4_E"
+          "ex_mem_reg_0/PC_plus_4_E",
+          "Branch_0/PC_plus_4_E"
         ]
       },
       "PC_PLUS_4_0_PC_plus_4_F": {
@@ -1799,36 +2047,6 @@
           "rst_clk_wiz_100M/ext_reset_in"
         ]
       },
-      "ID_EX_0_PCSel_E": {
-        "ports": [
-          "ID_EX_0/PCSel_E",
-          "ex_stage_0/PCSel_E"
-        ]
-      },
-      "ID_EX_0_ALUctl_E": {
-        "ports": [
-          "ID_EX_0/ALUctl_E",
-          "ex_stage_0/ALUctl_E"
-        ]
-      },
-      "ID_EX_0_ALUSrc_E": {
-        "ports": [
-          "ID_EX_0/ALUSrc_E",
-          "ex_stage_0/ALUSrc_E"
-        ]
-      },
-      "ID_EX_0_Data1_E": {
-        "ports": [
-          "ID_EX_0/Data1_E",
-          "ex_stage_0/Data1_E"
-        ]
-      },
-      "ID_EX_0_Data2_E": {
-        "ports": [
-          "ID_EX_0/Data2_E",
-          "ex_stage_0/Data2_E"
-        ]
-      },
       "ID_EX_0_MenWrite_E": {
         "ports": [
           "ID_EX_0/MenWrite_E",
@@ -1838,7 +2056,8 @@
       "ID_EX_0_RegWrite_E": {
         "ports": [
           "ID_EX_0/RegWrite_E",
-          "ex_mem_reg_0/RegWrite_E"
+          "ex_mem_reg_0/RegWrite_E",
+          "HazardUnit_0/RegWrite_E"
         ]
       },
       "ID_EX_0_JumpWrite_E": {
@@ -1847,33 +2066,353 @@
           "ex_mem_reg_0/JumpWrite_E"
         ]
       },
-      "HazardUnit_0_forwardA_E": {
-        "ports": [
-          "HazardUnit_0/forwardA_E",
-          "ex_stage_0/forward_a_e"
-        ]
-      },
-      "HazardUnit_0_forwardB_E": {
-        "ports": [
-          "HazardUnit_0/forwardB_E",
-          "ex_stage_0/forward_b_e"
-        ]
-      },
-      "ID_EX_0_Imm_E": {
-        "ports": [
-          "ID_EX_0/Imm_E",
-          "ex_stage_0/Imm_E"
-        ]
-      },
       "ex_stage_0_ALUOut_E": {
         "ports": [
-          "ex_stage_0/ALUOut_E",
-          "ex_mem_reg_0/ALUOut_E"
+          "alu_0/result",
+          "ex_mem_reg_0/ALUOut_E",
+          "Branch_0/ALUOut_E"
         ]
       },
-      "ex_stage_0_WriteData_E": {
+      "ex_mem_reg_0_ALUOut_M": {
         "ports": [
-          "ex_stage_0/WriteData_E",
+          "ex_mem_reg_0/ALUOut_M",
+          "mux_2_1_2/data1",
+          "mem_wb_reg_0/ALUOut_M",
+          "mem_stage_0/ALUOut_M",
+          "Branch_0/ALUOut_M"
+        ]
+      },
+      "ex_mem_reg_0_store_data_m": {
+        "ports": [
+          "ex_mem_reg_0/store_data_m",
+          "mem_stage_0/store_data_m"
+        ]
+      },
+      "ex_mem_reg_0_rd_m": {
+        "ports": [
+          "ex_mem_reg_0/rd_m",
+          "mem_stage_0/rd_m",
+          "HazardUnit_0/rd_M"
+        ]
+      },
+      "ex_mem_reg_0_reg_write_m": {
+        "ports": [
+          "ex_mem_reg_0/reg_write_m",
+          "mem_stage_0/reg_write_m",
+          "HazardUnit_0/RegWrite_M"
+        ]
+      },
+      "ex_mem_reg_0_MemtoReg_M": {
+        "ports": [
+          "ex_mem_reg_0/MemtoReg_M",
+          "mem_wb_reg_0/MemtoReg_M",
+          "mem_stage_0/MemtoReg_M",
+          "HazardUnit_0/MemtoReg_M"
+        ]
+      },
+      "ex_mem_reg_0_mem_write_m": {
+        "ports": [
+          "ex_mem_reg_0/mem_write_m",
+          "mem_stage_0/mem_write_m"
+        ]
+      },
+      "ex_mem_reg_0_fault_code_m": {
+        "ports": [
+          "ex_mem_reg_0/fault_code_m",
+          "mem_stage_0/fault_code_m"
+        ]
+      },
+      "mem_stage_0_dmem_req_valid": {
+        "ports": [
+          "mem_stage_0/dmem_req_valid",
+          "ram_adapter_0/dmem_req_valid"
+        ]
+      },
+      "mem_stage_0_dmem_req_addr": {
+        "ports": [
+          "mem_stage_0/dmem_req_addr",
+          "ram_adapter_0/dmem_req_addr"
+        ]
+      },
+      "mem_stage_0_dmem_req_write": {
+        "ports": [
+          "mem_stage_0/dmem_req_write",
+          "ram_adapter_0/dmem_req_write"
+        ]
+      },
+      "mem_stage_0_dmem_req_wdata": {
+        "ports": [
+          "mem_stage_0/dmem_req_wdata",
+          "ram_adapter_0/dmem_req_wdata"
+        ]
+      },
+      "mem_stage_0_dmem_req_wstrb": {
+        "ports": [
+          "mem_stage_0/dmem_req_wstrb",
+          "ram_adapter_0/dmem_req_wstrb"
+        ]
+      },
+      "ram_adapter_0_addr_error_m": {
+        "ports": [
+          "ram_adapter_0/addr_error_m",
+          "mem_stage_0/addr_error_m"
+        ]
+      },
+      "mem_wb_reg_0_fault_code_w": {
+        "ports": [
+          "mem_wb_reg_0/fault_code_w",
+          "wb_stage_0/fault_code_w"
+        ]
+      },
+      "mem_wb_reg_0_PC_plus_4_W": {
+        "ports": [
+          "mem_wb_reg_0/PC_plus_4_W",
+          "wb_stage_0/PC_plus_4_W"
+        ]
+      },
+      "mem_wb_reg_0_ALUOut_W": {
+        "ports": [
+          "mem_wb_reg_0/ALUOut_W",
+          "ALUO",
+          "wb_stage_0/ALUOut_W"
+        ]
+      },
+      "mem_wb_reg_0_MemtoReg_W": {
+        "ports": [
+          "mem_wb_reg_0/MemtoReg_W",
+          "wb_stage_0/MemtoReg_W"
+        ]
+      },
+      "mem_wb_reg_0_JumpWrite_W": {
+        "ports": [
+          "mem_wb_reg_0/JumpWrite_W",
+          "wb_stage_0/JumpWrite_W"
+        ]
+      },
+      "mem_wb_reg_0_reg_write_w": {
+        "ports": [
+          "mem_wb_reg_0/reg_write_w",
+          "wb_stage_0/reg_write_w",
+          "HazardUnit_0/RegWrite_W"
+        ]
+      },
+      "mem_wb_reg_0_rd_w": {
+        "ports": [
+          "mem_wb_reg_0/rd_w",
+          "wb_stage_0/rd_w"
+        ]
+      },
+      "mem_stage_0_mem_out_rd": {
+        "ports": [
+          "mem_stage_0/mem_out_rd",
+          "mem_wb_reg_0/rd_m"
+        ]
+      },
+      "mem_stage_0_mem_out_fault_code": {
+        "ports": [
+          "mem_stage_0/mem_out_fault_code",
+          "mem_wb_reg_0/fault_code_m"
+        ]
+      },
+      "ex_mem_reg_0_JumpWrite_M": {
+        "ports": [
+          "ex_mem_reg_0/JumpWrite_M",
+          "mux_2_1_2/sel",
+          "mem_wb_reg_0/JumpWrite_M"
+        ]
+      },
+      "ex_mem_reg_0_PC_plus_4_M": {
+        "ports": [
+          "ex_mem_reg_0/PC_plus_4_M",
+          "mux_2_1_2/data2",
+          "mem_wb_reg_0/PC_plus_4_M"
+        ]
+      },
+      "wb_stage_0_a3": {
+        "ports": [
+          "wb_stage_0/a3",
+          "RegisterFiles_0/addr3",
+          "HazardUnit_0/rd_W"
+        ]
+      },
+      "wb_stage_0_wd3": {
+        "ports": [
+          "wb_stage_0/wd3",
+          "RegisterFiles_0/wd3",
+          "DataMux_0/Write_Back"
+        ]
+      },
+      "xlconstant_0_dout": {
+        "ports": [
+          "xlconstant_0/dout",
+          "mem_wb_reg_0/flush",
+          "mem_wb_reg_0/hold",
+          "mem_stage_0/hold_m",
+          "ex_mem_reg_0/flush",
+          "ex_mem_reg_0/hold"
+        ]
+      },
+      "xlconstant_1_dout": {
+        "ports": [
+          "xlconstant_1/dout",
+          "ex_mem_reg_0/fault_code_e"
+        ]
+      },
+      "ex_mem_reg_0_func3_m": {
+        "ports": [
+          "ex_mem_reg_0/func3_m",
+          "mem_stage_0/func3_m"
+        ]
+      },
+      "ram_adapter_0_dmem_rsp_rdata": {
+        "ports": [
+          "ram_adapter_0/dmem_rsp_rdata",
+          "mem_stage_0/dmem_rsp_rdata"
+        ]
+      },
+      "mem_stage_0_ReadData_M": {
+        "ports": [
+          "mem_stage_0/ReadData_M",
+          "mem_wb_reg_0/ReadData_M"
+        ]
+      },
+      "mem_wb_reg_0_ReadData_W": {
+        "ports": [
+          "mem_wb_reg_0/ReadData_W",
+          "wb_stage_0/dmem_rsp_rdata"
+        ]
+      },
+      "mem_stage_0_mem_out_reg_write": {
+        "ports": [
+          "mem_stage_0/mem_out_reg_write",
+          "mem_wb_reg_0/reg_write_m"
+        ]
+      },
+      "wb_stage_0_we3": {
+        "ports": [
+          "wb_stage_0/we3",
+          "RegisterFiles_0/we"
+        ]
+      },
+      "BranchCompare_0_PostTaken": {
+        "ports": [
+          "BranchCompare_0/PostTaken",
+          "ex_mem_reg_0/PostTaken_E",
+          "Branch_0/PostTaken_E"
+        ]
+      },
+      "ex_mem_reg_0_PC_M": {
+        "ports": [
+          "ex_mem_reg_0/PC_M",
+          "Branch_0/PC_M"
+        ]
+      },
+      "ex_mem_reg_0_Jalr_M": {
+        "ports": [
+          "ex_mem_reg_0/Jalr_M",
+          "Branch_0/Jalr_M"
+        ]
+      },
+      "ex_mem_reg_0_Jal_M": {
+        "ports": [
+          "ex_mem_reg_0/Jal_M",
+          "Branch_0/Jal_M"
+        ]
+      },
+      "ex_mem_reg_0_Branch_M": {
+        "ports": [
+          "ex_mem_reg_0/Branch_M",
+          "Branch_0/Branch_M"
+        ]
+      },
+      "ex_mem_reg_0_PostTaken_M": {
+        "ports": [
+          "ex_mem_reg_0/PostTaken_M",
+          "Branch_0/PostTaken_M"
+        ]
+      },
+      "mux_2_1_2_data_seled": {
+        "ports": [
+          "mux_2_1_2/data_seled",
+          "DataMux_0/forward_data_M"
+        ]
+      },
+      "RegisterFiles_0_rd1": {
+        "ports": [
+          "RegisterFiles_0/rd1",
+          "DataMux_0/D1_D"
+        ]
+      },
+      "RegisterFiles_0_rd2": {
+        "ports": [
+          "RegisterFiles_0/rd2",
+          "DataMux_0/D2_D"
+        ]
+      },
+      "HazardUnit_0_forwardA_D": {
+        "ports": [
+          "HazardUnit_0/forwardA_D",
+          "DataMux_0/forward_A"
+        ]
+      },
+      "HazardUnit_0_forwardB_D": {
+        "ports": [
+          "HazardUnit_0/forwardB_D",
+          "DataMux_0/forward_B"
+        ]
+      },
+      "DataMux_0_SrcA_D": {
+        "ports": [
+          "DataMux_0/SrcA_D",
+          "ID_EX_0/SrcA_D"
+        ]
+      },
+      "DataMux_0_SrcB_D": {
+        "ports": [
+          "DataMux_0/SrcB_D",
+          "ID_EX_0/SrcB_D"
+        ]
+      },
+      "DataMux_0_Data1": {
+        "ports": [
+          "DataMux_0/Data1",
+          "ID_EX_0/Data1_D"
+        ]
+      },
+      "DataMux_0_Data2": {
+        "ports": [
+          "DataMux_0/Data2",
+          "ID_EX_0/Data2_D"
+        ]
+      },
+      "ID_EX_0_SrcA_E": {
+        "ports": [
+          "ID_EX_0/SrcA_E",
+          "alu_0/a"
+        ]
+      },
+      "ID_EX_0_SrcB_E": {
+        "ports": [
+          "ID_EX_0/SrcB_E",
+          "alu_0/b"
+        ]
+      },
+      "ID_EX_0_ALUctl_E": {
+        "ports": [
+          "ID_EX_0/ALUctl_E",
+          "alu_0/alu_op"
+        ]
+      },
+      "ID_EX_0_Data1_E": {
+        "ports": [
+          "ID_EX_0/Data1_E",
+          "BranchCompare_0/Branchd1"
+        ]
+      },
+      "ID_EX_0_Data2_E": {
+        "ports": [
+          "ID_EX_0/Data2_E",
+          "BranchCompare_0/Branchd2",
           "ex_mem_reg_0/WriteData_E"
         ]
       }

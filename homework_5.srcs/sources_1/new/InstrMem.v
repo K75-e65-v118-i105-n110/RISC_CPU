@@ -24,14 +24,18 @@ module InstrMem(
     input [31:0] PC,
     output reg [31:0] instr
     );
-
+    `include "defs.vh"
     parameter DEPTH = 256;
     parameter WIDTH = 8;
 
     reg [31:0] mem [0:255];
 
-    initial 
-        $readmemh("program.hex",mem);
+    integer i;
+    initial begin
+        for (i = 0; i < DEPTH; i = i + 1)
+            mem[i] = `NOP;
+        $readmemh("program.hex", mem);
+    end
 
     always @(*) begin
         instr = mem[PC[WIDTH + 1:2]];

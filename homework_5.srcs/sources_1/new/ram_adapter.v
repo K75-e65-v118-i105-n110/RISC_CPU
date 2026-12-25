@@ -12,21 +12,30 @@ module ram_adapter(
     output wire [31:0] dmem_rsp_rdata
     );
 
+    (* ram_style = "distributed" *)
+    reg [31:0] mem [0:511];
+    wire [8:0] ram_addr;
     wire ram_enable;
     wire [3:0] byte_write_enable;
 
-    //16 KiB，字节地址0x0000到0x3FFF。地址检查不依赖使能，避免组合环路
-    assign addr_error_m = (dmem_req_addr[31:14] != 18'd0) || (dmem_req_addr[1:0] != 2'b00);
+    assign ram_addr = dmem_req_addr[10:2];
+    assign addr_error_m = (dmem_req_addr[31:11] != 21'd0);
     assign ram_enable = !rst && dmem_req_valid && !addr_error_m;
     assign byte_write_enable = (ram_enable && dmem_req_write) ? dmem_req_wstrb : 4'b0000;
 
-    blk_mem_gen_0 u_ram (
-        .clka (clk),
-        .ena (ram_enable),
-        .wea (byte_write_enable),
-        .addra (dmem_req_addr[13:2]),
-        .dina (dmem_req_wdata),
-        .douta (dmem_rsp_rdata)
-    );
+    //同步写入
+    always @(posedge clk) begin
+        if (byte_write_enable[0])
+            mem[ram_addr][7:0] <= dmem_req_wdata[7:0];
+        if (byte_write_enable[1])
+            mem[ram_addr][15:8] <= dmem_req_wdata[15:8];
+        if (byte_write_enable[2])
+            mem[ram_addr][23:16] <= dmem_req_wdata[23:16];
+        if (byte_write_enable[3])
+            mem[ram_addr][31:24] <= dmem_req_wdata[31:24];
+    end
+
+    //异步读取
+    assign dmem_rsp_rdata = mem[ram_addr];
 
 endmodule
