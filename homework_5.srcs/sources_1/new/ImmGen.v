@@ -46,6 +46,7 @@ module ImmGen(  //生成立即数
             `OP_BRANCH: Imm = imm_b;
             `OP_LUI,`OP_AUIPC: Imm = imm_u;
             `OP_JAL: Imm = imm_j;
+            default: Imm = 32'b0;
         endcase
     end
 
