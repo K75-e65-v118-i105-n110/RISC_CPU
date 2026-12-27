@@ -5,8 +5,7 @@
       "device": "xc7a35tcpg236-1",
       "name": "CPU",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2019.1",
-      "validated": "true"
+      "tool_version": "2019.1"
     },
     "design_tree": {
       "PC_0": "",
@@ -26,7 +25,6 @@
       "ControlUnit_0": "",
       "RegisterFiles_0": "",
       "PC_PLUS_4_0": "",
-      "ImmGen_0": "",
       "InstrMem_0": "",
       "mem_wb_reg_0": "",
       "ram_adapter_0": "",
@@ -35,20 +33,17 @@
       "ex_mem_reg_0": "",
       "BranchCompare_0": "",
       "ID_EX_0": "",
-      "DataMux_0": "",
       "alu_0": "",
       "Branch_0": "",
-      "HazardUnit_0": ""
+      "HazardUnit_0": "",
+      "DataMux_0": "",
+      "ImmGen_0": ""
     },
     "ports": {
       "reset_rtl_0": {
         "type": "rst",
         "direction": "I",
         "parameters": {
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
           "POLARITY": {
             "value": "ACTIVE_HIGH"
           }
@@ -58,20 +53,8 @@
         "type": "clk",
         "direction": "I",
         "parameters": {
-          "CLK_DOMAIN": {
-            "value": "CPU_clk_100MHz",
-            "value_src": "default"
-          },
           "FREQ_HZ": {
             "value": "100000000"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.000",
-            "value_src": "default"
           }
         }
       },
@@ -79,10 +62,6 @@
         "type": "rst",
         "direction": "I",
         "parameters": {
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
           "POLARITY": {
             "value": "ACTIVE_LOW"
           }
@@ -106,35 +85,11 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "next_pc": {
             "direction": "I",
@@ -347,35 +302,11 @@
         "ports": {
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "stall": {
             "direction": "I"
@@ -500,21 +431,7 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "we": {
             "direction": "I"
@@ -572,27 +489,6 @@
           }
         }
       },
-      "ImmGen_0": {
-        "vlnv": "xilinx.com:module_ref:ImmGen:1.0",
-        "xci_name": "CPU_ImmGen_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "ImmGen",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "instr": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Imm": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
       "InstrMem_0": {
         "vlnv": "xilinx.com:module_ref:InstrMem:1.0",
         "xci_name": "CPU_InstrMem_0_0",
@@ -625,35 +521,11 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "flush": {
             "direction": "I"
@@ -742,35 +614,11 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "dmem_req_valid": {
             "direction": "I"
@@ -814,13 +662,7 @@
         "ports": {
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "hold_m": {
             "direction": "I"
@@ -919,13 +761,7 @@
         "ports": {
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "reg_write_w": {
             "direction": "I"
@@ -987,35 +823,11 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "flush": {
             "direction": "I"
@@ -1183,35 +995,11 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "flush": {
             "direction": "I"
@@ -1386,85 +1174,6 @@
           }
         }
       },
-      "DataMux_0": {
-        "vlnv": "xilinx.com:module_ref:DataMux:1.0",
-        "xci_name": "CPU_DataMux_0_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "DataMux",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "D1_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "D2_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Imm_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "PC_D": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "Write_Back": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "forward_data_M": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "forward_A": {
-            "direction": "I",
-            "left": "1",
-            "right": "0"
-          },
-          "forward_B": {
-            "direction": "I",
-            "left": "1",
-            "right": "0"
-          },
-          "PCSel_D": {
-            "direction": "I",
-            "left": "1",
-            "right": "0"
-          },
-          "ALUSrc_D": {
-            "direction": "I"
-          },
-          "SrcA_D": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "SrcB_D": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "Data1": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          },
-          "Data2": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
       "alu_0": {
         "vlnv": "xilinx.com:module_ref:alu:1.0",
         "xci_name": "CPU_alu_0_0",
@@ -1507,35 +1216,11 @@
         "ports": {
           "clk": {
             "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "rst",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "/clk_wiz_clk_out1",
-                "value_src": "ip_prop"
-              },
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "ip_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "ip_prop"
-              }
-            }
+            "direction": "I"
           },
           "rst": {
             "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
+            "direction": "I"
           },
           "PC_F": {
             "direction": "I",
@@ -1691,6 +1376,106 @@
           "forwardB_D": {
             "direction": "O",
             "left": "1",
+            "right": "0"
+          }
+        }
+      },
+      "DataMux_0": {
+        "vlnv": "xilinx.com:module_ref:DataMux:1.0",
+        "xci_name": "CPU_DataMux_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "DataMux",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "D1_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "D2_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Imm_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "PC_D": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Write_Back": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "forward_data_M": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "forward_A": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "forward_B": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "PCSel_D": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "ALUSrc_D": {
+            "direction": "I"
+          },
+          "SrcA_D": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "SrcB_D": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "Data1": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "Data2": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          }
+        }
+      },
+      "ImmGen_0": {
+        "vlnv": "xilinx.com:module_ref:ImmGen:1.0",
+        "xci_name": "CPU_ImmGen_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "ImmGen",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "instr": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "Imm": {
+            "direction": "O",
+            "left": "31",
             "right": "0"
           }
         }
