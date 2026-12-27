@@ -1,21 +1,24 @@
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
-// 公司：
-// 工程师：
-//
-// 创建日期：2026/12/27
-// 设计名称：
-// 模块名称：ControlUnit_tb
-// 工程名称：
-// 目标器件：
-// 工具版本：
-// 说明：控制器模块仿真
-//
-// 依赖模块：ControlUnit
-//
-// 修订记录：
-// 修订版 0.01：创建文件
+// Company: 
+// Engineer: 
+// 
+// Create Date: 2026/12/27 23:17:38
+// Design Name: 
+// Module Name: ControlUnit_tb
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
 //////////////////////////////////////////////////////////////////////////////////
+
 
 module ControlUnit_tb();
     `include "defs.vh"
@@ -203,3 +206,4 @@ module ControlUnit_tb();
                  $time,op,func3,func7,instr20,PCSel,JumpWrite,RegWrite,MemtoReg,MemWrite,Branch,Jal,Jalr,ALUctl,ALUSrc,fault_code);
     end
 endmodule
+

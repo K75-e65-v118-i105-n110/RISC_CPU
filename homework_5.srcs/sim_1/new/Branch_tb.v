@@ -1,21 +1,24 @@
 `timescale 1ns / 1ps
 //////////////////////////////////////////////////////////////////////////////////
-// 公司：
-// 工程师：
-//
-// 创建日期：2026/12/27
-// 设计名称：
-// 模块名称：Branch_tb
-// 工程名称：
-// 目标器件：
-// 工具版本：
-// 说明：分支预测模块仿真
-//
-// 依赖模块：Branch
-//
-// 修订记录：
-// 修订版 0.01：创建文件
+// Company: 
+// Engineer: 
+// 
+// Create Date: 2026/12/27 23:17:38
+// Design Name: 
+// Module Name: Branch_tb
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
 //////////////////////////////////////////////////////////////////////////////////
+
 
 module Branch_tb();
     // 测试用指令编码
@@ -479,3 +482,4 @@ module Branch_tb();
                  $time,clk,rst,stall,PC_F,instr_F,PC_M,Branch_M,PostTaken_M,Jal_M,Jalr_M,Predtaken_F,PredTarget_F,Redirect,RedirectPC);
     end
 endmodule
+
