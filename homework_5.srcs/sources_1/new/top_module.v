@@ -23,15 +23,115 @@
 module top_module(
     input clk_100MHz,
     input reset_rtl_0,
-    output test
+    input uart_rx,
+    output vgaHS,
+    output vgaVS,
+    output [3:0] vgaRed,
+    output [3:0] vgaGreen,
+    output [3:0] vgaBlue,
+    output [15:0] led
     );
     
-    wire [31:0] ALUO;
-    CPU_wrapper u
-   (.ALUO(ALUO),
-    .clk_100MHz(clk_100MHz),
-    .reset_rtl_0(reset_rtl_0),
-    .reset_rtl_0_0(~reset_rtl_0)); // ext_reset_in is active low
+    wire cpu_clk;
+    wire [31:0] status;
+    wire [31:0] swap_count;
+    wire [31:0] result_count;
+    wire [31:0] pred_count;
+    wire [31:0] accuracy;
+    wire [31:0] result0, result1, result2, result3;
+    wire [31:0] result4, result5, result6, result7;
 
-    assign test = ^ALUO;
+    //UART接收和程序加载器使用原始100MHz时钟，始终与板载晶振同步
+    wire [7:0] uart_rx_data;
+    wire uart_rx_valid;
+    wire uart_tx_unused;
+    wire uart_tx_busy_unused;
+    wire boot_ready;
+    wire boot_loading;
+    wire boot_error;
+    wire imem_we;
+    wire [31:0] imem_waddr;
+    wire [31:0] imem_wdata;
+
+    UART #(
+        .CLK_HZ(100_000_000),
+        .BAUD(115200)
+        ) u_uart (
+        .clk(clk_100MHz),
+        .rst(reset_rtl_0),
+        .rx(uart_rx),
+        .tx_data(8'd0),
+        .tx_start(1'b0),
+        .tx(uart_tx_unused),
+        .tx_busy(uart_tx_busy_unused),
+        .rx_data(uart_rx_data),
+        .rx_valid(uart_rx_valid)
+        );
+
+    uart_boot_loader #(
+        .MAX_WORDS(512)
+        ) u_uart_boot_loader (
+        .clk(clk_100MHz),
+        .rst(reset_rtl_0),
+        .rx_valid(uart_rx_valid),
+        .rx_data(uart_rx_data),
+        .ready(boot_ready),
+        .mem_we(imem_we),
+        .mem_waddr(imem_waddr),
+        .mem_wdata(imem_wdata),
+        .error(boot_error),
+        .loading(boot_loading)
+        );
+
+    CPU_wrapper u
+   (.clk_100MHz(clk_100MHz),
+    .cpu_clk(cpu_clk),
+    .reset_rtl_0(reset_rtl_0),
+    .reset_rtl_0_0(~reset_rtl_0), // ext_reset_in is active low
+    .ready(boot_ready),
+    .imem_we(imem_we),
+    .imem_waddr(imem_waddr),
+    .imem_wdata(imem_wdata),
+    .status(status),
+    .led_data(led),
+    .swap_count(swap_count),
+    .result_count(result_count),
+    .pred_count_0(pred_count),
+    .accuracy_0(accuracy),
+    .result0(result0),
+    .result1(result1),
+    .result2(result2),
+    .result3(result3),
+    .result4(result4),
+    .result5(result5),
+    .result6(result6),
+    .result7(result7));
+
+
+    //显示逻辑与CPU使用同一个clk_wiz输出时钟
+    VGA_top u_vga_top(
+        .clk(cpu_clk),
+        .rst(reset_rtl_0),
+        .boot_ready(boot_ready),
+        .boot_loading(boot_loading),
+        .boot_error(boot_error),
+        .status(status),
+        .swap_count(swap_count),
+        .result_count(result_count),
+        .pred_count(pred_count),
+        .accuracy(accuracy),
+        .result0(result0),
+        .result1(result1),
+        .result2(result2),
+        .result3(result3),
+        .result4(result4),
+        .result5(result5),
+        .result6(result6),
+        .result7(result7),
+        .vgaHS(vgaHS),
+        .vgaVS(vgaVS),
+        .vgaRed(vgaRed),
+        .vgaGreen(vgaGreen),
+        .vgaBlue(vgaBlue)
+        );
 endmodule

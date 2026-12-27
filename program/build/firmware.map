@@ -1,0 +1,50 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+ .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+ .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+ .riscv.attributes
+                0x00000000       0x1a C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+ .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+ .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+ .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+ .comment       0x00000000       0x30 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+ .note.GNU-stack
+                0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+ .riscv.attributes
+                0x00000000       0x1c C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+IMEM             0x00000000         0x00004000         xr
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.text           0x00000000       0xf4
+ *(.text.start)
+ .text.start    0x00000000       0x14 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+                0x00000000                _start
+ *(.text .text.*)
+ .text.startup.main
+                0x00000014       0xe0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+                0x00000014                main
+
+.rodata
+ *(.rodata .rodata.*)
+ *(.srodata .srodata.*)
+                0x000000f4                        . = ALIGN (0x4)
+                0x000000f4                        _image_end = .
+
+/DISCARD/
+ *(.comment)
+ *(.note .note.*)
+ *(.eh_frame .eh_frame.*)
+ *(.riscv.attributes)
+                0x00000001                        ASSERT (((SIZEOF (.text) + SIZEOF (.rodata)) <= 0x4000), Program exceeds 4096 instructions (16 KiB))
+LOAD C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+LOAD C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+OUTPUT(firmware.elf elf32-littleriscv)

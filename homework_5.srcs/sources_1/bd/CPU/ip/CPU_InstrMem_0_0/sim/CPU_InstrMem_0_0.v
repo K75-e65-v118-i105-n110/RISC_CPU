@@ -56,17 +56,31 @@
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module CPU_InstrMem_0_0 (
   PC,
-  instr
+  instr,
+  clk,
+  we,
+  waddr,
+  wdata
 );
 
 input wire [31 : 0] PC;
 output wire [31 : 0] instr;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN CPU_clk_100MHz, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
+input wire clk;
+input wire we;
+input wire [31 : 0] waddr;
+input wire [31 : 0] wdata;
 
   InstrMem #(
-    .DEPTH(256),
-    .WIDTH(8)
+    .DEPTH(512),
+    .WIDTH(9)
   ) inst (
     .PC(PC),
-    .instr(instr)
+    .instr(instr),
+    .clk(clk),
+    .we(we),
+    .waddr(waddr),
+    .wdata(wdata)
   );
 endmodule

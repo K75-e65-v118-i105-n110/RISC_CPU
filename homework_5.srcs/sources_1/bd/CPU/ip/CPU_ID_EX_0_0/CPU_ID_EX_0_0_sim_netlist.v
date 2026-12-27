@@ -1,7 +1,7 @@
 // Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-// Date        : Tue Dec 22 17:38:45 2026
+// Date        : Sun Dec 27 15:04:04 2026
 // Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_ID_EX_0_0/CPU_ID_EX_0_0_sim_netlist.v
@@ -36,8 +36,6 @@ module CPU_ID_EX_0_0
     func3_D,
     PC_D,
     rd_D,
-    rs1_D,
-    rs2_D,
     PC_plus_4_D,
     Jalr_E,
     Jal_E,
@@ -56,8 +54,6 @@ module CPU_ID_EX_0_0
     func3_E,
     PC_E,
     rd_E,
-    rs1_E,
-    rs2_E,
     PC_plus_4_E);
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *) input clk;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *) input rst;
@@ -79,8 +75,6 @@ module CPU_ID_EX_0_0
   input [2:0]func3_D;
   input [31:0]PC_D;
   input [4:0]rd_D;
-  input [4:0]rs1_D;
-  input [4:0]rs2_D;
   input [31:0]PC_plus_4_D;
   output Jalr_E;
   output Jal_E;
@@ -99,8 +93,6 @@ module CPU_ID_EX_0_0
   output [2:0]func3_E;
   output [31:0]PC_E;
   output [4:0]rd_E;
-  output [4:0]rs1_E;
-  output [4:0]rs2_E;
   output [31:0]PC_plus_4_E;
 
   wire [3:0]ALUctl_D;
@@ -141,10 +133,6 @@ module CPU_ID_EX_0_0
   wire [2:0]func3_E;
   wire [4:0]rd_D;
   wire [4:0]rd_E;
-  wire [4:0]rs1_D;
-  wire [4:0]rs1_E;
-  wire [4:0]rs2_D;
-  wire [4:0]rs2_E;
   wire rst;
 
   CPU_ID_EX_0_0_ID_EX inst
@@ -186,10 +174,6 @@ module CPU_ID_EX_0_0
         .func3_E(func3_E),
         .rd_D(rd_D),
         .rd_E(rd_E),
-        .rs1_D(rs1_D),
-        .rs1_E(rs1_E),
-        .rs2_D(rs2_D),
-        .rs2_E(rs2_E),
         .rst(rst));
 endmodule
 
@@ -212,8 +196,6 @@ module CPU_ID_EX_0_0_ID_EX
     func3_E,
     PC_E,
     rd_E,
-    rs1_E,
-    rs2_E,
     PC_plus_4_E,
     Jalr_D,
     clk,
@@ -233,8 +215,6 @@ module CPU_ID_EX_0_0_ID_EX
     func3_D,
     PC_D,
     rd_D,
-    rs1_D,
-    rs2_D,
     PC_plus_4_D,
     rst,
     flush);
@@ -255,8 +235,6 @@ module CPU_ID_EX_0_0_ID_EX
   output [2:0]func3_E;
   output [31:0]PC_E;
   output [4:0]rd_E;
-  output [4:0]rs1_E;
-  output [4:0]rs2_E;
   output [31:0]PC_plus_4_E;
   input Jalr_D;
   input clk;
@@ -276,8 +254,6 @@ module CPU_ID_EX_0_0_ID_EX
   input [2:0]func3_D;
   input [31:0]PC_D;
   input [4:0]rd_D;
-  input [4:0]rs1_D;
-  input [4:0]rs2_D;
   input [31:0]PC_plus_4_D;
   input rst;
   input flush;
@@ -321,10 +297,6 @@ module CPU_ID_EX_0_0_ID_EX
   wire [2:0]func3_E;
   wire [4:0]rd_D;
   wire [4:0]rd_E;
-  wire [4:0]rs1_D;
-  wire [4:0]rs1_E;
-  wire [4:0]rs2_D;
-  wire [4:0]rs2_E;
   wire rst;
 
   FDRE \ALUctl_E_reg[0] 
@@ -1796,66 +1768,6 @@ module CPU_ID_EX_0_0_ID_EX
         .CE(1'b1),
         .D(rd_D[4]),
         .Q(rd_E[4]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs1_E_reg[0] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs1_D[0]),
-        .Q(rs1_E[0]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs1_E_reg[1] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs1_D[1]),
-        .Q(rs1_E[1]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs1_E_reg[2] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs1_D[2]),
-        .Q(rs1_E[2]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs1_E_reg[3] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs1_D[3]),
-        .Q(rs1_E[3]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs1_E_reg[4] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs1_D[4]),
-        .Q(rs1_E[4]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs2_E_reg[0] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs2_D[0]),
-        .Q(rs2_E[0]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs2_E_reg[1] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs2_D[1]),
-        .Q(rs2_E[1]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs2_E_reg[2] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs2_D[2]),
-        .Q(rs2_E[2]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs2_E_reg[3] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs2_D[3]),
-        .Q(rs2_E[3]),
-        .R(Jalr_E_i_1_n_0));
-  FDRE \rs2_E_reg[4] 
-       (.C(clk),
-        .CE(1'b1),
-        .D(rs2_D[4]),
-        .Q(rs2_E[4]),
         .R(Jalr_E_i_1_n_0));
 endmodule
 `ifndef GLBL

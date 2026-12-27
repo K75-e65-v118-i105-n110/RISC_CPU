@@ -1,7 +1,7 @@
 //Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-//Date        : Sun Dec 27 11:40:34 2026
+//Date        : Sun Dec 27 16:01:15 2026
 //Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 //Command     : generate_target CPU_wrapper.bd
 //Design      : CPU_wrapper
@@ -11,8 +11,15 @@
 
 module CPU_wrapper
    (ALUO,
+    accuracy_0,
     clk_100MHz,
+    cpu_clk,
+    imem_waddr,
+    imem_wdata,
+    imem_we,
     led_data,
+    pred_count_0,
+    ready,
     reset_rtl_0,
     reset_rtl_0_0,
     result0,
@@ -27,8 +34,15 @@ module CPU_wrapper
     status,
     swap_count);
   output [31:0]ALUO;
+  output [31:0]accuracy_0;
   input clk_100MHz;
+  output cpu_clk;
+  input [31:0]imem_waddr;
+  input [31:0]imem_wdata;
+  input imem_we;
   output [15:0]led_data;
+  output [31:0]pred_count_0;
+  input ready;
   input reset_rtl_0;
   input reset_rtl_0_0;
   output [31:0]result0;
@@ -44,8 +58,15 @@ module CPU_wrapper
   output [31:0]swap_count;
 
   wire [31:0]ALUO;
+  wire [31:0]accuracy_0;
   wire clk_100MHz;
+  wire cpu_clk;
+  wire [31:0]imem_waddr;
+  wire [31:0]imem_wdata;
+  wire imem_we;
   wire [15:0]led_data;
+  wire [31:0]pred_count_0;
+  wire ready;
   wire reset_rtl_0;
   wire reset_rtl_0_0;
   wire [31:0]result0;
@@ -62,8 +83,15 @@ module CPU_wrapper
 
   CPU CPU_i
        (.ALUO(ALUO),
+        .accuracy_0(accuracy_0),
         .clk_100MHz(clk_100MHz),
+        .cpu_clk(cpu_clk),
+        .imem_waddr(imem_waddr),
+        .imem_wdata(imem_wdata),
+        .imem_we(imem_we),
         .led_data(led_data),
+        .pred_count_0(pred_count_0),
+        .ready(ready),
         .reset_rtl_0(reset_rtl_0),
         .reset_rtl_0_0(reset_rtl_0_0),
         .result0(result0),

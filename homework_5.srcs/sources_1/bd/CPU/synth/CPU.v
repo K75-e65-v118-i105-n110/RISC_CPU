@@ -1,7 +1,7 @@
 //Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-//Date        : Sun Dec 27 11:40:34 2026
+//Date        : Sun Dec 27 16:01:15 2026
 //Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 //Command     : generate_target CPU.bd
 //Design      : CPU
@@ -9,11 +9,18 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "CPU,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=CPU,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=30,numReposBlks=30,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=20,numPkgbdBlks=0,bdsource=USER,da_board_cnt=14,da_clkrst_cnt=5,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "CPU.hwdef" *) 
+(* CORE_GENERATION_INFO = "CPU,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=CPU,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=31,numReposBlks=31,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=21,numPkgbdBlks=0,bdsource=USER,da_board_cnt=14,da_clkrst_cnt=5,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "CPU.hwdef" *) 
 module CPU
    (ALUO,
+    accuracy_0,
     clk_100MHz,
+    cpu_clk,
+    imem_waddr,
+    imem_wdata,
+    imem_we,
     led_data,
+    pred_count_0,
+    ready,
     reset_rtl_0,
     reset_rtl_0_0,
     result0,
@@ -28,8 +35,15 @@ module CPU
     status,
     swap_count);
   output [31:0]ALUO;
+  output [31:0]accuracy_0;
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CLK_100MHZ CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CLK_100MHZ, CLK_DOMAIN CPU_clk_100MHz, FREQ_HZ 100000000, INSERT_VIP 0, PHASE 0.000" *) input clk_100MHz;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CPU_CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CPU_CLK, CLK_DOMAIN /clk_wiz_clk_out1, FREQ_HZ 100000000, INSERT_VIP 0, PHASE 0.0" *) output cpu_clk;
+  input [31:0]imem_waddr;
+  input [31:0]imem_wdata;
+  input imem_we;
   output [15:0]led_data;
+  output [31:0]pred_count_0;
+  input ready;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.RESET_RTL_0 RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.RESET_RTL_0, INSERT_VIP 0, POLARITY ACTIVE_HIGH" *) input reset_rtl_0;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.RESET_RTL_0_0 RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.RESET_RTL_0_0, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) input reset_rtl_0_0;
   output [31:0]result0;
@@ -86,8 +100,6 @@ module CPU
   wire [31:0]ID_EX_0_SrcB_E;
   wire [2:0]ID_EX_0_func3_E;
   wire [4:0]ID_EX_0_rd_E;
-  wire [4:0]ID_EX_0_rs1_E;
-  wire [4:0]ID_EX_0_rs2_E;
   wire [31:0]IF_ID_0_PC_D;
   wire [31:0]IF_ID_0_PC_plus_4_D;
   wire IF_ID_0_PredTaken_D;
@@ -98,6 +110,8 @@ module CPU
   wire [31:0]NPC_0_next_pc;
   wire [31:0]PC_0_PC;
   wire [31:0]PC_PLUS_4_0_PC_plus_4_F;
+  wire [31:0]Pref_Counter_0_accuracy;
+  wire [31:0]Pref_Counter_0_pred_count;
   wire [31:0]RegisterFiles_0_rd1;
   wire [31:0]RegisterFiles_0_rd2;
   wire clk_100MHz_1;
@@ -122,6 +136,9 @@ module CPU
   wire ex_mem_reg_0_reg_write_m;
   wire [31:0]ex_mem_reg_0_store_data_m;
   wire [31:0]ex_stage_0_ALUOut_E;
+  wire [31:0]imem_waddr;
+  wire [31:0]imem_wdata;
+  wire imem_we;
   wire [15:0]led_data;
   wire [31:0]mem_stage_0_ReadData_M;
   wire [31:0]mem_stage_0_dmem_req_addr;
@@ -141,6 +158,7 @@ module CPU
   wire [4:0]mem_wb_reg_0_rd_w;
   wire mem_wb_reg_0_reg_write_w;
   wire [31:0]mux_2_1_2_data_seled;
+  wire ready;
   wire reset_rtl_0_0_1;
   wire reset_rtl_0_1;
   wire [31:0]result0;
@@ -167,7 +185,10 @@ module CPU
   wire [0:0]xlslice_5_Dout;
 
   assign ALUO[31:0] = mem_wb_reg_0_ALUOut_W;
+  assign accuracy_0[31:0] = Pref_Counter_0_accuracy;
   assign clk_100MHz_1 = clk_100MHz;
+  assign cpu_clk = clk_wiz_clk_out1;
+  assign pred_count_0[31:0] = Pref_Counter_0_pred_count;
   assign reset_rtl_0_0_1 = reset_rtl_0_0;
   assign reset_rtl_0_1 = reset_rtl_0;
   CPU_BranchCompare_0_0 BranchCompare_0
@@ -284,10 +305,6 @@ module CPU
         .func3_E(ID_EX_0_func3_E),
         .rd_D(xlslice_1_Dout),
         .rd_E(ID_EX_0_rd_E),
-        .rs1_D(xlslice_3_Dout),
-        .rs1_E(ID_EX_0_rs1_E),
-        .rs2_D(xlslice_2_Dout),
-        .rs2_E(ID_EX_0_rs2_E),
         .rst(cpu_reset));
   CPU_IF_ID_0_0 IF_ID_0
        (.PC_D(IF_ID_0_PC_D),
@@ -309,7 +326,11 @@ module CPU
         .instr(IF_ID_0_instr_D));
   CPU_InstrMem_0_0 InstrMem_0
        (.PC(PC_0_PC),
-        .instr(InstrMem_0_instr));
+        .clk(clk_100MHz_1),
+        .instr(InstrMem_0_instr),
+        .waddr(imem_waddr),
+        .wdata(imem_wdata),
+        .we(imem_we));
   CPU_NPC_0_0 NPC_0
        (.PC_plus_4_F(PC_PLUS_4_0_PC_plus_4_F),
         .next_pc(NPC_0_next_pc),
@@ -327,6 +348,15 @@ module CPU
   CPU_PC_PLUS_4_0_0 PC_PLUS_4_0
        (.PC_F(PC_0_PC),
         .PC_plus_4_F(PC_PLUS_4_0_PC_plus_4_F));
+  CPU_Pref_Counter_0_0 Pref_Counter_0
+       (.Branch_E(ID_EX_0_Branch_E),
+        .Jal_E(ID_EX_0_Jal_E),
+        .Jalr_E(ID_EX_0_Jalr_E),
+        .Redirect(Branch_0_Redirect),
+        .accuracy(Pref_Counter_0_accuracy),
+        .clk(clk_wiz_clk_out1),
+        .pred_count(Pref_Counter_0_pred_count),
+        .rst(cpu_reset));
   CPU_RegisterFiles_0_0 RegisterFiles_0
        (.addr1(xlslice_3_Dout),
         .addr2(xlslice_2_Dout),
@@ -334,6 +364,7 @@ module CPU
         .clk(clk_wiz_clk_out1),
         .rd1(RegisterFiles_0_rd1),
         .rd2(RegisterFiles_0_rd2),
+        .rst(cpu_reset),
         .wd3(wb_stage_0_wd3),
         .we(wb_stage_0_we3));
   CPU_alu_0_0 alu_0
@@ -452,7 +483,7 @@ module CPU
         .data_seled(mux_2_1_2_data_seled),
         .sel(ex_mem_reg_0_JumpWrite_M));
   CPU_rst_clk_wiz_100M_0 rst_clk_wiz_100M
-       (.aux_reset_in(1'b1),
+       (.aux_reset_in(ready),
         .dcm_locked(clk_wiz_locked),
         .ext_reset_in(reset_rtl_0_0_1),
         .mb_debug_sys_rst(1'b0),

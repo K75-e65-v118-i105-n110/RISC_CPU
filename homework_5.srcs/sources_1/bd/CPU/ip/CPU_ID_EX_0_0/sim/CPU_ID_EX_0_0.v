@@ -75,8 +75,6 @@ module CPU_ID_EX_0_0 (
   func3_D,
   PC_D,
   rd_D,
-  rs1_D,
-  rs2_D,
   PC_plus_4_D,
   Jalr_E,
   Jal_E,
@@ -95,8 +93,6 @@ module CPU_ID_EX_0_0 (
   func3_E,
   PC_E,
   rd_E,
-  rs1_E,
-  rs2_E,
   PC_plus_4_E
 );
 
@@ -124,8 +120,6 @@ input wire [31 : 0] Data2_D;
 input wire [2 : 0] func3_D;
 input wire [31 : 0] PC_D;
 input wire [4 : 0] rd_D;
-input wire [4 : 0] rs1_D;
-input wire [4 : 0] rs2_D;
 input wire [31 : 0] PC_plus_4_D;
 output wire Jalr_E;
 output wire Jal_E;
@@ -144,8 +138,6 @@ output wire [31 : 0] Data2_E;
 output wire [2 : 0] func3_E;
 output wire [31 : 0] PC_E;
 output wire [4 : 0] rd_E;
-output wire [4 : 0] rs1_E;
-output wire [4 : 0] rs2_E;
 output wire [31 : 0] PC_plus_4_E;
 
   ID_EX inst (
@@ -169,8 +161,6 @@ output wire [31 : 0] PC_plus_4_E;
     .func3_D(func3_D),
     .PC_D(PC_D),
     .rd_D(rd_D),
-    .rs1_D(rs1_D),
-    .rs2_D(rs2_D),
     .PC_plus_4_D(PC_plus_4_D),
     .Jalr_E(Jalr_E),
     .Jal_E(Jal_E),
@@ -189,8 +179,6 @@ output wire [31 : 0] PC_plus_4_E;
     .func3_E(func3_E),
     .PC_E(PC_E),
     .rd_E(rd_E),
-    .rs1_E(rs1_E),
-    .rs2_E(rs2_E),
     .PC_plus_4_E(PC_plus_4_E)
   );
 endmodule

@@ -31,12 +31,13 @@ module uart_boot_loader(
     input wire [7:0] rx_data,
     output reg ready,
     output reg mem_we,
-    output reg [7:0] mem_waddr,
+    output reg [31:0] mem_waddr,
     output reg [31:0] mem_wdata,
-    output reg error
+    output reg error,
+    output wire loading
     );
 
-    parameter MAX_WORDS = 256;
+    parameter MAX_WORDS = 512;
 
     localparam [3:0] ST_MAGIC0 = 4'd0,
                      ST_MAGIC1 = 4'd1,
@@ -52,24 +53,27 @@ module uart_boot_loader(
     reg [3:0] state;
     reg [15:0] words_left;
     reg [7:0] byte_idx;
-    reg [7:0] word_addr;
+    reg [31:0] word_addr;
     reg [31:0] word_buf;
     reg [31:0] checksum;
 
     wire [31:0] assembled = {rx_data, word_buf[23:0]};
     wire [15:0] rx_count  = {rx_data, words_left[7:0]};
 
+    //收到帧头后到校验完成前处于加载状态
+    assign loading = (state != ST_MAGIC0) && (state != ST_RUN);
+
     always @(posedge clk) begin
         if(rst) begin
             state      <= ST_MAGIC0;
             ready      <= 1'b0;
             mem_we     <= 1'b0;
-            mem_waddr  <= 8'd0;
+            mem_waddr  <= 32'd0;
             mem_wdata  <= 32'd0;
             error      <= 1'b0;
             words_left <= 16'd0;
             byte_idx   <= 8'd0;
-            word_addr  <= 8'd0;
+            word_addr  <= 32'd0;
             word_buf   <= 32'd0;
             checksum   <= 32'd0;
         end else begin
@@ -95,7 +99,7 @@ module uart_boot_loader(
                             state <= ST_MAGIC0;
                         end else begin
                             words_left <= rx_count;
-                            word_addr  <= 8'd0;
+                            word_addr  <= 32'd0;
                             byte_idx   <= 8'd0;
                             checksum   <= 32'd0;
                             state      <= ST_DATA;
