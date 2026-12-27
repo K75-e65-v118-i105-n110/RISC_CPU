@@ -28,8 +28,8 @@ python riscv_uart_studio.py
 - “发送到 FPGA”：自动把固件封装成当前 `uart_boot_loader` 的帧格式，分块发送，
   进度条显示真实发送进度，成功/失败会更新状态。
 
-`examples` 目录还提供了 ALU、内存访问、分支/函数调用、运行时间计数和 EBREAK 停机的验证程序，
-详见 `examples/README.md`。
+`examples` 目录还提供了 ALU、内存访问、分支/函数调用、运行时间计数、EBREAK 停机验证程序，
+以及 16 位 LED 往返流水灯 `running_led.c`，详见 `examples/README.md`。
 
 烧录后不需要先按 BTNC：`ready=0` 本身会让 CPU 保持在复位/等待加载状态。
 发送过程中 VGA 会从 `CPU STATE: IDLE` 变为 `LOADING`，校验成功后变为 `RUNNING`。

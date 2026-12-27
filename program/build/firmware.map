@@ -1,19 +1,19 @@
 
 Discarded input sections
 
- .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccGC2jig.o
- .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccGC2jig.o
- .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccGC2jig.o
+ .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccK4AKFD.o
+ .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccK4AKFD.o
+ .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccK4AKFD.o
  .riscv.attributes
-                0x00000000       0x1a C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccGC2jig.o
- .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
- .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
- .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
- .comment       0x00000000       0x30 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
+                0x00000000       0x1a C:\Users\27043\AppData\Local\Temp\ccK4AKFD.o
+ .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccU49spX.o
+ .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccU49spX.o
+ .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccU49spX.o
+ .comment       0x00000000       0x30 C:\Users\27043\AppData\Local\Temp\ccU49spX.o
  .note.GNU-stack
-                0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
+                0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccU49spX.o
  .riscv.attributes
-                0x00000000       0x1c C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
+                0x00000000       0x1c C:\Users\27043\AppData\Local\Temp\ccU49spX.o
 
 Memory Configuration
 
@@ -24,20 +24,22 @@ IMEM             0x00000000         0x00000800         xr
 Linker script and memory map
 
 
-.text           0x00000000       0xf4
+.text           0x00000000       0xd0
  *(.text.start)
- .text.start    0x00000000       0x14 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccGC2jig.o
+ .text.start    0x00000000       0x14 C:\Users\27043\AppData\Local\Temp\ccK4AKFD.o
                 0x00000000                _start
  *(.text .text.*)
+ .text.led_delay
+                0x00000014       0x30 C:\Users\27043\AppData\Local\Temp\ccU49spX.o
  .text.startup.main
-                0x00000014       0xe0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
-                0x00000014                main
+                0x00000044       0x8c C:\Users\27043\AppData\Local\Temp\ccU49spX.o
+                0x00000044                main
 
 .rodata
  *(.rodata .rodata.*)
  *(.srodata .srodata.*)
-                0x000000f4                        . = ALIGN (0x4)
-                0x000000f4                        _image_end = .
+                0x000000d0                        . = ALIGN (0x4)
+                0x000000d0                        _image_end = .
 
 /DISCARD/
  *(.comment)
@@ -45,6 +47,6 @@ Linker script and memory map
  *(.eh_frame .eh_frame.*)
  *(.riscv.attributes)
                 0x00000001                        ASSERT (((SIZEOF (.text) + SIZEOF (.rodata)) <= 0x800), Program exceeds 512 instructions (2 KiB))
-LOAD C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccGC2jig.o
-LOAD C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccOQktXn.o
+LOAD C:\Users\27043\AppData\Local\Temp\ccK4AKFD.o
+LOAD C:\Users\27043\AppData\Local\Temp\ccU49spX.o
 OUTPUT(firmware.elf elf32-littleriscv)
