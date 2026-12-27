@@ -47,15 +47,14 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:module_ref:ram_adapter:1.0
+// IP VLNV: xilinx.com:module_ref:Data_Bus_Mem:1.0
 // IP Revision: 1
 
-(* X_CORE_INFO = "ram_adapter,Vivado 2019.1" *)
-(* CHECK_LICENSE_TYPE = "CPU_ram_adapter_0_0,ram_adapter,{}" *)
-(* CORE_GENERATION_INFO = "CPU_ram_adapter_0_0,ram_adapter,{x_ipProduct=Vivado 2019.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=ram_adapter,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED}" *)
+`timescale 1ns/1ps
+
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module CPU_ram_adapter_0_0 (
+module CPU_data_bus_mem_0_0 (
   clk,
   rst,
   dmem_req_valid,
@@ -64,7 +63,19 @@ module CPU_ram_adapter_0_0 (
   dmem_req_wdata,
   dmem_req_wstrb,
   addr_error_m,
-  dmem_rsp_rdata
+  dmem_rsp_rdata,
+  led_data,
+  status,
+  swap_count,
+  result_count,
+  result0,
+  result1,
+  result2,
+  result3,
+  result4,
+  result5,
+  result6,
+  result7
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
@@ -80,8 +91,20 @@ input wire [31 : 0] dmem_req_wdata;
 input wire [3 : 0] dmem_req_wstrb;
 output wire addr_error_m;
 output wire [31 : 0] dmem_rsp_rdata;
+output wire [15 : 0] led_data;
+output wire [31 : 0] status;
+output wire [31 : 0] swap_count;
+output wire [31 : 0] result_count;
+output wire [31 : 0] result0;
+output wire [31 : 0] result1;
+output wire [31 : 0] result2;
+output wire [31 : 0] result3;
+output wire [31 : 0] result4;
+output wire [31 : 0] result5;
+output wire [31 : 0] result6;
+output wire [31 : 0] result7;
 
-  ram_adapter inst (
+  Data_Bus_Mem inst (
     .clk(clk),
     .rst(rst),
     .dmem_req_valid(dmem_req_valid),
@@ -90,6 +113,18 @@ output wire [31 : 0] dmem_rsp_rdata;
     .dmem_req_wdata(dmem_req_wdata),
     .dmem_req_wstrb(dmem_req_wstrb),
     .addr_error_m(addr_error_m),
-    .dmem_rsp_rdata(dmem_rsp_rdata)
+    .dmem_rsp_rdata(dmem_rsp_rdata),
+    .led_data(led_data),
+    .status(status),
+    .swap_count(swap_count),
+    .result_count(result_count),
+    .result0(result0),
+    .result1(result1),
+    .result2(result2),
+    .result3(result3),
+    .result4(result4),
+    .result5(result5),
+    .result6(result6),
+    .result7(result7)
   );
 endmodule
