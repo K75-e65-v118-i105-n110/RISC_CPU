@@ -41,6 +41,18 @@ module top_module(
     wire [31:0] cycle_count;
     wire [31:0] run_time_us;
     wire cpu_halted;
+    //CPU停机事件从cpu_clk域同步到加载器的100MHz时钟域
+    (* ASYNC_REG = "TRUE" *) reg cpu_halted_meta;
+    (* ASYNC_REG = "TRUE" *) reg cpu_halted_sync;
+    always @(posedge clk_100MHz) begin
+        if(reset_rtl_0) begin
+            cpu_halted_meta <= 1'b0;
+            cpu_halted_sync <= 1'b0;
+        end else begin
+            cpu_halted_meta <= cpu_halted;
+            cpu_halted_sync <= cpu_halted_meta;
+        end
+    end
     wire [31:0] result0, result1, result2, result3;
     wire [31:0] result4, result5, result6, result7;
 
@@ -76,6 +88,7 @@ module top_module(
         ) u_uart_boot_loader (
         .clk(clk_100MHz),
         .rst(reset_rtl_0),
+        .fault(cpu_halted_sync),
         .rx_valid(uart_rx_valid),
         .rx_data(uart_rx_data),
         .ready(boot_ready),

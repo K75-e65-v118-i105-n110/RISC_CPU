@@ -788,9 +788,8 @@ class StudioApp:
         self.open_dir_button.pack(side="left", padx=(8, 0))
         self.send_button.configure(state="disabled")
         hint = self._label(send_card,
-                           "发送前请先按板上的 BTNC 复位键，再点击发送。\n"
-                           "自动封装为 A5 5A + 条数 + 小端指令字 + 32 位校验和；"
-                           "若串口未打开会自动打开。",
+                           "编译后直接点击发送；程序停机后加载器自动回到等待，可直接发送下一份固件。\n"
+                           "自动封装为 A5 5A + 条数 + 小端指令字 + 32 位校验和；若串口未打开会自动打开。",
                            8, fg=self.MUTED, justify="left")
         hint.grid(row=4, column=0, sticky="ew", padx=14, pady=(8, 12))
 

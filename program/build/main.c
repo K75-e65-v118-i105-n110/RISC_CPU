@@ -1,105 +1,74 @@
 /*
- * test_memory.c - RAM word/half/byte load/store and sign/zero extension
- * RESULT0 should be 16383 (0x3FFF), STATUS should be DONE PASS (4).
- * Scratch RAM is at 0x300..0x319, below the stack at 0x800.
+ * Basys3 RV32I 冒泡排序 + VGA 演示
+ * 编译: RV32I / ILP32，裸机无 C 库，代码不能超过 512 条指令。
+ *
+ * STATUS 字母显示:
+ *   0 IDLE, 1 INIT, 2 SORTING, 3 VERIFY, 4 DONE PASS, 5 DONE FAIL
+ * 结束时调用 cpu_halt() 执行 ECALL，通知硬件锁存 halted 并冻结统计。
+ *
+ * MMIO:
+ *   0x10000000 LED_DATA    0x10000004 STATUS
+ *   0x10000008 SWAP_COUNT  0x1000000C RESULT_COUNT
+ *   0x10000010..0x1000002C RESULT0..RESULT7
  */
 typedef unsigned int u32;
-typedef int i32;
-typedef unsigned short u16;
-typedef short i16;
-typedef unsigned char u8;
-typedef signed char i8;
 
 #define REG(off)       (*(volatile u32 *)(0x10000000u + (u32)(off)))
 #define LED_DATA       REG(0x00u)
 #define STATUS         REG(0x04u)
+#define SWAP_COUNT     REG(0x08u)
 #define RESULT_COUNT   REG(0x0Cu)
 #define RESULT(i)      REG(0x10u + (((u32)(i)) << 2))
 
-#define WORD(a)     (*(volatile u32 *)(a))
-#define HALF_U(a)   (*(volatile u16 *)(a))
-#define HALF_S(a)   (*(volatile i16 *)(a))
-#define BYTE_U(a)   (*(volatile u8 *)(a))
-#define BYTE_S(a)   (*(volatile i8 *)(a))
-
-#define CHECK(bit, cond) do { if(cond) checks = checks | (1u << (bit)); } while(0)
+/* 数据 RAM: 512 字，0x000~0x7FC；这里从 0x100 开始放数组，栈顶为 0x800。 */
+#define ARRAY(i)       (*(volatile u32 *)(0x00000100u + (((u32)(i)) << 2)))
 
 static inline __attribute__((noreturn)) void cpu_halt(void)
 {
     __asm__ volatile("ecall" ::: "memory");
-    __builtin_unreachable();
-}
-
-/* Explicit LB/LH ensure the sign-extending load instructions are exercised. */
-static __attribute__((noinline)) i32 load_signed_byte(u32 addr)
-{
-    i32 value;
-    __asm__ volatile("lb %0, 0(%1)" : "=r"(value) : "r"(addr) : "memory");
-    return value;
-}
-
-static __attribute__((noinline)) i32 load_signed_half(u32 addr)
-{
-    i32 value;
-    __asm__ volatile("lh %0, 0(%1)" : "=r"(value) : "r"(addr) : "memory");
-    return value;
+    __builtin_unreachable();    /* 告诉编译器ECALL之后不会继续执行 */
 }
 
 void main(void)
 {
-    u32 checks = 0;
-    u32 saved_word;
+    u32 n = 8;
+    u32 swaps = 0;
+    u32 i, j, a, b, k;
 
-    /* Store word, read it back, then inspect little-endian bytes. */
-    WORD(0x300u) = 0x89ABCDEFu;
-    saved_word = WORD(0x300u);
-    CHECK(0, saved_word == 0x89ABCDEFu);
-    CHECK(1, BYTE_U(0x300u) == 0xEFu);
-    CHECK(2, BYTE_U(0x301u) == 0xCDu);
-    CHECK(3, BYTE_U(0x302u) == 0xABu);
-    CHECK(4, BYTE_U(0x303u) == 0x89u);
+    /* 数据 RAM 不会随程序自动初始化，必须在运行时写入。 */
+    ARRAY(0) = 5;  ARRAY(1) = 3;
+    ARRAY(2) = 9;  ARRAY(3) = 1;
+    ARRAY(4) = 7;  ARRAY(5) = 2;
+    ARRAY(6) = 8;  ARRAY(7) = 4;
 
-    /* Byte store should only replace the addressed byte. */
-    WORD(0x304u) = 0u;
-    BYTE_U(0x304u) = 0x7Eu;
-    CHECK(5, BYTE_U(0x304u) == 0x7Eu);
-    CHECK(6, WORD(0x304u) == 0x0000007Eu);
+    LED_DATA = 1;
+    STATUS = 1;                 /* INIT */
+    SWAP_COUNT = 0;
 
-    /* LB sign-extends 0x80 to 0xFFFFFF80; LBU zero-extends to 0x80. */
-    BYTE_U(0x305u) = 0x80u;
-    CHECK(7, BYTE_U(0x305u) == 0x80u);
-    CHECK(8, (u32)load_signed_byte(0x305u) == 0xFFFFFF80u);
+    STATUS = 2;                 /* SORTING */
 
-    /* Halfword stores in both halves of a word. */
-    WORD(0x310u) = 0u;
-    HALF_U(0x310u) = 0xBEEFu;
-    CHECK(9, HALF_U(0x310u) == 0xBEEFu);
-    CHECK(10, WORD(0x310u) == 0x0000BEEFu);
-
-    WORD(0x314u) = 0u;
-    HALF_U(0x316u) = 0xCAFEu;
-    CHECK(11, WORD(0x314u) == 0xCAFE0000u);
-
-    /* LHU returns 0x00008001; LH returns 0xFFFF8001. */
-    HALF_U(0x318u) = 0x8001u;
-    CHECK(12, HALF_U(0x318u) == 0x00008001u);
-    CHECK(13, (u32)load_signed_half(0x318u) == 0xFFFF8001u);
-
-    RESULT_COUNT = 14;
-    RESULT(0) = checks;
-    RESULT(1) = saved_word;
-    RESULT(2) = WORD(0x304u);
-    RESULT(3) = WORD(0x310u);
-    RESULT(4) = WORD(0x314u);
-    RESULT(5) = HALF_U(0x318u);
-
-    if(checks == 0x00003FFFu) {
-        LED_DATA = 0x8000;
-        STATUS = 4;
-    } else {
-        LED_DATA = 0x4000;
-        STATUS = 5;
+    for(i = 0; i + 1 < n; i = i + 1) {
+        for(j = 0; j + 1 < n - i; j = j + 1) {
+            a = ARRAY(j);
+            b = ARRAY(j + 1);
+            if(a > b) {
+                ARRAY(j)     = b;
+                ARRAY(j + 1) = a;
+                swaps = swaps + 1;
+                SWAP_COUNT = swaps;
+            }
+        }
     }
 
+    STATUS = 3;                 /* VERIFY */
+    RESULT_COUNT = n;
+    for(k = 0; k < n; k = k + 1) {
+        RESULT(k) = ARRAY(k);
+    }
+
+    LED_DATA = 0x8000;
+    STATUS = 4;                 /* DONE PASS */
+
+    /* 最后实际执行 ECALL，使 HazardUnit.halted=1；预测、周期和时间计数冻结。 */
     cpu_halt();
 }

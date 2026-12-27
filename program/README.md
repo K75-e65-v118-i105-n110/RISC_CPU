@@ -31,8 +31,13 @@ python riscv_uart_studio.py
 `examples` 目录还提供了 ALU、内存访问、分支/函数调用、运行时间计数和 EBREAK 停机的验证程序，
 详见 `examples/README.md`。
 
-发送前请先按板上中间的 BTNC 复位键。复位后加载器才能再次接收新程序；
+烧录后不需要先按 BTNC：`ready=0` 本身会让 CPU 保持在复位/等待加载状态。
 发送过程中 VGA 会从 `CPU STATE: IDLE` 变为 `LOADING`，校验成功后变为 `RUNNING`。
+程序执行到 `ECALL`/`EBREAK` 后，`HazardUnit` 锁存 `halted`，VGA 显示 `DONE`；
+加载器收到同步后的停机信号会自动把状态机从 `ST_RUN` 切回 `ST_MAGIC0` 等待下一帧，
+无需按 BTNC。此时 `ready` 仍保持1，所以 CPU 停机和 DONE/最终统计能一直显示；
+下一次发送的第一个帧头字节 `A5` 到达时，加载器会拉低 `ready` 自动复位 CPU 并清零统计，
+进入 `LOADING`，校验完成后再释放 CPU 运行新程序。BTNC 仍可随时作为手动复位。
 
 ## 按此 CPU 规格设计的编译选项
 
@@ -89,7 +94,7 @@ BRANCH/LOAD/STORE/OP-IMM/OP/SYSTEM；其中 SYSTEM 目前只允许 `ECALL`（`0x
 
 - `cycle_count[31:0]`：CPU 复位释放后的运行时钟周期数，每个 `cpu_clk` 加1；
 - `run_time_us[31:0]`：运行时间，单位微秒（100 MHz 下每100个周期加1，向下取整）；
-- 两者只在 `HazardUnit` 的 `halted=0` 时计数，执行到 `ECALL`/`EBREAK` 停机后保持最终值，BTNC 复位后清零。
+- 两者只在 `HazardUnit` 的 `halted=0` 时计数，执行到 `ECALL`/`EBREAK` 停机后保持最终值，BTNC 复位或下一次下载开始时清零。
 
 在 CPU wrapper 上对应 `cycle_count_0`、`run_time_us_0`、`halted_0`，顶层连线为
 `cycle_count`、`run_time_us`、`cpu_halted`。`halted` 进入 `Pref_Counter` 后先寄存一拍再作为
@@ -114,8 +119,9 @@ A5 5A | 指令条数(16位小端) | 每条指令(32位小端) | 校验和(32位�
 
 校验和 = 所有 32 位指令字按无符号数累加后的低 32 位。
 默认串口 115200 8N1；PC 的 USB-UART 发送端连接到 Basys3 的 `uart_rx`（B18）。
-示例程序的 `.bin/.hex` 已经在 `build` 目录中生成，可以打开界面后直接点“发送到 FPGA”
-（发送前先按 BTNC）。
+示例程序的 `.bin/.hex` 已经在 `build` 目录中生成，可以打开界面后直接点“发送到 FPGA”。
+一次下载校验通过后加载器进入 `ST_RUN`；程序停机（`fault` 输入为高，即 CPU 的 `halted`）
+会自动返回 `ST_MAGIC0`，所以可以连续编译、发送不同验证程序，不用每次按复位。
 
 ## 命令行自检
 

@@ -14,6 +14,8 @@
 //   0xA5 0x5A | word_count[15:0] | instruction words[31:0] | checksum[31:0]
 //   word_count is 1..MAX_WORDS, checksum is the low 32 bits of the sum of
 //   all instruction words. ready=1 only after the checksum matches.
+//   fault (CPU halted by ECALL/EBREAK) returns an armed loader to ST_MAGIC0
+//   without dropping ready, so DONE remains visible until the next frame.
 // 
 // Dependencies: 
 // 
@@ -27,6 +29,7 @@
 module uart_boot_loader(
     input wire clk,
     input wire rst,
+    input wire fault,
     input wire rx_valid,
     input wire [7:0] rx_data,
     output reg ready,
@@ -78,10 +81,17 @@ module uart_boot_loader(
             checksum   <= 32'd0;
         end else begin
             mem_we <= 1'b0;     //每收满4字节产生一个时钟周期的写脉冲
-            if(rx_valid) begin
+            if(fault && (state == ST_RUN)) begin
+                //程序已停机：回到帧头等待，但保持ready让CPU维持halted、VGA显示DONE
+                state <= ST_MAGIC0;
+                error <= 1'b0;
+            end else if(rx_valid) begin
                 case(state)
                     ST_MAGIC0: begin
-                        if(rx_data == 8'hA5) state <= ST_MAGIC1;
+                        if(rx_data == 8'hA5) begin
+                            ready <= 1'b0;  //新一轮下载开始，释放CPU halted/清零统计
+                            state <= ST_MAGIC1;
+                        end
                     end
                     ST_MAGIC1: begin
                         if(rx_data == 8'h5A) begin
@@ -146,7 +156,7 @@ module uart_boot_loader(
                         end
                     end
                     ST_RUN: begin
-                        ready <= 1'b1;  //程序已校验，等待下一次复位重新加载
+                        ready <= 1'b1;  //程序已校验；fault到达后由外层逻辑返回ST_MAGIC0
                     end
                     default: state <= ST_MAGIC0;
                 endcase
