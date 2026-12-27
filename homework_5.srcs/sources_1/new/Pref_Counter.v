@@ -16,6 +16,8 @@
 //   accuracy is in basis points (0.01% units): 8750 means 87.50%,
 //   10000 means 100.00%. An iterative divider updates it without
 //   putting a large combinational divider on the 100 MHz path.
+//   cycle_count / run_time_us count from reset release and freeze when the
+//   HazardUnit asserts halted (ECALL/EBREAK). run_time_us has 1 us resolution.
 // 
 // Dependencies: 
 // 
@@ -33,12 +35,17 @@ module Pref_Counter(
     input wire Jal_E,
     input wire Jalr_E,
     input wire Redirect,
+    input wire halted,
     output reg [31:0] pred_count,
-    output reg [31:0] accuracy
+    output reg [31:0] accuracy,
+    output reg [31:0] cycle_count,
+    output reg [31:0] run_time_us
     );
 
     reg [31:0] redirect_count;
     reg Branch,Jal,Jalr,Redirect_post;
+    reg [6:0] us_div;
+    reg halted_d;
     always @(posedge clk) begin
         if(rst) begin
             Branch <= 1'b0;
@@ -54,6 +61,30 @@ module Pref_Counter(
     end
 
     wire pred_event = Branch || Jal || Jalr;
+
+    //运行周期数与运行时间：复位释放后开始计数，停机后保持最终值
+    //100MHz下100个时钟周期为1us
+    //halted先打一拍，避免HazardUnit到计数器使能的组合路径成为长路径
+    always @(posedge clk) begin
+        if(rst) halted_d <= 1'b0;
+        else    halted_d <= halted;
+    end
+    wire run_en = !rst && !halted_d;
+    always @(posedge clk) begin
+        if(rst) begin
+            cycle_count <= 32'd0;
+            run_time_us <= 32'd0;
+            us_div      <= 7'd0;
+        end else if(run_en) begin
+            cycle_count <= cycle_count + 1'b1;
+            if(us_div == 7'd99) begin
+                us_div      <= 7'd0;
+                run_time_us <= run_time_us + 1'b1;
+            end else begin
+                us_div <= us_div + 1'b1;
+            end
+        end
+    end
 
     //统计参与预测的指令数以及预测失败次数
     always @(posedge clk) begin

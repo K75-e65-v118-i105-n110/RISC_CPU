@@ -38,6 +38,9 @@ module top_module(
     wire [31:0] result_count;
     wire [31:0] pred_count;
     wire [31:0] accuracy;
+    wire [31:0] cycle_count;
+    wire [31:0] run_time_us;
+    wire cpu_halted;
     wire [31:0] result0, result1, result2, result3;
     wire [31:0] result4, result5, result6, result7;
 
@@ -98,6 +101,9 @@ module top_module(
     .result_count(result_count),
     .pred_count_0(pred_count),
     .accuracy_0(accuracy),
+    .cycle_count_0(cycle_count),
+    .run_time_us_0(run_time_us),
+    .halted_0(cpu_halted),
     .result0(result0),
     .result1(result1),
     .result2(result2),
@@ -115,11 +121,14 @@ module top_module(
         .boot_ready(boot_ready),
         .boot_loading(boot_loading),
         .boot_error(boot_error),
+        .cpu_halted(cpu_halted),
         .status(status),
         .swap_count(swap_count),
         .result_count(result_count),
         .pred_count(pred_count),
         .accuracy(accuracy),
+        .cycle_count(cycle_count),
+        .run_time_us(run_time_us),
         .result0(result0),
         .result1(result1),
         .result2(result2),

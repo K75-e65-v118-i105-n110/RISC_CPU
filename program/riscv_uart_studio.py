@@ -143,6 +143,7 @@ DEFAULT_C_SOURCE = r'''/*
  *
  * STATUS 字母显示:
  *   0 IDLE, 1 INIT, 2 SORTING, 3 VERIFY, 4 DONE PASS, 5 DONE FAIL
+ * 结束时调用 cpu_halt() 执行 ECALL，通知硬件锁存 halted 并冻结统计。
  *
  * MMIO:
  *   0x10000000 LED_DATA    0x10000004 STATUS
@@ -160,6 +161,12 @@ typedef unsigned int u32;
 
 /* 数据 RAM: 512 字，0x000~0x7FC；这里从 0x100 开始放数组，栈顶为 0x800。 */
 #define ARRAY(i)       (*(volatile u32 *)(0x00000100u + (((u32)(i)) << 2)))
+
+static inline __attribute__((noreturn)) void cpu_halt(void)
+{
+    __asm__ volatile("ecall" ::: "memory");
+    __builtin_unreachable();    /* 告诉编译器ECALL之后不会继续执行 */
+}
 
 void main(void)
 {
@@ -201,8 +208,8 @@ void main(void)
     LED_DATA = 0x8000;
     STATUS = 4;                 /* DONE PASS */
 
-    /* 原地等待；硬件计数仍会继续运行。 */
-    for(;;) { }
+    /* 最后实际执行 ECALL，使 HazardUnit.halted=1；预测、周期和时间计数冻结。 */
+    cpu_halt();
 }
 '''
 

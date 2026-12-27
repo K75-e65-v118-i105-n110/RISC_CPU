@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Dec 27 16:58:44 2026" VIVADOVERSION="2019.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Dec 27 17:19:23 2026" VIVADOVERSION="2019.1">
 
   <SYSTEMINFO ARCH="artix7" DEVICE="7a35t" NAME="CPU" PACKAGE="cpg236" SPEEDGRADE="-1"/>
 
@@ -118,6 +118,21 @@
     <PORT DIR="I" LEFT="31" NAME="imem_waddr" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_imem_waddr">
       <CONNECTIONS>
         <CONNECTION INSTANCE="InstrMem_0" PORT="waddr"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="cycle_count_0" RIGHT="0" SIGIS="undef" SIGNAME="Pref_Counter_0_cycle_count">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="Pref_Counter_0" PORT="cycle_count"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="31" NAME="run_time_us_0" RIGHT="0" SIGIS="undef" SIGNAME="Pref_Counter_0_run_time_us">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="Pref_Counter_0" PORT="run_time_us"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="halted_0" SIGIS="undef" SIGNAME="HazardUnit_0_halted">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="HazardUnit_0" PORT="halted"/>
       </CONNECTIONS>
     </PORT>
   </EXTERNALPORTS>
@@ -546,7 +561,12 @@
             <CONNECTION INSTANCE="Branch_0" PORT="stall"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="halted" SIGIS="undef"/>
+        <PORT DIR="O" NAME="halted" SIGIS="undef" SIGNAME="HazardUnit_0_halted">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="halted_0"/>
+            <CONNECTION INSTANCE="Pref_Counter_0" PORT="halted"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="1" NAME="forwardA_D" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
           <CONNECTIONS>
             <CONNECTION INSTANCE="DataMux_0" PORT="forward_A"/>
@@ -1080,6 +1100,11 @@
             <CONNECTION INSTANCE="Branch_0" PORT="Redirect"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" NAME="halted" SIGIS="undef" SIGNAME="HazardUnit_0_halted">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="halted"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="31" NAME="pred_count" RIGHT="0" SIGIS="undef" SIGNAME="Pref_Counter_0_pred_count">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="pred_count_0"/>
@@ -1088,6 +1113,16 @@
         <PORT DIR="O" LEFT="31" NAME="accuracy" RIGHT="0" SIGIS="undef" SIGNAME="Pref_Counter_0_accuracy">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="accuracy_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="cycle_count" RIGHT="0" SIGIS="undef" SIGNAME="Pref_Counter_0_cycle_count">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="cycle_count_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="run_time_us" RIGHT="0" SIGIS="undef" SIGNAME="Pref_Counter_0_run_time_us">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="run_time_us_0"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1771,8 +1806,8 @@
             <CONNECTION INSTANCE="External_Ports" PORT="cpu_clk"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="clk"/>
             <CONNECTION INSTANCE="ID_EX_0" PORT="clk"/>
-            <CONNECTION INSTANCE="Pref_Counter_0" PORT="clk"/>
             <CONNECTION INSTANCE="HazardUnit_0" PORT="clk"/>
+            <CONNECTION INSTANCE="Pref_Counter_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="locked" SIGIS="undef" SIGNAME="clk_wiz_locked">
@@ -2399,8 +2434,8 @@
             <CONNECTION INSTANCE="data_bus_mem_0" PORT="rst"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="rst"/>
             <CONNECTION INSTANCE="ID_EX_0" PORT="rst"/>
-            <CONNECTION INSTANCE="Pref_Counter_0" PORT="rst"/>
             <CONNECTION INSTANCE="HazardUnit_0" PORT="rst"/>
+            <CONNECTION INSTANCE="Pref_Counter_0" PORT="rst"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="0" NAME="interconnect_aresetn" RIGHT="0" SIGIS="rst"/>

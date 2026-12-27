@@ -171,6 +171,8 @@ proc create_root_design { parentCell } {
    CONFIG.FREQ_HZ {100000000} \
  ] $clk_100MHz
   set cpu_clk [ create_bd_port -dir O -type clk cpu_clk ]
+  set cycle_count_0 [ create_bd_port -dir O -from 31 -to 0 cycle_count_0 ]
+  set halted_0 [ create_bd_port -dir O halted_0 ]
   set imem_waddr [ create_bd_port -dir I -from 31 -to 0 imem_waddr ]
   set imem_wdata [ create_bd_port -dir I -from 31 -to 0 imem_wdata ]
   set imem_we [ create_bd_port -dir I imem_we ]
@@ -194,6 +196,7 @@ proc create_root_design { parentCell } {
   set result6 [ create_bd_port -dir O -from 31 -to 0 result6 ]
   set result7 [ create_bd_port -dir O -from 31 -to 0 result7 ]
   set result_count [ create_bd_port -dir O -from 31 -to 0 result_count ]
+  set run_time_us_0 [ create_bd_port -dir O -from 31 -to 0 run_time_us_0 ]
   set status [ create_bd_port -dir O -from 31 -to 0 status ]
   set swap_count [ create_bd_port -dir O -from 31 -to 0 swap_count ]
 
@@ -520,6 +523,7 @@ proc create_root_design { parentCell } {
   connect_bd_net -net HazardUnit_0_flush_E [get_bd_pins HazardUnit_0/flush_E] [get_bd_pins ID_EX_0/flush]
   connect_bd_net -net HazardUnit_0_forwardA_D [get_bd_pins DataMux_0/forward_A] [get_bd_pins HazardUnit_0/forwardA_D]
   connect_bd_net -net HazardUnit_0_forwardB_D [get_bd_pins DataMux_0/forward_B] [get_bd_pins HazardUnit_0/forwardB_D]
+  connect_bd_net -net HazardUnit_0_halted [get_bd_ports halted_0] [get_bd_pins HazardUnit_0/halted] [get_bd_pins Pref_Counter_0/halted]
   connect_bd_net -net HazardUnit_0_stall [get_bd_pins Branch_0/stall] [get_bd_pins HazardUnit_0/stall] [get_bd_pins IF_ID_0/stall] [get_bd_pins PC_0/stall]
   connect_bd_net -net ID_EX_0_ALUctl_E [get_bd_pins ID_EX_0/ALUctl_E] [get_bd_pins alu_0/alu_op]
   connect_bd_net -net ID_EX_0_Branch_E [get_bd_pins Branch_0/Branch_E] [get_bd_pins ID_EX_0/Branch_E] [get_bd_pins Pref_Counter_0/Branch_E] [get_bd_pins ex_mem_reg_0/Branch_E]
@@ -550,7 +554,9 @@ proc create_root_design { parentCell } {
   connect_bd_net -net PC_0_PC [get_bd_pins Branch_0/PC_F] [get_bd_pins IF_ID_0/PC_F] [get_bd_pins InstrMem_0/PC] [get_bd_pins PC_0/PC] [get_bd_pins PC_PLUS_4_0/PC_F]
   connect_bd_net -net PC_PLUS_4_0_PC_plus_4_F [get_bd_pins Branch_0/PC_plus_4_F] [get_bd_pins IF_ID_0/PC_plus_4_F] [get_bd_pins NPC_0/PC_plus_4_F] [get_bd_pins PC_PLUS_4_0/PC_plus_4_F]
   connect_bd_net -net Pref_Counter_0_accuracy [get_bd_ports accuracy_0] [get_bd_pins Pref_Counter_0/accuracy]
+  connect_bd_net -net Pref_Counter_0_cycle_count [get_bd_ports cycle_count_0] [get_bd_pins Pref_Counter_0/cycle_count]
   connect_bd_net -net Pref_Counter_0_pred_count [get_bd_ports pred_count_0] [get_bd_pins Pref_Counter_0/pred_count]
+  connect_bd_net -net Pref_Counter_0_run_time_us [get_bd_ports run_time_us_0] [get_bd_pins Pref_Counter_0/run_time_us]
   connect_bd_net -net RegisterFiles_0_rd1 [get_bd_pins DataMux_0/D1_D] [get_bd_pins RegisterFiles_0/rd1]
   connect_bd_net -net RegisterFiles_0_rd2 [get_bd_pins DataMux_0/D2_D] [get_bd_pins RegisterFiles_0/rd2]
   connect_bd_net -net clk_100MHz_1 [get_bd_ports clk_100MHz] [get_bd_pins InstrMem_0/clk] [get_bd_pins clk_wiz/clk_in1]

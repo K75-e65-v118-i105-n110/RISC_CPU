@@ -28,12 +28,14 @@ module VGA_render(
     input wire [9:0] hcount,
     input wire [9:0] vcount,
     input wire video_active,
-    input wire [1:0] cpu_state,
+    input wire [2:0] cpu_state,
 
     input wire [79:0] ascii_status,
     input wire [79:0] ascii_swap_count,
     input wire [79:0] ascii_result_count,
     input wire [79:0] ascii_pred_count,
+    input wire [79:0] ascii_cycle_count,
+    input wire [79:0] ascii_run_time_us,
     input wire [55:0] ascii_accuracy,
     input wire [79:0] ascii_result0,
     input wire [79:0] ascii_result1,
@@ -63,6 +65,8 @@ module VGA_render(
     localparam [8*14-1:0] STR_RCNT      = "RESULT COUNT: ";
     localparam [8*14-1:0] STR_PCNT      = "PRED COUNT  : ";
     localparam [8*14-1:0] STR_ACC       = "ACCURACY    : ";
+    localparam [8*14-1:0] STR_CYCLES    = "CYCLE COUNT : ";
+    localparam [8*14-1:0] STR_TIME      = "RUN TIME US : ";
     localparam [8*14-1:0] STR_RESHEAD   = "SORTED RESULTS";
     localparam [8*10-1:0] STR_R0        = "RESULT0 : ";
     localparam [8*10-1:0] STR_R1        = "RESULT1 : ";
@@ -86,13 +90,14 @@ module VGA_render(
     endfunction
 
     function [79:0] cpu_state_to_ascii;
-        input [1:0] state;
+        input [2:0] state;
         begin
             case(state)
-                2'd0: cpu_state_to_ascii = {"IDLE",    {6{8'h20}}};
-                2'd1: cpu_state_to_ascii = {"LOADING", {3{8'h20}}};
-                2'd2: cpu_state_to_ascii = {"RUNNING", {3{8'h20}}};
-                2'd3: cpu_state_to_ascii = {"ERROR",   {5{8'h20}}};
+                3'd0: cpu_state_to_ascii = {"IDLE",    {6{8'h20}}};
+                3'd1: cpu_state_to_ascii = {"LOADING", {3{8'h20}}};
+                3'd2: cpu_state_to_ascii = {"RUNNING", {3{8'h20}}};
+                3'd3: cpu_state_to_ascii = {"ERROR",   {5{8'h20}}};
+                3'd4: cpu_state_to_ascii = {"DONE",    {6{8'h20}}};
                 default: cpu_state_to_ascii = {"UNKNOWN", {3{8'h20}}};
             endcase
         end
@@ -149,6 +154,10 @@ module VGA_render(
             6'd17: begin
                 if(char_col >= 6 && char_col < 20)
                     char_code = str_at(STR_RESHEAD, 14, char_col - 6);
+                else if(char_col >= 38 && char_col < 52)
+                    char_code = str_at(STR_TIME, 14, char_col - 38);
+                else if(char_col >= 52 && char_col < 62)
+                    char_code = ascii_run_time_us >> ((9 - (char_col - 52)) * 8);
             end
             6'd19: begin
                 if(char_col >= 6 && char_col < 16)
@@ -195,6 +204,10 @@ module VGA_render(
                     char_code = str_at(STR_CPUSTATE, 14, char_col - 6);
                 else if(char_col >= 20 && char_col < 30)
                     char_code = cpu_state_to_ascii(cpu_state) >> ((9 - (char_col - 20)) * 8);
+                else if(char_col >= 38 && char_col < 52)
+                    char_code = str_at(STR_CYCLES, 14, char_col - 38);
+                else if(char_col >= 52 && char_col < 62)
+                    char_code = ascii_cycle_count >> ((9 - (char_col - 52)) * 8);
             end
             default: char_code = 8'h20;
         endcase

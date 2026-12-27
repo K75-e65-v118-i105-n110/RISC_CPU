@@ -1,7 +1,7 @@
 //Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-//Date        : Sun Dec 27 16:58:44 2026
+//Date        : Sun Dec 27 17:19:23 2026
 //Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 //Command     : generate_target CPU.bd
 //Design      : CPU
@@ -15,6 +15,8 @@ module CPU
     accuracy_0,
     clk_100MHz,
     cpu_clk,
+    cycle_count_0,
+    halted_0,
     imem_waddr,
     imem_wdata,
     imem_we,
@@ -32,12 +34,15 @@ module CPU
     result6,
     result7,
     result_count,
+    run_time_us_0,
     status,
     swap_count);
   output [31:0]ALUO;
   output [31:0]accuracy_0;
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CLK_100MHZ CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CLK_100MHZ, CLK_DOMAIN CPU_clk_100MHz, FREQ_HZ 100000000, INSERT_VIP 0, PHASE 0.000" *) input clk_100MHz;
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CPU_CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CPU_CLK, CLK_DOMAIN /clk_wiz_clk_out1, FREQ_HZ 100000000, INSERT_VIP 0, PHASE 0.0" *) output cpu_clk;
+  output [31:0]cycle_count_0;
+  output halted_0;
   input [31:0]imem_waddr;
   input [31:0]imem_wdata;
   input imem_we;
@@ -55,6 +60,7 @@ module CPU
   output [31:0]result6;
   output [31:0]result7;
   output [31:0]result_count;
+  output [31:0]run_time_us_0;
   output [31:0]status;
   output [31:0]swap_count;
 
@@ -82,6 +88,7 @@ module CPU
   wire HazardUnit_0_flush_E;
   wire [1:0]HazardUnit_0_forwardA_D;
   wire [1:0]HazardUnit_0_forwardB_D;
+  wire HazardUnit_0_halted;
   wire HazardUnit_0_stall;
   wire [3:0]ID_EX_0_ALUctl_E;
   wire ID_EX_0_Branch_E;
@@ -112,7 +119,9 @@ module CPU
   wire [31:0]PC_0_PC;
   wire [31:0]PC_PLUS_4_0_PC_plus_4_F;
   wire [31:0]Pref_Counter_0_accuracy;
+  wire [31:0]Pref_Counter_0_cycle_count;
   wire [31:0]Pref_Counter_0_pred_count;
+  wire [31:0]Pref_Counter_0_run_time_us;
   wire [31:0]RegisterFiles_0_rd1;
   wire [31:0]RegisterFiles_0_rd2;
   wire clk_100MHz_1;
@@ -190,9 +199,12 @@ module CPU
   assign accuracy_0[31:0] = Pref_Counter_0_accuracy;
   assign clk_100MHz_1 = clk_100MHz;
   assign cpu_clk = clk_wiz_clk_out1;
+  assign cycle_count_0[31:0] = Pref_Counter_0_cycle_count;
+  assign halted_0 = HazardUnit_0_halted;
   assign pred_count_0[31:0] = Pref_Counter_0_pred_count;
   assign reset_rtl_0_0_1 = reset_rtl_0_0;
   assign reset_rtl_0_1 = reset_rtl_0;
+  assign run_time_us_0[31:0] = Pref_Counter_0_run_time_us;
   CPU_BranchCompare_0_0 BranchCompare_0
        (.Branchd1(ID_EX_0_Data1_E),
         .Branchd2(ID_EX_0_Data2_E),
@@ -266,6 +278,7 @@ module CPU
         .flush_E(HazardUnit_0_flush_E),
         .forwardA_D(HazardUnit_0_forwardA_D),
         .forwardB_D(HazardUnit_0_forwardB_D),
+        .halted(HazardUnit_0_halted),
         .rd_E(ID_EX_0_rd_E),
         .rd_M(ex_mem_reg_0_rd_m),
         .rd_W(wb_stage_0_a3),
@@ -364,8 +377,11 @@ module CPU
         .Redirect(Branch_0_Redirect),
         .accuracy(Pref_Counter_0_accuracy),
         .clk(clk_wiz_clk_out1),
+        .cycle_count(Pref_Counter_0_cycle_count),
+        .halted(HazardUnit_0_halted),
         .pred_count(Pref_Counter_0_pred_count),
-        .rst(cpu_reset));
+        .rst(cpu_reset),
+        .run_time_us(Pref_Counter_0_run_time_us));
   CPU_RegisterFiles_0_0 RegisterFiles_0
        (.addr1(xlslice_3_Dout),
         .addr2(xlslice_2_Dout),

@@ -1,7 +1,7 @@
 //Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-//Date        : Sun Dec 27 16:58:44 2026
+//Date        : Sun Dec 27 17:19:23 2026
 //Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 //Command     : generate_target CPU_wrapper.bd
 //Design      : CPU_wrapper
@@ -14,6 +14,8 @@ module CPU_wrapper
     accuracy_0,
     clk_100MHz,
     cpu_clk,
+    cycle_count_0,
+    halted_0,
     imem_waddr,
     imem_wdata,
     imem_we,
@@ -31,12 +33,15 @@ module CPU_wrapper
     result6,
     result7,
     result_count,
+    run_time_us_0,
     status,
     swap_count);
   output [31:0]ALUO;
   output [31:0]accuracy_0;
   input clk_100MHz;
   output cpu_clk;
+  output [31:0]cycle_count_0;
+  output halted_0;
   input [31:0]imem_waddr;
   input [31:0]imem_wdata;
   input imem_we;
@@ -54,6 +59,7 @@ module CPU_wrapper
   output [31:0]result6;
   output [31:0]result7;
   output [31:0]result_count;
+  output [31:0]run_time_us_0;
   output [31:0]status;
   output [31:0]swap_count;
 
@@ -61,6 +67,8 @@ module CPU_wrapper
   wire [31:0]accuracy_0;
   wire clk_100MHz;
   wire cpu_clk;
+  wire [31:0]cycle_count_0;
+  wire halted_0;
   wire [31:0]imem_waddr;
   wire [31:0]imem_wdata;
   wire imem_we;
@@ -78,6 +86,7 @@ module CPU_wrapper
   wire [31:0]result6;
   wire [31:0]result7;
   wire [31:0]result_count;
+  wire [31:0]run_time_us_0;
   wire [31:0]status;
   wire [31:0]swap_count;
 
@@ -86,6 +95,8 @@ module CPU_wrapper
         .accuracy_0(accuracy_0),
         .clk_100MHz(clk_100MHz),
         .cpu_clk(cpu_clk),
+        .cycle_count_0(cycle_count_0),
+        .halted_0(halted_0),
         .imem_waddr(imem_waddr),
         .imem_wdata(imem_wdata),
         .imem_we(imem_we),
@@ -103,6 +114,7 @@ module CPU_wrapper
         .result6(result6),
         .result7(result7),
         .result_count(result_count),
+        .run_time_us_0(run_time_us_0),
         .status(status),
         .swap_count(swap_count));
 endmodule

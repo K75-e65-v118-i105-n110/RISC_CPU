@@ -26,13 +26,15 @@ module VGA_Snapshot(
     input wire clk,
     input wire rst,
     input wire frame_start,
-    input wire [1:0] cpu_state_in,
+    input wire [2:0] cpu_state_in,
 
     input wire [31:0] status_in,
     input wire [31:0] swap_count_in,
     input wire [31:0] result_count_in,
     input wire [31:0] pred_count_in,
     input wire [31:0] accuracy_in,
+    input wire [31:0] cycle_count_in,
+    input wire [31:0] run_time_us_in,
     input wire [31:0] result0_in,
     input wire [31:0] result1_in,
     input wire [31:0] result2_in,
@@ -47,6 +49,8 @@ module VGA_Snapshot(
     output reg [31:0] result_count_out,
     output reg [31:0] pred_count_out,
     output reg [31:0] accuracy_out,
+    output reg [31:0] cycle_count_out,
+    output reg [31:0] run_time_us_out,
     output reg [31:0] result0_out,
     output reg [31:0] result1_out,
     output reg [31:0] result2_out,
@@ -55,17 +59,19 @@ module VGA_Snapshot(
     output reg [31:0] result5_out,
     output reg [31:0] result6_out,
     output reg [31:0] result7_out,
-    output reg [1:0] cpu_state_out
+    output reg [2:0] cpu_state_out
     );
 
     always @(posedge clk) begin
         if(rst) begin
-            cpu_state_out    <= 2'd0;
+            cpu_state_out    <= 3'd0;
             status_out       <= 32'd0;
             swap_count_out   <= 32'd0;
             result_count_out <= 32'd0;
             pred_count_out   <= 32'd0;
             accuracy_out     <= 32'd0;
+            cycle_count_out  <= 32'd0;
+            run_time_us_out  <= 32'd0;
             result0_out      <= 32'd0;
             result1_out      <= 32'd0;
             result2_out      <= 32'd0;
@@ -81,6 +87,8 @@ module VGA_Snapshot(
             result_count_out <= result_count_in;
             pred_count_out   <= pred_count_in;
             accuracy_out     <= accuracy_in;
+            cycle_count_out  <= cycle_count_in;
+            run_time_us_out  <= run_time_us_in;
             result0_out      <= result0_in;
             result1_out      <= result1_in;
             result2_out      <= result2_in;

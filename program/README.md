@@ -28,6 +28,9 @@ python riscv_uart_studio.py
 - “发送到 FPGA”：自动把固件封装成当前 `uart_boot_loader` 的帧格式，分块发送，
   进度条显示真实发送进度，成功/失败会更新状态。
 
+`examples` 目录还提供了 ALU、内存访问、分支/函数调用、运行时间计数和 EBREAK 停机的验证程序，
+详见 `examples/README.md`。
+
 发送前请先按板上中间的 BTNC 复位键。复位后加载器才能再次接收新程序；
 发送过程中 VGA 会从 `CPU STATE: IDLE` 变为 `LOADING`，校验成功后变为 `RUNNING`。
 
@@ -79,6 +82,27 @@ BRANCH/LOAD/STORE/OP-IMM/OP/SYSTEM；其中 SYSTEM 目前只允许 `ECALL`（`0x
   数组请像示例一样在运行时写入 RAM，或直接通过 MMIO 写显示数据。
 - 栈上自动变量可以正常使用；只使用整数/指针，避免 64 位除法、浮点等会引入未实现库函数的操作。
 - 使用 `volatile` 访问 MMIO；最终固件超过 512 条指令会被拒绝。
+
+## 性能计数器
+
+`Pref_Counter` 除了 `pred_count`、`accuracy` 外还输出：
+
+- `cycle_count[31:0]`：CPU 复位释放后的运行时钟周期数，每个 `cpu_clk` 加1；
+- `run_time_us[31:0]`：运行时间，单位微秒（100 MHz 下每100个周期加1，向下取整）；
+- 两者只在 `HazardUnit` 的 `halted=0` 时计数，执行到 `ECALL`/`EBREAK` 停机后保持最终值，BTNC 复位后清零。
+
+在 CPU wrapper 上对应 `cycle_count_0`、`run_time_us_0`、`halted_0`，顶层连线为
+`cycle_count`、`run_time_us`、`cpu_halted`。`halted` 进入 `Pref_Counter` 后先寄存一拍再作为
+周期/时间计数器的使能，避免从 HazardUnit 到计数器的长组合路径。
+
+VGA 在每帧开始时快照这些值，并在空白区完成十进制格式化：
+
+- `CYCLE COUNT :` 显示运行周期数；
+- `RUN TIME US :` 显示运行时间，单位微秒；
+- 硬件 `CPU STATE` 在 `ECALL/EBREAK` 锁存 `halted` 后显示 `DONE`（`IDLE → LOADING → RUNNING → DONE`）。
+
+内置冒泡排序示例在写入最终 `STATUS=4` 后调用 `cpu_halt()`，执行 `ECALL` 触发 `halted`，
+因此运行周期数、运行时间、预测次数和准确率都会在程序结束时保持最终值。
 
 ## UART 加载帧
 

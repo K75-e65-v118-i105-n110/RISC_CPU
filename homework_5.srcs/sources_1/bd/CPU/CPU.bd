@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xA325BB886729A554",
+      "boundary_crc": "0x1B45B7FB71A9DB1C",
       "device": "xc7a35tcpg236-1",
       "name": "CPU",
       "synth_flow_mode": "Hierarchical",
@@ -38,8 +38,8 @@
       "ControlUnit_0": "",
       "ID_EX_0": "",
       "HazardUnit_0": "",
-      "Pref_Counter_0": "",
-      "xlslice_6": ""
+      "xlslice_6": "",
+      "Pref_Counter_0": ""
     },
     "ports": {
       "reset_rtl_0": {
@@ -201,6 +201,19 @@
         "direction": "I",
         "left": "31",
         "right": "0"
+      },
+      "cycle_count_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "run_time_us_0": {
+        "direction": "O",
+        "left": "31",
+        "right": "0"
+      },
+      "halted_0": {
+        "direction": "O"
       }
     },
     "components": {
@@ -1931,6 +1944,21 @@
           }
         }
       },
+      "xlslice_6": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "xci_name": "CPU_xlslice_6_0",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "20"
+          },
+          "DIN_TO": {
+            "value": "20"
+          },
+          "DOUT_WIDTH": {
+            "value": "1"
+          }
+        }
+      },
       "Pref_Counter_0": {
         "vlnv": "xilinx.com:module_ref:Pref_Counter:1.0",
         "xci_name": "CPU_Pref_Counter_0_0",
@@ -1984,6 +2012,9 @@
           "Redirect": {
             "direction": "I"
           },
+          "halted": {
+            "direction": "I"
+          },
           "pred_count": {
             "direction": "O",
             "left": "31",
@@ -1993,21 +2024,16 @@
             "direction": "O",
             "left": "31",
             "right": "0"
-          }
-        }
-      },
-      "xlslice_6": {
-        "vlnv": "xilinx.com:ip:xlslice:1.0",
-        "xci_name": "CPU_xlslice_6_0",
-        "parameters": {
-          "DIN_FROM": {
-            "value": "20"
           },
-          "DIN_TO": {
-            "value": "20"
+          "cycle_count": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
           },
-          "DOUT_WIDTH": {
-            "value": "1"
+          "run_time_us": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
           }
         }
       }
@@ -2026,8 +2052,8 @@
           "cpu_clk",
           "RegisterFiles_0/clk",
           "ID_EX_0/clk",
-          "Pref_Counter_0/clk",
-          "HazardUnit_0/clk"
+          "HazardUnit_0/clk",
+          "Pref_Counter_0/clk"
         ]
       },
       "clk_wiz_locked": {
@@ -2049,8 +2075,8 @@
           "data_bus_mem_0/rst",
           "RegisterFiles_0/rst",
           "ID_EX_0/rst",
-          "Pref_Counter_0/rst",
-          "HazardUnit_0/rst"
+          "HazardUnit_0/rst",
+          "Pref_Counter_0/rst"
         ]
       },
       "PC_0_PC": {
@@ -2851,6 +2877,25 @@
         "ports": [
           "ControlUnit_0/fault_code",
           "ID_EX_0/fault_code_D"
+        ]
+      },
+      "HazardUnit_0_halted": {
+        "ports": [
+          "HazardUnit_0/halted",
+          "halted_0",
+          "Pref_Counter_0/halted"
+        ]
+      },
+      "Pref_Counter_0_cycle_count": {
+        "ports": [
+          "Pref_Counter_0/cycle_count",
+          "cycle_count_0"
+        ]
+      },
+      "Pref_Counter_0_run_time_us": {
+        "ports": [
+          "Pref_Counter_0/run_time_us",
+          "run_time_us_0"
         ]
       }
     }

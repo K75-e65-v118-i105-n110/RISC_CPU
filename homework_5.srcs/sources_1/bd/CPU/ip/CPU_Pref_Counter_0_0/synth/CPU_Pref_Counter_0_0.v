@@ -62,8 +62,11 @@ module CPU_Pref_Counter_0_0 (
   Jal_E,
   Jalr_E,
   Redirect,
+  halted,
   pred_count,
-  accuracy
+  accuracy,
+  cycle_count,
+  run_time_us
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
@@ -76,8 +79,11 @@ input wire Branch_E;
 input wire Jal_E;
 input wire Jalr_E;
 input wire Redirect;
+input wire halted;
 output wire [31 : 0] pred_count;
 output wire [31 : 0] accuracy;
+output wire [31 : 0] cycle_count;
+output wire [31 : 0] run_time_us;
 
   Pref_Counter inst (
     .clk(clk),
@@ -86,7 +92,10 @@ output wire [31 : 0] accuracy;
     .Jal_E(Jal_E),
     .Jalr_E(Jalr_E),
     .Redirect(Redirect),
+    .halted(halted),
     .pred_count(pred_count),
-    .accuracy(accuracy)
+    .accuracy(accuracy),
+    .cycle_count(cycle_count),
+    .run_time_us(run_time_us)
   );
 endmodule

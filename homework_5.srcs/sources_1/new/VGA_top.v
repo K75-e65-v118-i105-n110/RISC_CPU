@@ -30,12 +30,15 @@ module VGA_top(
     input wire boot_ready,
     input wire boot_loading,
     input wire boot_error,
+    input wire cpu_halted,
 
     input wire [31:0] status,
     input wire [31:0] swap_count,
     input wire [31:0] result_count,
     input wire [31:0] pred_count,
     input wire [31:0] accuracy,
+    input wire [31:0] cycle_count,
+    input wire [31:0] run_time_us,
     input wire [31:0] result0,
     input wire [31:0] result1,
     input wire [31:0] result2,
@@ -115,26 +118,30 @@ module VGA_top(
         end
     end
 
-    //硬件CPU状态：0=IDLE, 1=LOADING, 2=RUNNING, 3=ERROR
-    reg [1:0] cpu_state_live;
+    //硬件CPU状态：0=IDLE, 1=LOADING, 2=RUNNING, 3=ERROR, 4=DONE
+    reg [2:0] cpu_state_live;
     always @(*) begin
-        if(ready_sync)
-            cpu_state_live = 2'd2;
+        if(ready_sync && cpu_halted)
+            cpu_state_live = 3'd4;
+        else if(ready_sync)
+            cpu_state_live = 3'd2;
         else if(error_sync)
-            cpu_state_live = 2'd3;
+            cpu_state_live = 3'd3;
         else if(loading_sync)
-            cpu_state_live = 2'd1;
+            cpu_state_live = 3'd1;
         else
-            cpu_state_live = 2'd0;
+            cpu_state_live = 3'd0;
     end
 
     //每帧起始处统一快照，保证同一帧显示的数据来自同一时刻
-    wire [1:0] snap_cpu_state;
+    wire [2:0] snap_cpu_state;
     wire [31:0] snap_status;
     wire [31:0] snap_swap_count;
     wire [31:0] snap_result_count;
     wire [31:0] snap_pred_count;
     wire [31:0] snap_accuracy;
+    wire [31:0] snap_cycle_count;
+    wire [31:0] snap_run_time_us;
     wire [31:0] snap_result0;
     wire [31:0] snap_result1;
     wire [31:0] snap_result2;
@@ -154,6 +161,8 @@ module VGA_top(
         .result_count_in(result_count),
         .pred_count_in(pred_count),
         .accuracy_in(accuracy),
+        .cycle_count_in(cycle_count),
+        .run_time_us_in(run_time_us),
         .result0_in(result0),
         .result1_in(result1),
         .result2_in(result2),
@@ -167,6 +176,8 @@ module VGA_top(
         .result_count_out(snap_result_count),
         .pred_count_out(snap_pred_count),
         .accuracy_out(snap_accuracy),
+        .cycle_count_out(snap_cycle_count),
+        .run_time_us_out(snap_run_time_us),
         .result0_out(snap_result0),
         .result1_out(snap_result1),
         .result2_out(snap_result2),
@@ -250,6 +261,8 @@ module VGA_top(
     reg [79:0] ascii_result_count;
     reg [79:0] ascii_pred_count;
     reg [55:0] ascii_accuracy;
+    reg [79:0] ascii_cycle_count;
+    reg [79:0] ascii_run_time_us;
     reg [79:0] ascii_result0;
     reg [79:0] ascii_result1;
     reg [79:0] ascii_result2;
@@ -259,7 +272,8 @@ module VGA_top(
     reg [79:0] ascii_result6;
     reg [79:0] ascii_result7;
 
-    //格式化调度：0~3为状态统计，4为准确率，5~12为result0~result7
+    //格式化调度：0~3为状态统计，4为准确率，5~12为result0~result7，
+    //13为运行周期数，14为运行时间（us）
     localparam [1:0] FMT_IDLE  = 2'd0,
                      FMT_START = 2'd1,
                      FMT_WAIT  = 2'd2;
@@ -282,6 +296,8 @@ module VGA_top(
             4'd10: conv_bin = snap_result5;
             4'd11: conv_bin = snap_result6;
             4'd12: conv_bin = snap_result7;
+            4'd13: conv_bin = snap_cycle_count;
+            4'd14: conv_bin = snap_run_time_us;
             default: conv_bin = 32'd0;
         endcase
     end
@@ -310,6 +326,8 @@ module VGA_top(
             ascii_result_count <= DEC_SPACES;
             ascii_pred_count   <= DEC_SPACES;
             ascii_accuracy     <= ACC_SPACES;
+            ascii_cycle_count  <= DEC_SPACES;
+            ascii_run_time_us  <= DEC_SPACES;
             ascii_result0      <= DEC_SPACES;
             ascii_result1      <= DEC_SPACES;
             ascii_result2      <= DEC_SPACES;
@@ -345,9 +363,11 @@ module VGA_top(
                             4'd10: ascii_result5      <= bcd_to_decimal_ascii(conv_bcd);
                             4'd11: ascii_result6      <= bcd_to_decimal_ascii(conv_bcd);
                             4'd12: ascii_result7      <= bcd_to_decimal_ascii(conv_bcd);
+                            4'd13: ascii_cycle_count  <= bcd_to_decimal_ascii(conv_bcd);
+                            4'd14: ascii_run_time_us  <= bcd_to_decimal_ascii(conv_bcd);
                             default: ;
                         endcase
-                        if(fmt_slot == 4'd12) begin
+                        if(fmt_slot == 4'd14) begin
                             fmt_state <= FMT_IDLE;
                         end else begin
                             fmt_slot  <= fmt_slot + 1'b1;
@@ -370,6 +390,8 @@ module VGA_top(
         .ascii_result_count(ascii_result_count),
         .ascii_pred_count(ascii_pred_count),
         .ascii_accuracy(ascii_accuracy),
+        .ascii_cycle_count(ascii_cycle_count),
+        .ascii_run_time_us(ascii_run_time_us),
         .ascii_result0(ascii_result0),
         .ascii_result1(ascii_result1),
         .ascii_result2(ascii_result2),
