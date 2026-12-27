@@ -76,6 +76,7 @@ module CPU_ID_EX_0_0 (
   PC_D,
   rd_D,
   PC_plus_4_D,
+  fault_code_D,
   Jalr_E,
   Jal_E,
   Branch_E,
@@ -93,7 +94,8 @@ module CPU_ID_EX_0_0 (
   func3_E,
   PC_E,
   rd_E,
-  PC_plus_4_E
+  PC_plus_4_E,
+  fault_code_E
 );
 
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
@@ -121,6 +123,7 @@ input wire [2 : 0] func3_D;
 input wire [31 : 0] PC_D;
 input wire [4 : 0] rd_D;
 input wire [31 : 0] PC_plus_4_D;
+input wire [3 : 0] fault_code_D;
 output wire Jalr_E;
 output wire Jal_E;
 output wire Branch_E;
@@ -139,6 +142,7 @@ output wire [2 : 0] func3_E;
 output wire [31 : 0] PC_E;
 output wire [4 : 0] rd_E;
 output wire [31 : 0] PC_plus_4_E;
+output wire [3 : 0] fault_code_E;
 
   ID_EX inst (
     .clk(clk),
@@ -162,6 +166,7 @@ output wire [31 : 0] PC_plus_4_E;
     .PC_D(PC_D),
     .rd_D(rd_D),
     .PC_plus_4_D(PC_plus_4_D),
+    .fault_code_D(fault_code_D),
     .Jalr_E(Jalr_E),
     .Jal_E(Jal_E),
     .Branch_E(Branch_E),
@@ -179,6 +184,7 @@ output wire [31 : 0] PC_plus_4_E;
     .func3_E(func3_E),
     .PC_E(PC_E),
     .rd_E(rd_E),
-    .PC_plus_4_E(PC_plus_4_E)
+    .PC_plus_4_E(PC_plus_4_E),
+    .fault_code_E(fault_code_E)
   );
 endmodule

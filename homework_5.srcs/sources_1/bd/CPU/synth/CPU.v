@@ -1,7 +1,7 @@
 //Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-//Date        : Sun Dec 27 16:01:15 2026
+//Date        : Sun Dec 27 16:58:44 2026
 //Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 //Command     : generate_target CPU.bd
 //Design      : CPU
@@ -73,6 +73,7 @@ module CPU
   wire ControlUnit_0_MemtoReg;
   wire [1:0]ControlUnit_0_PCSel;
   wire ControlUnit_0_RegWrite;
+  wire [3:0]ControlUnit_0_fault_code;
   wire [31:0]DataMux_0_Data1;
   wire [31:0]DataMux_0_Data2;
   wire [31:0]DataMux_0_SrcA_D;
@@ -183,6 +184,7 @@ module CPU
   wire [4:0]xlslice_3_Dout;
   wire [6:0]xlslice_4_Dout;
   wire [0:0]xlslice_5_Dout;
+  wire [0:0]xlslice_6_Dout;
 
   assign ALUO[31:0] = mem_wb_reg_0_ALUOut_W;
   assign accuracy_0[31:0] = Pref_Counter_0_accuracy;
@@ -232,8 +234,10 @@ module CPU
         .MemtoReg(ControlUnit_0_MemtoReg),
         .PCSel(ControlUnit_0_PCSel),
         .RegWrite(ControlUnit_0_RegWrite),
+        .fault_code(ControlUnit_0_fault_code),
         .func3(xlslice_0_Dout),
         .func7(xlslice_5_Dout),
+        .instr20(xlslice_6_Dout),
         .op(xlslice_4_Dout));
   CPU_DataMux_0_0 DataMux_0
        (.ALUSrc_D(ControlUnit_0_ALUSrc),
@@ -256,6 +260,8 @@ module CPU
         .RegWrite_E(ID_EX_0_RegWrite_E),
         .RegWrite_M(ex_mem_reg_0_reg_write_m),
         .RegWrite_W(mem_wb_reg_0_reg_write_w),
+        .clk(clk_wiz_clk_out1),
+        .fault_code_E(xlconstant_1_dout),
         .flush_D(HazardUnit_0_flush_D),
         .flush_E(HazardUnit_0_flush_E),
         .forwardA_D(HazardUnit_0_forwardA_D),
@@ -265,6 +271,7 @@ module CPU
         .rd_W(wb_stage_0_a3),
         .rs1_D(xlslice_3_Dout),
         .rs2_D(xlslice_2_Dout),
+        .rst(cpu_reset),
         .stall(HazardUnit_0_stall));
   CPU_ID_EX_0_0 ID_EX_0
        (.ALUctl_D(ControlUnit_0_ALUctl),
@@ -300,6 +307,8 @@ module CPU
         .SrcB_D(DataMux_0_SrcB_D),
         .SrcB_E(ID_EX_0_SrcB_E),
         .clk(clk_wiz_clk_out1),
+        .fault_code_D(ControlUnit_0_fault_code),
+        .fault_code_E(xlconstant_1_dout),
         .flush(HazardUnit_0_flush_E),
         .func3_D(xlslice_0_Dout),
         .func3_E(ID_EX_0_func3_E),
@@ -504,8 +513,6 @@ module CPU
         .we3(wb_stage_0_we3));
   CPU_xlconstant_0_0 xlconstant_0
        (.dout(xlconstant_0_dout));
-  CPU_xlconstant_1_0 xlconstant_1
-       (.dout(xlconstant_1_dout));
   CPU_xlslice_0_0 xlslice_0
        (.Din(IF_ID_0_instr_D),
         .Dout(xlslice_0_Dout));
@@ -524,4 +531,7 @@ module CPU
   CPU_xlslice_0_5 xlslice_5
        (.Din(IF_ID_0_instr_D),
         .Dout(xlslice_5_Dout));
+  CPU_xlslice_6_0 xlslice_6
+       (.Din(IF_ID_0_instr_D),
+        .Dout(xlslice_6_Dout));
 endmodule

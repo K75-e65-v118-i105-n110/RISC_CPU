@@ -300,7 +300,7 @@ def check_rv32i_words(words: list[int]) -> None:
     allowed_opcodes = {
         0x37: "LUI", 0x17: "AUIPC", 0x6F: "JAL", 0x67: "JALR",
         0x63: "BRANCH", 0x03: "LOAD", 0x23: "STORE",
-        0x13: "OP-IMM", 0x33: "OP",
+        0x13: "OP-IMM", 0x33: "OP", 0x73: "SYSTEM",
     }
     for i, w in enumerate(words):
         if (w & 0x3) != 0x3:
@@ -312,7 +312,12 @@ def check_rv32i_words(words: list[int]) -> None:
         if opcode not in allowed_opcodes:
             raise CompileError(
                 f"编译结果第 {i} 条使用了 CPU 未实现的指令编码："
-                f"opcode=0x{opcode:02X}，word=0x{w:08X}。仅允许 RV32I 基础整数指令。"
+                f"opcode=0x{opcode:02X}，word=0x{w:08X}。仅允许当前 CPU 已实现的整数指令和 ECALL/EBREAK。"
+            )
+        if opcode == 0x73 and w not in (0x00000073, 0x00100073):
+            raise CompileError(
+                f"编译结果第 {i} 条 SYSTEM 指令 0x{w:08X} 不是 ECALL 或 EBREAK；"
+                "当前 CPU 未实现 CSR 或其他 SYSTEM 指令。"
             )
 
 

@@ -3,7 +3,7 @@ ENTRY(_start)
 
 MEMORY
 {
-    IMEM (rx) : ORIGIN = 0x00000000, LENGTH = 0x00004000
+    IMEM (rx) : ORIGIN = 0x00000000, LENGTH = 0x00000800
 }
 
 SECTIONS
@@ -29,4 +29,4 @@ SECTIONS
     }
 }
 
-ASSERT(SIZEOF(.text) + SIZEOF(.rodata) <= 0x4000, "Program exceeds 4096 instructions (16 KiB)")
+ASSERT(SIZEOF(.text) + SIZEOF(.rodata) <= 0x800, "Program exceeds 512 instructions (2 KiB)")

@@ -24,6 +24,7 @@ module ControlUnit(
     input [6:0] op,
     input [2:0] func3,
     input func7,
+    input instr20,
     output reg [1:0] PCSel,
     output reg JumpWrite,
     output reg RegWrite,
@@ -33,7 +34,8 @@ module ControlUnit(
     output reg Jal,
     output reg Jalr,
     output reg [3:0] ALUctl,
-    output reg ALUSrc
+    output reg ALUSrc,
+    output reg [3:0] fault_code
     );
     `include "defs.vh"
 
@@ -48,6 +50,7 @@ module ControlUnit(
         Branch = 1'b0;
         Jal = 1'b0;
         Jalr = 1'b0;
+        fault_code = `FAULT_NONE;
         case(op)    //op译码
             `OP_LOAD:begin
                 RegWrite = 1'b1;
@@ -105,6 +108,17 @@ module ControlUnit(
                 JumpWrite = 1'b1;
                 RegWrite = 1'b1;
                 ALUSrc =1'b1;
+            end
+            `OP_SYSTEM:begin
+                if(func3 == 3'b000) begin
+                    if(instr20) fault_code = `FAULT_EBREAK;
+                    else        fault_code = `FAULT_ECALL;
+                end else begin
+                    fault_code = `FAULT_ILLEGAL;
+                end
+            end
+            default:begin
+                fault_code = `FAULT_ILLEGAL;
             end
         endcase
 

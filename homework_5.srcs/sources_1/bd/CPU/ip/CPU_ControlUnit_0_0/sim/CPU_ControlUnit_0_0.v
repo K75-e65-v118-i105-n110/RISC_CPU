@@ -58,6 +58,7 @@ module CPU_ControlUnit_0_0 (
   op,
   func3,
   func7,
+  instr20,
   PCSel,
   JumpWrite,
   RegWrite,
@@ -67,12 +68,14 @@ module CPU_ControlUnit_0_0 (
   Jal,
   Jalr,
   ALUctl,
-  ALUSrc
+  ALUSrc,
+  fault_code
 );
 
 input wire [6 : 0] op;
 input wire [2 : 0] func3;
 input wire func7;
+input wire instr20;
 output wire [1 : 0] PCSel;
 output wire JumpWrite;
 output wire RegWrite;
@@ -83,11 +86,13 @@ output wire Jal;
 output wire Jalr;
 output wire [3 : 0] ALUctl;
 output wire ALUSrc;
+output wire [3 : 0] fault_code;
 
   ControlUnit inst (
     .op(op),
     .func3(func3),
     .func7(func7),
+    .instr20(instr20),
     .PCSel(PCSel),
     .JumpWrite(JumpWrite),
     .RegWrite(RegWrite),
@@ -97,6 +102,7 @@ output wire ALUSrc;
     .Jal(Jal),
     .Jalr(Jalr),
     .ALUctl(ALUctl),
-    .ALUSrc(ALUSrc)
+    .ALUSrc(ALUSrc),
+    .fault_code(fault_code)
   );
 endmodule

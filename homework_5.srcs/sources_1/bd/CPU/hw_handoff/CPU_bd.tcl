@@ -440,13 +440,6 @@ proc create_root_design { parentCell } {
    CONFIG.CONST_VAL {0} \
  ] $xlconstant_0
 
-  # Create instance: xlconstant_1, and set properties
-  set xlconstant_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_1 ]
-  set_property -dict [ list \
-   CONFIG.CONST_VAL {0000} \
-   CONFIG.CONST_WIDTH {4} \
- ] $xlconstant_1
-
   # Create instance: xlslice_0, and set properties
   set xlslice_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 xlslice_0 ]
   set_property -dict [ list \
@@ -494,6 +487,14 @@ proc create_root_design { parentCell } {
    CONFIG.DOUT_WIDTH {1} \
  ] $xlslice_5
 
+  # Create instance: xlslice_6, and set properties
+  set xlslice_6 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlslice:1.0 xlslice_6 ]
+  set_property -dict [ list \
+   CONFIG.DIN_FROM {20} \
+   CONFIG.DIN_TO {20} \
+   CONFIG.DOUT_WIDTH {1} \
+ ] $xlslice_6
+
   # Create port connections
   connect_bd_net -net BranchCompare_0_PostTaken [get_bd_pins BranchCompare_0/PostTaken] [get_bd_pins Branch_0/PostTaken_E] [get_bd_pins ex_mem_reg_0/PostTaken_E]
   connect_bd_net -net Branch_0_PredTarget_F [get_bd_pins Branch_0/PredTarget_F] [get_bd_pins IF_ID_0/PredTarget_F] [get_bd_pins NPC_0/pred_target]
@@ -510,6 +511,7 @@ proc create_root_design { parentCell } {
   connect_bd_net -net ControlUnit_0_MemtoReg [get_bd_pins ControlUnit_0/MemtoReg] [get_bd_pins ID_EX_0/MentoReg_D]
   connect_bd_net -net ControlUnit_0_PCSel [get_bd_pins ControlUnit_0/PCSel] [get_bd_pins DataMux_0/PCSel_D]
   connect_bd_net -net ControlUnit_0_RegWrite [get_bd_pins ControlUnit_0/RegWrite] [get_bd_pins ID_EX_0/RegWrite_D]
+  connect_bd_net -net ControlUnit_0_fault_code [get_bd_pins ControlUnit_0/fault_code] [get_bd_pins ID_EX_0/fault_code_D]
   connect_bd_net -net DataMux_0_Data1 [get_bd_pins DataMux_0/Data1] [get_bd_pins ID_EX_0/Data1_D]
   connect_bd_net -net DataMux_0_Data2 [get_bd_pins DataMux_0/Data2] [get_bd_pins ID_EX_0/Data2_D]
   connect_bd_net -net DataMux_0_SrcA_D [get_bd_pins DataMux_0/SrcA_D] [get_bd_pins ID_EX_0/SrcA_D]
@@ -541,7 +543,7 @@ proc create_root_design { parentCell } {
   connect_bd_net -net IF_ID_0_PC_plus_4_D [get_bd_pins ID_EX_0/PC_plus_4_D] [get_bd_pins IF_ID_0/PC_plus_4_D]
   connect_bd_net -net IF_ID_0_PredTaken_D [get_bd_pins ID_EX_0/PredTaken_D] [get_bd_pins IF_ID_0/PredTaken_D]
   connect_bd_net -net IF_ID_0_PredTarget_D [get_bd_pins ID_EX_0/PredTarget_D] [get_bd_pins IF_ID_0/PredTarget_D]
-  connect_bd_net -net IF_ID_0_instr_D [get_bd_pins IF_ID_0/instr_D] [get_bd_pins ImmGen_0/instr] [get_bd_pins xlslice_0/Din] [get_bd_pins xlslice_1/Din] [get_bd_pins xlslice_2/Din] [get_bd_pins xlslice_3/Din] [get_bd_pins xlslice_4/Din] [get_bd_pins xlslice_5/Din]
+  connect_bd_net -net IF_ID_0_instr_D [get_bd_pins IF_ID_0/instr_D] [get_bd_pins ImmGen_0/instr] [get_bd_pins xlslice_0/Din] [get_bd_pins xlslice_1/Din] [get_bd_pins xlslice_2/Din] [get_bd_pins xlslice_3/Din] [get_bd_pins xlslice_4/Din] [get_bd_pins xlslice_5/Din] [get_bd_pins xlslice_6/Din]
   connect_bd_net -net ImmGen_0_Imm [get_bd_pins DataMux_0/Imm_D] [get_bd_pins ImmGen_0/Imm]
   connect_bd_net -net InstrMem_0_instr [get_bd_pins Branch_0/instr_F] [get_bd_pins IF_ID_0/instr_F] [get_bd_pins InstrMem_0/instr]
   connect_bd_net -net NPC_0_next_pc [get_bd_pins NPC_0/next_pc] [get_bd_pins PC_0/next_pc]
@@ -552,9 +554,9 @@ proc create_root_design { parentCell } {
   connect_bd_net -net RegisterFiles_0_rd1 [get_bd_pins DataMux_0/D1_D] [get_bd_pins RegisterFiles_0/rd1]
   connect_bd_net -net RegisterFiles_0_rd2 [get_bd_pins DataMux_0/D2_D] [get_bd_pins RegisterFiles_0/rd2]
   connect_bd_net -net clk_100MHz_1 [get_bd_ports clk_100MHz] [get_bd_pins InstrMem_0/clk] [get_bd_pins clk_wiz/clk_in1]
-  connect_bd_net -net clk_wiz_clk_out1 [get_bd_ports cpu_clk] [get_bd_pins Branch_0/clk] [get_bd_pins ID_EX_0/clk] [get_bd_pins IF_ID_0/clk] [get_bd_pins PC_0/clk] [get_bd_pins Pref_Counter_0/clk] [get_bd_pins RegisterFiles_0/clk] [get_bd_pins clk_wiz/clk_out1] [get_bd_pins data_bus_mem_0/clk] [get_bd_pins ex_mem_reg_0/clk] [get_bd_pins mem_wb_reg_0/clk] [get_bd_pins rst_clk_wiz_100M/slowest_sync_clk]
+  connect_bd_net -net clk_wiz_clk_out1 [get_bd_ports cpu_clk] [get_bd_pins Branch_0/clk] [get_bd_pins HazardUnit_0/clk] [get_bd_pins ID_EX_0/clk] [get_bd_pins IF_ID_0/clk] [get_bd_pins PC_0/clk] [get_bd_pins Pref_Counter_0/clk] [get_bd_pins RegisterFiles_0/clk] [get_bd_pins clk_wiz/clk_out1] [get_bd_pins data_bus_mem_0/clk] [get_bd_pins ex_mem_reg_0/clk] [get_bd_pins mem_wb_reg_0/clk] [get_bd_pins rst_clk_wiz_100M/slowest_sync_clk]
   connect_bd_net -net clk_wiz_locked [get_bd_pins clk_wiz/locked] [get_bd_pins rst_clk_wiz_100M/dcm_locked]
-  connect_bd_net -net cpu_reset [get_bd_pins Branch_0/rst] [get_bd_pins ID_EX_0/rst] [get_bd_pins IF_ID_0/rst] [get_bd_pins PC_0/rst] [get_bd_pins Pref_Counter_0/rst] [get_bd_pins RegisterFiles_0/rst] [get_bd_pins data_bus_mem_0/rst] [get_bd_pins ex_mem_reg_0/rst] [get_bd_pins mem_stage_0/rst] [get_bd_pins mem_wb_reg_0/rst] [get_bd_pins rst_clk_wiz_100M/peripheral_reset] [get_bd_pins wb_stage_0/rst]
+  connect_bd_net -net cpu_reset [get_bd_pins Branch_0/rst] [get_bd_pins HazardUnit_0/rst] [get_bd_pins ID_EX_0/rst] [get_bd_pins IF_ID_0/rst] [get_bd_pins PC_0/rst] [get_bd_pins Pref_Counter_0/rst] [get_bd_pins RegisterFiles_0/rst] [get_bd_pins data_bus_mem_0/rst] [get_bd_pins ex_mem_reg_0/rst] [get_bd_pins mem_stage_0/rst] [get_bd_pins mem_wb_reg_0/rst] [get_bd_pins rst_clk_wiz_100M/peripheral_reset] [get_bd_pins wb_stage_0/rst]
   connect_bd_net -net data_bus_mem_0_addr_error_m [get_bd_pins data_bus_mem_0/addr_error_m] [get_bd_pins mem_stage_0/addr_error_m]
   connect_bd_net -net data_bus_mem_0_dmem_rsp_rdata [get_bd_pins data_bus_mem_0/dmem_rsp_rdata] [get_bd_pins mem_stage_0/dmem_rsp_rdata]
   connect_bd_net -net ex_mem_reg_0_ALUOut_M [get_bd_pins Branch_0/ALUOut_M] [get_bd_pins ex_mem_reg_0/ALUOut_M] [get_bd_pins mem_stage_0/ALUOut_M] [get_bd_pins mem_wb_reg_0/ALUOut_M] [get_bd_pins mux_2_1_2/data1]
@@ -613,13 +615,14 @@ proc create_root_design { parentCell } {
   connect_bd_net -net wb_stage_0_wd3 [get_bd_pins DataMux_0/Write_Back] [get_bd_pins RegisterFiles_0/wd3] [get_bd_pins wb_stage_0/wd3]
   connect_bd_net -net wb_stage_0_we3 [get_bd_pins RegisterFiles_0/we] [get_bd_pins wb_stage_0/we3]
   connect_bd_net -net xlconstant_0_dout [get_bd_pins ex_mem_reg_0/flush] [get_bd_pins ex_mem_reg_0/hold] [get_bd_pins mem_stage_0/hold_m] [get_bd_pins mem_wb_reg_0/flush] [get_bd_pins mem_wb_reg_0/hold] [get_bd_pins xlconstant_0/dout]
-  connect_bd_net -net xlconstant_1_dout [get_bd_pins ex_mem_reg_0/fault_code_e] [get_bd_pins xlconstant_1/dout]
+  connect_bd_net -net xlconstant_1_dout [get_bd_pins HazardUnit_0/fault_code_E] [get_bd_pins ID_EX_0/fault_code_E] [get_bd_pins ex_mem_reg_0/fault_code_e]
   connect_bd_net -net xlslice_0_Dout [get_bd_pins ControlUnit_0/func3] [get_bd_pins ID_EX_0/func3_D] [get_bd_pins xlslice_0/Dout]
   connect_bd_net -net xlslice_1_Dout [get_bd_pins ID_EX_0/rd_D] [get_bd_pins xlslice_1/Dout]
   connect_bd_net -net xlslice_2_Dout [get_bd_pins HazardUnit_0/rs2_D] [get_bd_pins RegisterFiles_0/addr2] [get_bd_pins xlslice_2/Dout]
   connect_bd_net -net xlslice_3_Dout [get_bd_pins HazardUnit_0/rs1_D] [get_bd_pins RegisterFiles_0/addr1] [get_bd_pins xlslice_3/Dout]
   connect_bd_net -net xlslice_4_Dout [get_bd_pins ControlUnit_0/op] [get_bd_pins xlslice_4/Dout]
   connect_bd_net -net xlslice_5_Dout [get_bd_pins ControlUnit_0/func7] [get_bd_pins xlslice_5/Dout]
+  connect_bd_net -net xlslice_6_Dout [get_bd_pins ControlUnit_0/instr20] [get_bd_pins xlslice_6/Dout]
 
   # Create address segments
 

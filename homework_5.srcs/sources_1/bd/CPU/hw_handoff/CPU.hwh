@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Dec 27 16:01:15 2026" VIVADOVERSION="2019.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun Dec 27 16:58:44 2026" VIVADOVERSION="2019.1">
 
   <SYSTEMINFO ARCH="artix7" DEVICE="7a35t" NAME="CPU" PACKAGE="cpg236" SPEEDGRADE="-1"/>
 
@@ -314,6 +314,11 @@
             <CONNECTION INSTANCE="xlslice_5" PORT="Dout"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" NAME="instr20" SIGIS="undef" SIGNAME="xlslice_6_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="xlslice_6" PORT="Dout"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="1" NAME="PCSel" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_PCSel">
           <CONNECTIONS>
             <CONNECTION INSTANCE="DataMux_0" PORT="PCSel_D"/>
@@ -362,6 +367,11 @@
         <PORT DIR="O" NAME="ALUSrc" SIGIS="undef" SIGNAME="ControlUnit_0_ALUSrc">
           <CONNECTIONS>
             <CONNECTION INSTANCE="DataMux_0" PORT="ALUSrc_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="fault_code" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_fault_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="fault_code_D"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -454,6 +464,16 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" SIGIS="rst" SIGNAME="rst_clk_wiz_100M_peripheral_reset">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_clk_wiz_100M" PORT="peripheral_reset"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" NAME="Redirect" SIGIS="undef" SIGNAME="Branch_0_Redirect">
           <CONNECTIONS>
             <CONNECTION INSTANCE="Branch_0" PORT="Redirect"/>
@@ -504,6 +524,11 @@
             <CONNECTION INSTANCE="wb_stage_0" PORT="a3"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault_code_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_fault_code_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="fault_code_E"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" NAME="flush_D" SIGIS="undef" SIGNAME="HazardUnit_0_flush_D">
           <CONNECTIONS>
             <CONNECTION INSTANCE="IF_ID_0" PORT="flush"/>
@@ -521,6 +546,7 @@
             <CONNECTION INSTANCE="Branch_0" PORT="stall"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" NAME="halted" SIGIS="undef"/>
         <PORT DIR="O" LEFT="1" NAME="forwardA_D" RIGHT="0" SIGIS="undef" SIGNAME="HazardUnit_0_forwardA_D">
           <CONNECTIONS>
             <CONNECTION INSTANCE="DataMux_0" PORT="forward_A"/>
@@ -646,6 +672,11 @@
             <CONNECTION INSTANCE="IF_ID_0" PORT="PC_plus_4_D"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" LEFT="3" NAME="fault_code_D" RIGHT="0" SIGIS="undef" SIGNAME="ControlUnit_0_fault_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="fault_code"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" NAME="Jalr_E" SIGIS="undef" SIGNAME="ID_EX_0_Jalr_E">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="Jalr_E"/>
@@ -747,6 +778,12 @@
             <CONNECTION INSTANCE="Branch_0" PORT="PC_plus_4_E"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="3" NAME="fault_code_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_fault_code_E">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="fault_code_e"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="fault_code_E"/>
+          </CONNECTIONS>
+        </PORT>
       </PORTS>
       <BUSINTERFACES/>
     </MODULE>
@@ -817,6 +854,7 @@
             <CONNECTION INSTANCE="xlslice_2" PORT="Din"/>
             <CONNECTION INSTANCE="xlslice_1" PORT="Din"/>
             <CONNECTION INSTANCE="ImmGen_0" PORT="instr"/>
+            <CONNECTION INSTANCE="xlslice_6" PORT="Din"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="PredTarget_D" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_PredTarget_D">
@@ -1734,6 +1772,7 @@
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="clk"/>
             <CONNECTION INSTANCE="ID_EX_0" PORT="clk"/>
             <CONNECTION INSTANCE="Pref_Counter_0" PORT="clk"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="locked" SIGIS="undef" SIGNAME="clk_wiz_locked">
@@ -1931,9 +1970,9 @@
             <CONNECTION INSTANCE="ID_EX_0" PORT="func3_E"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="fault_code_e" RIGHT="0" SIGIS="undef" SIGNAME="xlconstant_1_dout">
+        <PORT DIR="I" LEFT="3" NAME="fault_code_e" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_fault_code_E">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="xlconstant_1" PORT="dout"/>
+            <CONNECTION INSTANCE="ID_EX_0" PORT="fault_code_E"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="PC_E" RIGHT="0" SIGIS="undef" SIGNAME="ID_EX_0_PC_E">
@@ -2361,6 +2400,7 @@
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="rst"/>
             <CONNECTION INSTANCE="ID_EX_0" PORT="rst"/>
             <CONNECTION INSTANCE="Pref_Counter_0" PORT="rst"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rst"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="0" NAME="interconnect_aresetn" RIGHT="0" SIGIS="rst"/>
@@ -2427,8 +2467,8 @@
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="a3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_a3">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_W"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr3"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rd_W"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="31" NAME="wd3" RIGHT="0" SIGIS="undef" SIGNAME="wb_stage_0_wd3">
@@ -2456,23 +2496,6 @@
             <CONNECTION INSTANCE="mem_stage_0" PORT="hold_m"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="flush"/>
             <CONNECTION INSTANCE="ex_mem_reg_0" PORT="hold"/>
-          </CONNECTIONS>
-        </PORT>
-      </PORTS>
-      <BUSINTERFACES/>
-    </MODULE>
-    <MODULE COREREVISION="6" FULLNAME="/xlconstant_1" HWVERSION="1.1" INSTANCE="xlconstant_1" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlconstant" VLNV="xilinx.com:ip:xlconstant:1.1">
-      <DOCUMENTS/>
-      <PARAMETERS>
-        <PARAMETER NAME="CONST_WIDTH" VALUE="4"/>
-        <PARAMETER NAME="CONST_VAL" VALUE="0x0"/>
-        <PARAMETER NAME="Component_Name" VALUE="CPU_xlconstant_1_0"/>
-        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
-      </PARAMETERS>
-      <PORTS>
-        <PORT DIR="O" LEFT="3" NAME="dout" RIGHT="0" SIGIS="undef" SIGNAME="xlconstant_1_dout">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="ex_mem_reg_0" PORT="fault_code_e"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2545,8 +2568,8 @@
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_2_Dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs2_D"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr2"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs2_D"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2570,8 +2593,8 @@
         </PORT>
         <PORT DIR="O" LEFT="4" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_3_Dout">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs1_D"/>
             <CONNECTION INSTANCE="RegisterFiles_0" PORT="addr1"/>
+            <CONNECTION INSTANCE="HazardUnit_0" PORT="rs1_D"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2620,6 +2643,30 @@
         <PORT DIR="O" LEFT="0" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_5_Dout">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ControlUnit_0" PORT="func7"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="2" FULLNAME="/xlslice_6" HWVERSION="1.0" INSTANCE="xlslice_6" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="xlslice" VLNV="xilinx.com:ip:xlslice:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="DIN_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="DIN_FROM" VALUE="20"/>
+        <PARAMETER NAME="DIN_TO" VALUE="20"/>
+        <PARAMETER NAME="Component_Name" VALUE="CPU_xlslice_6_0"/>
+        <PARAMETER NAME="DOUT_WIDTH" VALUE="1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="31" NAME="Din" RIGHT="0" SIGIS="undef" SIGNAME="IF_ID_0_instr_D">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="IF_ID_0" PORT="instr_D"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="0" NAME="Dout" RIGHT="0" SIGIS="undef" SIGNAME="xlslice_6_Dout">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="ControlUnit_0" PORT="instr20"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>

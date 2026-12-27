@@ -1,6 +1,6 @@
 /*
  * Basys3 RV32I 冒泡排序 + VGA 演示
- * 编译: RV32I / ILP32，裸机无 C 库，代码不能超过 4096 条指令。
+ * 编译: RV32I / ILP32，裸机无 C 库，代码不能超过 512 条指令。
  *
  * STATUS 字母显示:
  *   0 IDLE, 1 INIT, 2 SORTING, 3 VERIFY, 4 DONE PASS, 5 DONE FAIL

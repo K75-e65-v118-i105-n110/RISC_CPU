@@ -39,11 +39,18 @@ module Pref_Counter(
 
     reg [31:0] redirect_count;
     reg Branch,Jal,Jalr,Redirect_post;
-    always @(clk) begin
-        Branch <= Branch_E;
-        Jal <= Jal_E;
-        Jalr <= Jalr_E;
-        Redirect_post <= Redirect;
+    always @(posedge clk) begin
+        if(rst) begin
+            Branch <= 1'b0;
+            Jal <= 1'b0;
+            Jalr <= 1'b0;
+            Redirect_post <= 1'b0;
+        end else begin
+            Branch <= Branch_E;
+            Jal <= Jal_E;
+            Jalr <= Jalr_E;
+            Redirect_post <= Redirect;
+        end
     end
 
     wire pred_event = Branch || Jal || Jalr;

@@ -1,24 +1,24 @@
 
 Discarded input sections
 
- .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
- .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
- .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+ .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccgbOmAe.o
+ .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccgbOmAe.o
+ .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccgbOmAe.o
  .riscv.attributes
-                0x00000000       0x1a C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
- .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
- .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
- .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
- .comment       0x00000000       0x30 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+                0x00000000       0x1a C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccgbOmAe.o
+ .text          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
+ .data          0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
+ .bss           0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
+ .comment       0x00000000       0x30 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
  .note.GNU-stack
-                0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+                0x00000000        0x0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
  .riscv.attributes
-                0x00000000       0x1c C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+                0x00000000       0x1c C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
 
 Memory Configuration
 
 Name             Origin             Length             Attributes
-IMEM             0x00000000         0x00004000         xr
+IMEM             0x00000000         0x00000800         xr
 *default*        0x00000000         0xffffffff
 
 Linker script and memory map
@@ -26,11 +26,11 @@ Linker script and memory map
 
 .text           0x00000000       0xf4
  *(.text.start)
- .text.start    0x00000000       0x14 C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
+ .text.start    0x00000000       0x14 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccgbOmAe.o
                 0x00000000                _start
  *(.text .text.*)
  .text.startup.main
-                0x00000014       0xe0 C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+                0x00000014       0xe0 C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
                 0x00000014                main
 
 .rodata
@@ -44,7 +44,7 @@ Linker script and memory map
  *(.note .note.*)
  *(.eh_frame .eh_frame.*)
  *(.riscv.attributes)
-                0x00000001                        ASSERT (((SIZEOF (.text) + SIZEOF (.rodata)) <= 0x4000), Program exceeds 4096 instructions (16 KiB))
-LOAD C:\Users\27043\AppData\Local\Temp\ccWbuU9y.o
-LOAD C:\Users\27043\AppData\Local\Temp\ccLK6zhl.o
+                0x00000001                        ASSERT (((SIZEOF (.text) + SIZEOF (.rodata)) <= 0x800), Program exceeds 512 instructions (2 KiB))
+LOAD C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccgbOmAe.o
+LOAD C:\Users\27043\AppData\Local\Temp\dsh-X1tiQm\ccyjMnSo.o
 OUTPUT(firmware.elf elf32-littleriscv)

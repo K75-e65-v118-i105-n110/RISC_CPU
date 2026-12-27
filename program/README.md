@@ -56,7 +56,15 @@ _start:
 
 链接脚本把程序放在 `0x00000000`，长度限制 2 KiB（512 条 32 位指令）。
 编译完成后会逐条检查机器码：必须是 32 位指令且 opcode 属于 LUI/AUIPC/JAL/JALR/
-BRANCH/LOAD/STORE/OP-IMM/OP；发现压缩指令或扩展指令编码会报错并拒绝发送。
+BRANCH/LOAD/STORE/OP-IMM/OP/SYSTEM；其中 SYSTEM 目前只允许 `ECALL`（`0x00000073`）
+和 `EBREAK`（`0x00100073`）。发现压缩指令、CSR 指令或其他扩展指令编码会报错并拒绝发送。
+
+当前 CPU 对这两条指令的实现是停机请求，不是完整异常/调试机制：
+
+- `ECALL`、`EBREAK` 到达 EX 后，`HazardUnit` 会锁存 `halted` 并冻结 PC/后续流水线，直到复位；
+- 它们不写寄存器、不写数据内存，`fault_code` 分别为 `FAULT_ECALL`、`FAULT_EBREAK`；
+- 没有 `mtvec` 异常入口，也不会自动 `mret` 返回；
+- `FENCE`/`FENCE.I` 尚未实现，仍会被 CPU 判为非法指令，编译脚本也会拒绝。
 
 ## 硬件内存模型和编程限制
 

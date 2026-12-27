@@ -1,4 +1,4 @@
-// (c) Copyright 1995-2014 Xilinx, Inc. All rights reserved.
+// (c) Copyright 1995-2026 Xilinx, Inc. All rights reserved.
 // 
 // This file contains confidential and proprietary information
 // of Xilinx, Inc. and is protected under U.S. and
@@ -47,21 +47,26 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:ip:xlconstant:1.1
-// IP Revision: 1
+// IP VLNV: xilinx.com:ip:xlslice:1.0
+// IP Revision: 2
 
-#ifndef _CPU_xlconstant_1_0_H_
-#define _CPU_xlconstant_1_0_H_
+`timescale 1ns/1ps
 
-#include "xlconstant_v1_1_6.h"
-#include "systemc.h"
-class CPU_xlconstant_1_0 : public sc_module {
-  public:
-xlconstant_v1_1_6<4,0000> mod;
-  sc_out< sc_bv<4> > dout;
-CPU_xlconstant_1_0 (sc_core::sc_module_name name) :sc_module(name), mod("mod") {
-    mod.dout(dout);
-  }
-};
+(* DowngradeIPIdentifiedWarnings = "yes" *)
+module CPU_xlslice_6_0 (
+  Din,
+  Dout
+);
 
-#endif
+input wire [31 : 0] Din;
+output wire [0 : 0] Dout;
+
+  xlslice_v1_0_2_xlslice #(
+    .DIN_WIDTH(32),
+    .DIN_FROM(20),
+    .DIN_TO(20)
+  ) inst (
+    .Din(Din),
+    .Dout(Dout)
+  );
+endmodule

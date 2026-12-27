@@ -47,22 +47,27 @@
 // DO NOT MODIFY THIS FILE.
 
 
-// IP VLNV: xilinx.com:ip:xlconstant:1.1
-// IP Revision: 6
+// IP VLNV: xilinx.com:ip:xlslice:1.0
+// IP Revision: 2
 
-`timescale 1ns/1ps
-
+(* X_CORE_INFO = "xlslice_v1_0_2_xlslice,Vivado 2019.1" *)
+(* CHECK_LICENSE_TYPE = "CPU_xlslice_6_0,xlslice_v1_0_2_xlslice,{}" *)
+(* CORE_GENERATION_INFO = "CPU_xlslice_6_0,xlslice_v1_0_2_xlslice,{x_ipProduct=Vivado 2019.1,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlslice,x_ipVersion=1.0,x_ipCoreRevision=2,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DIN_WIDTH=32,DIN_FROM=20,DIN_TO=20}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
-module CPU_xlconstant_1_0 (
-  dout
+module CPU_xlslice_6_0 (
+  Din,
+  Dout
 );
 
-output wire [3 : 0] dout;
+input wire [31 : 0] Din;
+output wire [0 : 0] Dout;
 
-  xlconstant_v1_1_6_xlconstant #(
-    .CONST_WIDTH(4),
-    .CONST_VAL('H0)
+  xlslice_v1_0_2_xlslice #(
+    .DIN_WIDTH(32),
+    .DIN_FROM(20),
+    .DIN_TO(20)
   ) inst (
-    .dout(dout)
+    .Din(Din),
+    .Dout(Dout)
   );
 endmodule
