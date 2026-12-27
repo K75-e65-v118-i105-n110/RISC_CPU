@@ -1,7 +1,7 @@
 -- Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
--- Date        : Tue Dec 22 17:38:45 2026
+-- Date        : Sun Dec 27 17:19:19 2026
 -- Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_ID_EX_0_0/CPU_ID_EX_0_0_sim_netlist.vhdl
@@ -33,9 +33,8 @@ entity CPU_ID_EX_0_0_ID_EX is
     func3_E : out STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_E : out STD_LOGIC_VECTOR ( 31 downto 0 );
     rd_E : out STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs1_E : out STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs2_E : out STD_LOGIC_VECTOR ( 4 downto 0 );
     PC_plus_4_E : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    fault_code_E : out STD_LOGIC_VECTOR ( 3 downto 0 );
     Jalr_D : in STD_LOGIC;
     clk : in STD_LOGIC;
     Jal_D : in STD_LOGIC;
@@ -54,9 +53,8 @@ entity CPU_ID_EX_0_0_ID_EX is
     func3_D : in STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_D : in STD_LOGIC_VECTOR ( 31 downto 0 );
     rd_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs1_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs2_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
     PC_plus_4_D : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    fault_code_D : in STD_LOGIC_VECTOR ( 3 downto 0 );
     rst : in STD_LOGIC;
     flush : in STD_LOGIC
   );
@@ -1964,6 +1962,38 @@ RegWrite_E_reg: unisim.vcomponents.FDRE
       Q => SrcB_E(9),
       R => Jalr_E_i_1_n_0
     );
+\fault_code_E_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => '1',
+      D => fault_code_D(0),
+      Q => fault_code_E(0),
+      R => Jalr_E_i_1_n_0
+    );
+\fault_code_E_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => '1',
+      D => fault_code_D(1),
+      Q => fault_code_E(1),
+      R => Jalr_E_i_1_n_0
+    );
+\fault_code_E_reg[2]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => '1',
+      D => fault_code_D(2),
+      Q => fault_code_E(2),
+      R => Jalr_E_i_1_n_0
+    );
+\fault_code_E_reg[3]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => '1',
+      D => fault_code_D(3),
+      Q => fault_code_E(3),
+      R => Jalr_E_i_1_n_0
+    );
 \func3_E_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => clk,
@@ -2028,86 +2058,6 @@ RegWrite_E_reg: unisim.vcomponents.FDRE
       Q => rd_E(4),
       R => Jalr_E_i_1_n_0
     );
-\rs1_E_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs1_D(0),
-      Q => rs1_E(0),
-      R => Jalr_E_i_1_n_0
-    );
-\rs1_E_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs1_D(1),
-      Q => rs1_E(1),
-      R => Jalr_E_i_1_n_0
-    );
-\rs1_E_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs1_D(2),
-      Q => rs1_E(2),
-      R => Jalr_E_i_1_n_0
-    );
-\rs1_E_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs1_D(3),
-      Q => rs1_E(3),
-      R => Jalr_E_i_1_n_0
-    );
-\rs1_E_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs1_D(4),
-      Q => rs1_E(4),
-      R => Jalr_E_i_1_n_0
-    );
-\rs2_E_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs2_D(0),
-      Q => rs2_E(0),
-      R => Jalr_E_i_1_n_0
-    );
-\rs2_E_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs2_D(1),
-      Q => rs2_E(1),
-      R => Jalr_E_i_1_n_0
-    );
-\rs2_E_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs2_D(2),
-      Q => rs2_E(2),
-      R => Jalr_E_i_1_n_0
-    );
-\rs2_E_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs2_D(3),
-      Q => rs2_E(3),
-      R => Jalr_E_i_1_n_0
-    );
-\rs2_E_reg[4]\: unisim.vcomponents.FDRE
-     port map (
-      C => clk,
-      CE => '1',
-      D => rs2_D(4),
-      Q => rs2_E(4),
-      R => Jalr_E_i_1_n_0
-    );
 end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -2135,9 +2085,8 @@ entity CPU_ID_EX_0_0 is
     func3_D : in STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_D : in STD_LOGIC_VECTOR ( 31 downto 0 );
     rd_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs1_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs2_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
     PC_plus_4_D : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    fault_code_D : in STD_LOGIC_VECTOR ( 3 downto 0 );
     Jalr_E : out STD_LOGIC;
     Jal_E : out STD_LOGIC;
     Branch_E : out STD_LOGIC;
@@ -2155,9 +2104,8 @@ entity CPU_ID_EX_0_0 is
     func3_E : out STD_LOGIC_VECTOR ( 2 downto 0 );
     PC_E : out STD_LOGIC_VECTOR ( 31 downto 0 );
     rd_E : out STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs1_E : out STD_LOGIC_VECTOR ( 4 downto 0 );
-    rs2_E : out STD_LOGIC_VECTOR ( 4 downto 0 );
-    PC_plus_4_E : out STD_LOGIC_VECTOR ( 31 downto 0 )
+    PC_plus_4_E : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    fault_code_E : out STD_LOGIC_VECTOR ( 3 downto 0 )
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of CPU_ID_EX_0_0 : entity is true;
@@ -2214,15 +2162,13 @@ inst: entity work.CPU_ID_EX_0_0_ID_EX
       SrcB_D(31 downto 0) => SrcB_D(31 downto 0),
       SrcB_E(31 downto 0) => SrcB_E(31 downto 0),
       clk => clk,
+      fault_code_D(3 downto 0) => fault_code_D(3 downto 0),
+      fault_code_E(3 downto 0) => fault_code_E(3 downto 0),
       flush => flush,
       func3_D(2 downto 0) => func3_D(2 downto 0),
       func3_E(2 downto 0) => func3_E(2 downto 0),
       rd_D(4 downto 0) => rd_D(4 downto 0),
       rd_E(4 downto 0) => rd_E(4 downto 0),
-      rs1_D(4 downto 0) => rs1_D(4 downto 0),
-      rs1_E(4 downto 0) => rs1_E(4 downto 0),
-      rs2_D(4 downto 0) => rs2_D(4 downto 0),
-      rs2_E(4 downto 0) => rs2_E(4 downto 0),
       rst => rst
     );
 end STRUCTURE;

@@ -41,9 +41,8 @@ module ID_EX(
     input [2:0] func3_D,
     input [31:0] PC_D,
     input [4:0] rd_D,
-    input [4:0] rs1_D,
-    input [4:0] rs2_D,
     input [31:0] PC_plus_4_D,
+    input [3:0] fault_code_D,
     output reg Jalr_E,
     output reg Jal_E,
     output reg Branch_E,
@@ -61,9 +60,8 @@ module ID_EX(
     output reg [2:0] func3_E,
     output reg [31:0] PC_E,
     output reg [4:0] rd_E,
-    output reg [4:0] rs1_E,
-    output reg [4:0] rs2_E,
-    output reg [31:0] PC_plus_4_E
+    output reg [31:0] PC_plus_4_E,
+    output reg [3:0] fault_code_E
     );
 
     always @(posedge clk) begin
@@ -85,9 +83,8 @@ module ID_EX(
             func3_E <= 3'd0;
             PC_E <= 32'd0;
             rd_E <= 5'd0;
-            rs1_E <= 5'd0;
-            rs2_E <= 5'd0;
             PC_plus_4_E <= 32'd0;
+            fault_code_E <= 4'd0;
         end else begin
             Jalr_E <= Jalr_D;
             Jal_E <= Jal_D;
@@ -106,9 +103,8 @@ module ID_EX(
             func3_E <= func3_D;
             PC_E <= PC_D;
             rd_E <= rd_D;
-            rs1_E <= rs1_D;
-            rs2_E <= rs2_D;
             PC_plus_4_E <= PC_plus_4_D;
+            fault_code_E <= fault_code_D;
         end
     end
 endmodule

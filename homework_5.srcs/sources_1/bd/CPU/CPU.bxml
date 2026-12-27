@@ -2,10 +2,10 @@
 <Root MajorVersion="0" MinorVersion="37">
   <CompositeFile CompositeFileTopName="CPU" CanBeSetAsTop="false" CanDisplayChildGraph="true">
     <Description>Composite Fileset</Description>
-    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1797932273"/>
-    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1797932273"/>
-    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1797932273"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1797932273"/>
+    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1798363164"/>
+    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1798363164"/>
+    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1798363164"/>
+    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1798363164"/>
     <FileCollection Name="SOURCES" Type="SOURCES">
       <File Name="ip\CPU_Branch_0_0\CPU_Branch_0_0.xci" Type="IP">
         <Instance HierarchyPath="Branch_0"/>
@@ -191,14 +191,6 @@
         <UsedIn Val="IMPLEMENTATION"/>
         <UsedIn Val="SIMULATION"/>
       </File>
-      <File Name="ip\CPU_ram_adapter_0_0\CPU_ram_adapter_0_0.xci" Type="IP">
-        <Instance HierarchyPath="ram_adapter_0"/>
-        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-      </File>
       <File Name="ip\CPU_mux_2_1_2_0\CPU_mux_2_1_2_0.xci" Type="IP">
         <Instance HierarchyPath="mux_2_1_2"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
@@ -209,14 +201,6 @@
       </File>
       <File Name="ip\CPU_xlconstant_0_0\CPU_xlconstant_0_0.xci" Type="IP">
         <Instance HierarchyPath="xlconstant_0"/>
-        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
-        <Library Name="xil_defaultlib"/>
-        <UsedIn Val="SYNTHESIS"/>
-        <UsedIn Val="IMPLEMENTATION"/>
-        <UsedIn Val="SIMULATION"/>
-      </File>
-      <File Name="ip\CPU_xlconstant_1_0\CPU_xlconstant_1_0.xci" Type="IP">
-        <Instance HierarchyPath="xlconstant_1"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>
@@ -241,6 +225,30 @@
       </File>
       <File Name="ip\CPU_alu_0_0\CPU_alu_0_0.xci" Type="IP">
         <Instance HierarchyPath="alu_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\CPU_data_bus_mem_0_0_1\CPU_data_bus_mem_0_0.xci" Type="IP">
+        <Instance HierarchyPath="data_bus_mem_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\CPU_Pref_Counter_0_0\CPU_Pref_Counter_0_0.xci" Type="IP">
+        <Instance HierarchyPath="Pref_Counter_0"/>
+        <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
+        <Library Name="xil_defaultlib"/>
+        <UsedIn Val="SYNTHESIS"/>
+        <UsedIn Val="IMPLEMENTATION"/>
+        <UsedIn Val="SIMULATION"/>
+      </File>
+      <File Name="ip\CPU_xlslice_6_0\CPU_xlslice_6_0.xci" Type="IP">
+        <Instance HierarchyPath="xlslice_6"/>
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="true" IsStatusTracked="true"/>
         <Library Name="xil_defaultlib"/>
         <UsedIn Val="SYNTHESIS"/>

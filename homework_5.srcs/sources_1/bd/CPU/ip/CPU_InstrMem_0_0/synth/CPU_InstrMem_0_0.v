@@ -52,22 +52,36 @@
 
 (* X_CORE_INFO = "InstrMem,Vivado 2019.1" *)
 (* CHECK_LICENSE_TYPE = "CPU_InstrMem_0_0,InstrMem,{}" *)
-(* CORE_GENERATION_INFO = "CPU_InstrMem_0_0,InstrMem,{x_ipProduct=Vivado 2019.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=InstrMem,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DEPTH=256,WIDTH=8}" *)
+(* CORE_GENERATION_INFO = "CPU_InstrMem_0_0,InstrMem,{x_ipProduct=Vivado 2019.1,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=InstrMem,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DEPTH=512,WIDTH=9}" *)
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module CPU_InstrMem_0_0 (
   PC,
-  instr
+  instr,
+  clk,
+  we,
+  waddr,
+  wdata
 );
 
 input wire [31 : 0] PC;
 output wire [31 : 0] instr;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, FREQ_HZ 100000000, PHASE 0.000, CLK_DOMAIN CPU_clk_100MHz, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
+input wire clk;
+input wire we;
+input wire [31 : 0] waddr;
+input wire [31 : 0] wdata;
 
   InstrMem #(
-    .DEPTH(256),
-    .WIDTH(8)
+    .DEPTH(512),
+    .WIDTH(9)
   ) inst (
     .PC(PC),
-    .instr(instr)
+    .instr(instr),
+    .clk(clk),
+    .we(we),
+    .waddr(waddr),
+    .wdata(wdata)
   );
 endmodule

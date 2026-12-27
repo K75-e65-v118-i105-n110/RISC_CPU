@@ -1,7 +1,7 @@
 // Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
-// Date        : Mon Dec 21 21:20:42 2026
+// Date        : Sun Dec 27 17:19:18 2026
 // Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_ControlUnit_0_0/CPU_ControlUnit_0_0_sim_netlist.v
@@ -19,6 +19,7 @@ module CPU_ControlUnit_0_0
    (op,
     func3,
     func7,
+    instr20,
     PCSel,
     JumpWrite,
     RegWrite,
@@ -28,10 +29,12 @@ module CPU_ControlUnit_0_0
     Jal,
     Jalr,
     ALUctl,
-    ALUSrc);
+    ALUSrc,
+    fault_code);
   input [6:0]op;
   input [2:0]func3;
   input func7;
+  input instr20;
   output [1:0]PCSel;
   output JumpWrite;
   output RegWrite;
@@ -42,189 +45,240 @@ module CPU_ControlUnit_0_0
   output Jalr;
   output [3:0]ALUctl;
   output ALUSrc;
+  output [3:0]fault_code;
 
+  wire \<const0> ;
   wire ALUSrc;
   wire [3:0]ALUctl;
   wire \ALUctl[3]_INST_0_i_1_n_0 ;
   wire Branch;
-  wire Branch_INST_0_i_1_n_0;
   wire Jal;
   wire Jalr;
   wire JumpWrite;
   wire MemWrite;
   wire MemtoReg;
-  wire MemtoReg_INST_0_i_1_n_0;
   wire [1:0]PCSel;
-  wire \PCSel[0]_INST_0_i_1_n_0 ;
   wire \PCSel[1]_INST_0_i_1_n_0 ;
   wire RegWrite;
+  wire [1:0]\^fault_code ;
+  wire \fault_code[0]_INST_0_i_1_n_0 ;
+  wire \fault_code[0]_INST_0_i_2_n_0 ;
+  wire \fault_code[0]_INST_0_i_3_n_0 ;
+  wire \fault_code[1]_INST_0_i_1_n_0 ;
   wire [2:0]func3;
   wire func7;
+  wire instr20;
   wire [6:0]op;
 
+  assign fault_code[3] = \<const0> ;
+  assign fault_code[2] = \<const0> ;
+  assign fault_code[1:0] = \^fault_code [1:0];
   LUT6 #(
-    .INIT(64'h04880400000C0404)) 
+    .INIT(64'h0000510010110101)) 
     ALUSrc_INST_0
-       (.I0(op[6]),
-        .I1(\PCSel[0]_INST_0_i_1_n_0 ),
-        .I2(op[3]),
-        .I3(op[4]),
-        .I4(op[5]),
-        .I5(op[2]),
+       (.I0(\PCSel[1]_INST_0_i_1_n_0 ),
+        .I1(op[3]),
+        .I2(op[2]),
+        .I3(op[5]),
+        .I4(op[4]),
+        .I5(op[6]),
         .O(ALUSrc));
   LUT6 #(
-    .INIT(64'h5A5AF45000000000)) 
+    .INIT(64'h2A822A800A800A80)) 
     \ALUctl[0]_INST_0 
-       (.I0(func3[2]),
-        .I1(op[5]),
-        .I2(func3[0]),
-        .I3(func7),
-        .I4(func3[1]),
-        .I5(\ALUctl[3]_INST_0_i_1_n_0 ),
+       (.I0(\ALUctl[3]_INST_0_i_1_n_0 ),
+        .I1(func3[1]),
+        .I2(func3[2]),
+        .I3(func3[0]),
+        .I4(op[5]),
+        .I5(func7),
         .O(ALUctl[0]));
   LUT4 #(
-    .INIT(16'hE000)) 
+    .INIT(16'hA800)) 
     \ALUctl[1]_INST_0 
-       (.I0(func3[0]),
-        .I1(func3[1]),
-        .I2(\ALUctl[3]_INST_0_i_1_n_0 ),
+       (.I0(\ALUctl[3]_INST_0_i_1_n_0 ),
+        .I1(func3[0]),
+        .I2(func3[1]),
         .I3(func3[2]),
         .O(ALUctl[1]));
   LUT4 #(
-    .INIT(16'h3020)) 
+    .INIT(16'h00A8)) 
     \ALUctl[2]_INST_0 
-       (.I0(func3[0]),
-        .I1(func3[1]),
-        .I2(\ALUctl[3]_INST_0_i_1_n_0 ),
-        .I3(func3[2]),
+       (.I0(\ALUctl[3]_INST_0_i_1_n_0 ),
+        .I1(func3[0]),
+        .I2(func3[2]),
+        .I3(func3[1]),
         .O(ALUctl[2]));
   LUT3 #(
-    .INIT(8'h40)) 
+    .INIT(8'h08)) 
     \ALUctl[3]_INST_0 
-       (.I0(func3[2]),
+       (.I0(\ALUctl[3]_INST_0_i_1_n_0 ),
         .I1(func3[1]),
-        .I2(\ALUctl[3]_INST_0_i_1_n_0 ),
+        .I2(func3[2]),
         .O(ALUctl[3]));
   LUT6 #(
-    .INIT(64'h0000100000000000)) 
+    .INIT(64'h0000000000080000)) 
     \ALUctl[3]_INST_0_i_1 
-       (.I0(op[2]),
-        .I1(op[3]),
-        .I2(op[0]),
-        .I3(op[1]),
-        .I4(op[6]),
-        .I5(op[4]),
-        .O(\ALUctl[3]_INST_0_i_1_n_0 ));
-  LUT5 #(
-    .INIT(32'h00004000)) 
-    Branch_INST_0
-       (.I0(op[2]),
-        .I1(Branch_INST_0_i_1_n_0),
-        .I2(op[6]),
-        .I3(op[5]),
-        .I4(op[4]),
-        .O(Branch));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT3 #(
-    .INIT(8'h08)) 
-    Branch_INST_0_i_1
        (.I0(op[1]),
         .I1(op[0]),
         .I2(op[3]),
-        .O(Branch_INST_0_i_1_n_0));
-  LUT2 #(
-    .INIT(4'h8)) 
-    Jal_INST_0
-       (.I0(JumpWrite),
-        .I1(op[3]),
-        .O(Jal));
-  LUT5 #(
-    .INIT(32'h20000000)) 
-    Jalr_INST_0
-       (.I0(op[2]),
-        .I1(op[4]),
-        .I2(op[5]),
         .I3(op[6]),
-        .I4(Branch_INST_0_i_1_n_0),
+        .I4(op[4]),
+        .I5(op[2]),
+        .O(\ALUctl[3]_INST_0_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000000000000020)) 
+    Branch_INST_0
+       (.I0(op[5]),
+        .I1(\PCSel[1]_INST_0_i_1_n_0 ),
+        .I2(op[6]),
+        .I3(op[3]),
+        .I4(op[2]),
+        .I5(op[4]),
+        .O(Branch));
+  GND GND
+       (.G(\<const0> ));
+  LUT6 #(
+    .INIT(64'h0040000000000000)) 
+    Jal_INST_0
+       (.I0(\PCSel[1]_INST_0_i_1_n_0 ),
+        .I1(op[6]),
+        .I2(op[2]),
+        .I3(op[4]),
+        .I4(op[5]),
+        .I5(op[3]),
+        .O(Jal));
+  LUT6 #(
+    .INIT(64'h0000000004000000)) 
+    Jalr_INST_0
+       (.I0(op[4]),
+        .I1(op[5]),
+        .I2(op[3]),
+        .I3(op[2]),
+        .I4(op[6]),
+        .I5(\PCSel[1]_INST_0_i_1_n_0 ),
         .O(Jalr));
   LUT6 #(
     .INIT(64'h2000000000000000)) 
     JumpWrite_INST_0
-       (.I0(op[2]),
+       (.I0(op[5]),
         .I1(op[4]),
-        .I2(op[5]),
+        .I2(op[2]),
         .I3(op[6]),
         .I4(op[1]),
         .I5(op[0]),
         .O(JumpWrite));
-  LUT3 #(
-    .INIT(8'h40)) 
+  LUT6 #(
+    .INIT(64'h0000000000010000)) 
     MemWrite_INST_0
-       (.I0(op[4]),
-        .I1(op[5]),
-        .I2(MemtoReg_INST_0_i_1_n_0),
+       (.I0(\PCSel[1]_INST_0_i_1_n_0 ),
+        .I1(op[3]),
+        .I2(op[6]),
+        .I3(op[4]),
+        .I4(op[5]),
+        .I5(op[2]),
         .O(MemWrite));
-  LUT3 #(
-    .INIT(8'h10)) 
+  LUT6 #(
+    .INIT(64'h0000000000000001)) 
     MemtoReg_INST_0
        (.I0(op[5]),
-        .I1(op[4]),
-        .I2(MemtoReg_INST_0_i_1_n_0),
-        .O(MemtoReg));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT5 #(
-    .INIT(32'h00000040)) 
-    MemtoReg_INST_0_i_1
-       (.I0(op[6]),
-        .I1(op[1]),
-        .I2(op[0]),
+        .I1(op[6]),
+        .I2(\PCSel[1]_INST_0_i_1_n_0 ),
         .I3(op[3]),
         .I4(op[2]),
-        .O(MemtoReg_INST_0_i_1_n_0));
+        .I5(op[4]),
+        .O(MemtoReg));
   LUT6 #(
-    .INIT(64'h0802000000400000)) 
+    .INIT(64'h0000000041000008)) 
     \PCSel[0]_INST_0 
-       (.I0(op[5]),
+       (.I0(op[4]),
         .I1(op[2]),
-        .I2(op[4]),
-        .I3(op[3]),
-        .I4(\PCSel[0]_INST_0_i_1_n_0 ),
-        .I5(op[6]),
+        .I2(op[3]),
+        .I3(op[5]),
+        .I4(op[6]),
+        .I5(\PCSel[1]_INST_0_i_1_n_0 ),
         .O(PCSel[0]));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
-  LUT2 #(
-    .INIT(4'h8)) 
-    \PCSel[0]_INST_0_i_1 
-       (.I0(op[0]),
-        .I1(op[1]),
-        .O(\PCSel[0]_INST_0_i_1_n_0 ));
-  LUT3 #(
-    .INIT(8'h80)) 
+  LUT6 #(
+    .INIT(64'h0000100000000000)) 
     \PCSel[1]_INST_0 
-       (.I0(op[5]),
-        .I1(op[2]),
-        .I2(\PCSel[1]_INST_0_i_1_n_0 ),
+       (.I0(op[3]),
+        .I1(op[6]),
+        .I2(op[4]),
+        .I3(op[5]),
+        .I4(\PCSel[1]_INST_0_i_1_n_0 ),
+        .I5(op[2]),
         .O(PCSel[1]));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
-  LUT5 #(
-    .INIT(32'h00400000)) 
+  LUT2 #(
+    .INIT(4'h7)) 
     \PCSel[1]_INST_0_i_1 
-       (.I0(op[6]),
-        .I1(op[1]),
-        .I2(op[0]),
-        .I3(op[3]),
-        .I4(op[4]),
+       (.I0(op[1]),
+        .I1(op[0]),
         .O(\PCSel[1]_INST_0_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'h0808000000F10000)) 
+    .INIT(64'h00000000080008F1)) 
     RegWrite_INST_0
        (.I0(op[2]),
         .I1(op[5]),
         .I2(op[4]),
-        .I3(op[3]),
-        .I4(\PCSel[0]_INST_0_i_1_n_0 ),
-        .I5(op[6]),
+        .I3(op[6]),
+        .I4(op[3]),
+        .I5(\PCSel[1]_INST_0_i_1_n_0 ),
         .O(RegWrite));
+  LUT5 #(
+    .INIT(32'hFFFFF700)) 
+    \fault_code[0]_INST_0 
+       (.I0(\fault_code[0]_INST_0_i_1_n_0 ),
+        .I1(op[5]),
+        .I2(op[2]),
+        .I3(\fault_code[0]_INST_0_i_2_n_0 ),
+        .I4(\fault_code[0]_INST_0_i_3_n_0 ),
+        .O(\^fault_code [0]));
+  LUT5 #(
+    .INIT(32'h55555557)) 
+    \fault_code[0]_INST_0_i_1 
+       (.I0(op[4]),
+        .I1(func3[0]),
+        .I2(func3[2]),
+        .I3(func3[1]),
+        .I4(instr20),
+        .O(\fault_code[0]_INST_0_i_1_n_0 ));
+  LUT4 #(
+    .INIT(16'hCFB8)) 
+    \fault_code[0]_INST_0_i_2 
+       (.I0(op[3]),
+        .I1(op[4]),
+        .I2(op[5]),
+        .I3(op[6]),
+        .O(\fault_code[0]_INST_0_i_2_n_0 ));
+  LUT6 #(
+    .INIT(64'h11F0FFFFFFFFFFFF)) 
+    \fault_code[0]_INST_0_i_3 
+       (.I0(op[5]),
+        .I1(op[4]),
+        .I2(op[3]),
+        .I3(op[2]),
+        .I4(op[1]),
+        .I5(op[0]),
+        .O(\fault_code[0]_INST_0_i_3_n_0 ));
+  LUT5 #(
+    .INIT(32'h00000080)) 
+    \fault_code[1]_INST_0 
+       (.I0(op[4]),
+        .I1(op[6]),
+        .I2(op[5]),
+        .I3(func3[2]),
+        .I4(\fault_code[1]_INST_0_i_1_n_0 ),
+        .O(\^fault_code [1]));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFF7)) 
+    \fault_code[1]_INST_0_i_1 
+       (.I0(op[0]),
+        .I1(op[1]),
+        .I2(func3[0]),
+        .I3(func3[1]),
+        .I4(op[3]),
+        .I5(op[2]),
+        .O(\fault_code[1]_INST_0_i_1_n_0 ));
 endmodule
 `ifndef GLBL
 `define GLBL

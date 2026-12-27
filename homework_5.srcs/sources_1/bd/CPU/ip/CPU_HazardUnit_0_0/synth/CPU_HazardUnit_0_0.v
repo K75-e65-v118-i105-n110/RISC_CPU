@@ -56,6 +56,8 @@
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module CPU_HazardUnit_0_0 (
+  clk,
+  rst,
   Redirect,
   rs1_D,
   rs2_D,
@@ -66,13 +68,21 @@ module CPU_HazardUnit_0_0 (
   RegWrite_M,
   RegWrite_W,
   rd_W,
+  fault_code_E,
   flush_D,
   flush_E,
   stall,
+  halted,
   forwardA_D,
   forwardB_D
 );
 
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME clk, ASSOCIATED_RESET rst, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN /clk_wiz_clk_out1, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 clk CLK" *)
+input wire clk;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME rst, POLARITY ACTIVE_HIGH, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 rst RST" *)
+input wire rst;
 input wire Redirect;
 input wire [4 : 0] rs1_D;
 input wire [4 : 0] rs2_D;
@@ -83,13 +93,17 @@ input wire MemtoReg_M;
 input wire RegWrite_M;
 input wire RegWrite_W;
 input wire [4 : 0] rd_W;
+input wire [3 : 0] fault_code_E;
 output wire flush_D;
 output wire flush_E;
 output wire stall;
+output wire halted;
 output wire [1 : 0] forwardA_D;
 output wire [1 : 0] forwardB_D;
 
   HazardUnit inst (
+    .clk(clk),
+    .rst(rst),
     .Redirect(Redirect),
     .rs1_D(rs1_D),
     .rs2_D(rs2_D),
@@ -100,9 +114,11 @@ output wire [1 : 0] forwardB_D;
     .RegWrite_M(RegWrite_M),
     .RegWrite_W(RegWrite_W),
     .rd_W(rd_W),
+    .fault_code_E(fault_code_E),
     .flush_D(flush_D),
     .flush_E(flush_E),
     .stall(stall),
+    .halted(halted),
     .forwardA_D(forwardA_D),
     .forwardB_D(forwardB_D)
   );

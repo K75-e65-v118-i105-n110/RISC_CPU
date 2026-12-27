@@ -1,7 +1,7 @@
 -- Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
--- Date        : Mon Dec 21 21:20:42 2026
+-- Date        : Sun Dec 27 15:01:44 2026
 -- Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_ImmGen_0_0/CPU_ImmGen_0_0_sim_netlist.vhdl
@@ -10,915 +10,6 @@
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
 -- Device      : xc7a35tcpg236-1
 -- --------------------------------------------------------------------------------
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-library UNISIM;
-use UNISIM.VCOMPONENTS.ALL;
-entity CPU_ImmGen_0_0_ImmGen is
-  port (
-    Imm : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    instr : in STD_LOGIC_VECTOR ( 31 downto 0 )
-  );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of CPU_ImmGen_0_0_ImmGen : entity is "ImmGen";
-end CPU_ImmGen_0_0_ImmGen;
-
-architecture STRUCTURE of CPU_ImmGen_0_0_ImmGen is
-  signal \Imm_reg[0]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[10]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[11]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[11]_i_2_n_0\ : STD_LOGIC;
-  signal \Imm_reg[11]_i_3_n_0\ : STD_LOGIC;
-  signal \Imm_reg[12]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[13]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[14]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[15]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[16]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[17]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[18]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[19]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[19]_i_2_n_0\ : STD_LOGIC;
-  signal \Imm_reg[1]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[20]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[21]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[22]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[23]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[24]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[25]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[26]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[27]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[28]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[29]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[2]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[30]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[31]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[31]_i_2_n_0\ : STD_LOGIC;
-  signal \Imm_reg[31]_i_3_n_0\ : STD_LOGIC;
-  signal \Imm_reg[3]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[4]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[5]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[6]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[7]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \Imm_reg[9]_i_1_n_0\ : STD_LOGIC;
-  attribute XILINX_LEGACY_PRIM : string;
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[0]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[10]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[11]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[12]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[13]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[14]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[15]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[16]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[17]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[18]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[19]\ : label is "LD";
-  attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \Imm_reg[19]_i_2\ : label is "soft_lutpair0";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[1]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[20]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[21]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[22]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[23]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[24]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[25]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[26]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[27]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[28]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[29]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[2]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[30]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[31]\ : label is "LD";
-  attribute SOFT_HLUTNM of \Imm_reg[31]_i_1\ : label is "soft_lutpair0";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[3]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[4]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[5]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[6]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[7]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[8]\ : label is "LD";
-  attribute XILINX_LEGACY_PRIM of \Imm_reg[9]\ : label is "LD";
-begin
-\Imm_reg[0]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[0]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(0)
-    );
-\Imm_reg[0]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"005D0008F05D0008"
-    )
-        port map (
-      I0 => instr(5),
-      I1 => instr(7),
-      I2 => instr(6),
-      I3 => instr(2),
-      I4 => instr(20),
-      I5 => instr(3),
-      O => \Imm_reg[0]_i_1_n_0\
-    );
-\Imm_reg[10]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[10]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(10)
-    );
-\Imm_reg[10]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B8BBBBBB00000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(30),
-      O => \Imm_reg[10]_i_1_n_0\
-    );
-\Imm_reg[11]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[11]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(11)
-    );
-\Imm_reg[11]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"BBBABABABABABABA"
-    )
-        port map (
-      I0 => \Imm_reg[11]_i_2_n_0\,
-      I1 => instr(2),
-      I2 => \Imm_reg[11]_i_3_n_0\,
-      I3 => instr(5),
-      I4 => instr(6),
-      I5 => instr(7),
-      O => \Imm_reg[11]_i_1_n_0\
-    );
-\Imm_reg[11]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"44400040"
-    )
-        port map (
-      I0 => instr(4),
-      I1 => instr(2),
-      I2 => instr(31),
-      I3 => instr(3),
-      I4 => instr(20),
-      O => \Imm_reg[11]_i_2_n_0\
-    );
-\Imm_reg[11]_i_3\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"7477777700000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(5),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(31),
-      O => \Imm_reg[11]_i_3_n_0\
-    );
-\Imm_reg[12]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[12]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(12)
-    );
-\Imm_reg[12]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"F0E5F5F5F0A0A0A0"
-    )
-        port map (
-      I0 => instr(3),
-      I1 => instr(13),
-      I2 => instr(12),
-      I3 => instr(2),
-      I4 => instr(4),
-      I5 => instr(31),
-      O => \Imm_reg[12]_i_1_n_0\
-    );
-\Imm_reg[13]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[13]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(13)
-    );
-\Imm_reg[13]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"CCCDDDDDCC888888"
-    )
-        port map (
-      I0 => instr(3),
-      I1 => instr(13),
-      I2 => instr(12),
-      I3 => instr(2),
-      I4 => instr(4),
-      I5 => instr(31),
-      O => \Imm_reg[13]_i_1_n_0\
-    );
-\Imm_reg[14]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[14]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(14)
-    );
-\Imm_reg[14]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"AAFFAA80"
-    )
-        port map (
-      I0 => instr(14),
-      I1 => instr(4),
-      I2 => instr(2),
-      I3 => instr(3),
-      I4 => \Imm_reg[19]_i_2_n_0\,
-      O => \Imm_reg[14]_i_1_n_0\
-    );
-\Imm_reg[15]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[15]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(15)
-    );
-\Imm_reg[15]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"AAFFAA80"
-    )
-        port map (
-      I0 => instr(15),
-      I1 => instr(4),
-      I2 => instr(2),
-      I3 => instr(3),
-      I4 => \Imm_reg[19]_i_2_n_0\,
-      O => \Imm_reg[15]_i_1_n_0\
-    );
-\Imm_reg[16]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[16]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(16)
-    );
-\Imm_reg[16]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"AAFFAA80"
-    )
-        port map (
-      I0 => instr(16),
-      I1 => instr(4),
-      I2 => instr(2),
-      I3 => instr(3),
-      I4 => \Imm_reg[19]_i_2_n_0\,
-      O => \Imm_reg[16]_i_1_n_0\
-    );
-\Imm_reg[17]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[17]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(17)
-    );
-\Imm_reg[17]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"AAFFAA80"
-    )
-        port map (
-      I0 => instr(17),
-      I1 => instr(4),
-      I2 => instr(2),
-      I3 => instr(3),
-      I4 => \Imm_reg[19]_i_2_n_0\,
-      O => \Imm_reg[17]_i_1_n_0\
-    );
-\Imm_reg[18]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[18]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(18)
-    );
-\Imm_reg[18]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"AAFFAA80"
-    )
-        port map (
-      I0 => instr(18),
-      I1 => instr(4),
-      I2 => instr(2),
-      I3 => instr(3),
-      I4 => \Imm_reg[19]_i_2_n_0\,
-      O => \Imm_reg[18]_i_1_n_0\
-    );
-\Imm_reg[19]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[19]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(19)
-    );
-\Imm_reg[19]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"AAFFAA80"
-    )
-        port map (
-      I0 => instr(19),
-      I1 => instr(4),
-      I2 => instr(2),
-      I3 => instr(3),
-      I4 => \Imm_reg[19]_i_2_n_0\,
-      O => \Imm_reg[19]_i_1_n_0\
-    );
-\Imm_reg[19]_i_2\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"0BFF0000"
-    )
-        port map (
-      I0 => instr(13),
-      I1 => instr(12),
-      I2 => instr(2),
-      I3 => instr(4),
-      I4 => instr(31),
-      O => \Imm_reg[19]_i_2_n_0\
-    );
-\Imm_reg[1]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[1]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(1)
-    );
-\Imm_reg[1]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B0B3B0B0B080B0B0"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(21),
-      I3 => instr(4),
-      I4 => instr(5),
-      I5 => instr(8),
-      O => \Imm_reg[1]_i_1_n_0\
-    );
-\Imm_reg[20]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[20]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(20)
-    );
-\Imm_reg[20]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(20),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[20]_i_1_n_0\
-    );
-\Imm_reg[21]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[21]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(21)
-    );
-\Imm_reg[21]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(21),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[21]_i_1_n_0\
-    );
-\Imm_reg[22]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[22]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(22)
-    );
-\Imm_reg[22]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(22),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[22]_i_1_n_0\
-    );
-\Imm_reg[23]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[23]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(23)
-    );
-\Imm_reg[23]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(23),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[23]_i_1_n_0\
-    );
-\Imm_reg[24]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[24]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(24)
-    );
-\Imm_reg[24]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(24),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[24]_i_1_n_0\
-    );
-\Imm_reg[25]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[25]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(25)
-    );
-\Imm_reg[25]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(25),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[25]_i_1_n_0\
-    );
-\Imm_reg[26]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[26]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(26)
-    );
-\Imm_reg[26]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(26),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[26]_i_1_n_0\
-    );
-\Imm_reg[27]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[27]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(27)
-    );
-\Imm_reg[27]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(27),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[27]_i_1_n_0\
-    );
-\Imm_reg[28]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[28]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(28)
-    );
-\Imm_reg[28]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(28),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[28]_i_1_n_0\
-    );
-\Imm_reg[29]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[29]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(29)
-    );
-\Imm_reg[29]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(29),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[29]_i_1_n_0\
-    );
-\Imm_reg[2]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[2]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(2)
-    );
-\Imm_reg[2]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B0B3B0B0B080B0B0"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(22),
-      I3 => instr(4),
-      I4 => instr(5),
-      I5 => instr(9),
-      O => \Imm_reg[2]_i_1_n_0\
-    );
-\Imm_reg[30]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[30]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(30)
-    );
-\Imm_reg[30]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"ACCCACCCAC0CACCC"
-    )
-        port map (
-      I0 => instr(30),
-      I1 => instr(31),
-      I2 => instr(4),
-      I3 => instr(2),
-      I4 => instr(12),
-      I5 => instr(13),
-      O => \Imm_reg[30]_i_1_n_0\
-    );
-\Imm_reg[31]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[31]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(31)
-    );
-\Imm_reg[31]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"EFFF0000"
-    )
-        port map (
-      I0 => instr(2),
-      I1 => instr(13),
-      I2 => instr(12),
-      I3 => instr(4),
-      I4 => instr(31),
-      O => \Imm_reg[31]_i_1_n_0\
-    );
-\Imm_reg[31]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"80"
-    )
-        port map (
-      I0 => instr(1),
-      I1 => instr(0),
-      I2 => \Imm_reg[31]_i_3_n_0\,
-      O => \Imm_reg[31]_i_2_n_0\
-    );
-\Imm_reg[31]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"000D80A3"
-    )
-        port map (
-      I0 => instr(5),
-      I1 => instr(2),
-      I2 => instr(6),
-      I3 => instr(3),
-      I4 => instr(4),
-      O => \Imm_reg[31]_i_3_n_0\
-    );
-\Imm_reg[3]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[3]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(3)
-    );
-\Imm_reg[3]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B0B3B0B0B080B0B0"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(23),
-      I3 => instr(4),
-      I4 => instr(5),
-      I5 => instr(10),
-      O => \Imm_reg[3]_i_1_n_0\
-    );
-\Imm_reg[4]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[4]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(4)
-    );
-\Imm_reg[4]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B0B3B0B0B080B0B0"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(24),
-      I3 => instr(4),
-      I4 => instr(5),
-      I5 => instr(11),
-      O => \Imm_reg[4]_i_1_n_0\
-    );
-\Imm_reg[5]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[5]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(5)
-    );
-\Imm_reg[5]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B8BBBBBB00000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(25),
-      O => \Imm_reg[5]_i_1_n_0\
-    );
-\Imm_reg[6]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[6]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(6)
-    );
-\Imm_reg[6]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B8BBBBBB00000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(26),
-      O => \Imm_reg[6]_i_1_n_0\
-    );
-\Imm_reg[7]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[7]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(7)
-    );
-\Imm_reg[7]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B8BBBBBB00000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(27),
-      O => \Imm_reg[7]_i_1_n_0\
-    );
-\Imm_reg[8]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[8]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(8)
-    );
-\Imm_reg[8]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B8BBBBBB00000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(28),
-      O => \Imm_reg[8]_i_1_n_0\
-    );
-\Imm_reg[9]\: unisim.vcomponents.LDCE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      CLR => '0',
-      D => \Imm_reg[9]_i_1_n_0\,
-      G => \Imm_reg[31]_i_2_n_0\,
-      GE => '1',
-      Q => Imm(9)
-    );
-\Imm_reg[9]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"B8BBBBBB00000000"
-    )
-        port map (
-      I0 => instr(6),
-      I1 => instr(2),
-      I2 => instr(13),
-      I3 => instr(12),
-      I4 => instr(4),
-      I5 => instr(29),
-      O => \Imm_reg[9]_i_1_n_0\
-    );
-end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
@@ -941,10 +32,587 @@ entity CPU_ImmGen_0_0 is
 end CPU_ImmGen_0_0;
 
 architecture STRUCTURE of CPU_ImmGen_0_0 is
+  signal Imm1 : STD_LOGIC;
+  signal \Imm[11]_INST_0_i_1_n_0\ : STD_LOGIC;
+  signal \Imm[11]_INST_0_i_2_n_0\ : STD_LOGIC;
+  signal \Imm[30]_INST_0_i_1_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_10_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_1_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_2_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_4_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_5_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_6_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_7_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_8_n_0\ : STD_LOGIC;
+  signal \Imm[31]_INST_0_i_9_n_0\ : STD_LOGIC;
+  attribute SOFT_HLUTNM : string;
+  attribute SOFT_HLUTNM of \Imm[11]_INST_0_i_2\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \Imm[31]_INST_0_i_10\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \Imm[31]_INST_0_i_6\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \Imm[31]_INST_0_i_7\ : label is "soft_lutpair1";
 begin
-inst: entity work.CPU_ImmGen_0_0_ImmGen
-     port map (
-      Imm(31 downto 0) => Imm(31 downto 0),
-      instr(31 downto 0) => instr(31 downto 0)
+\Imm[0]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"08AA080000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_5_n_0\,
+      I1 => instr(7),
+      I2 => \Imm[31]_INST_0_i_2_n_0\,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => instr(20),
+      I5 => \Imm[31]_INST_0_i_1_n_0\,
+      O => Imm(0)
+    );
+\Imm[10]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF000000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_2_n_0\,
+      I1 => Imm1,
+      I2 => \Imm[31]_INST_0_i_4_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(30),
+      O => Imm(10)
+    );
+\Imm[11]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"E2FF0000E2000000"
+    )
+        port map (
+      I0 => \Imm[11]_INST_0_i_1_n_0\,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[11]_INST_0_i_2_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(20),
+      O => Imm(11)
+    );
+\Imm[11]_INST_0_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FF7F0000"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => instr(0),
+      I2 => instr(1),
+      I3 => \Imm[31]_INST_0_i_7_n_0\,
+      I4 => instr(31),
+      O => \Imm[11]_INST_0_i_1_n_0\
+    );
+\Imm[11]_INST_0_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFBF0080"
+    )
+        port map (
+      I0 => instr(7),
+      I1 => instr(0),
+      I2 => instr(1),
+      I3 => \Imm[31]_INST_0_i_7_n_0\,
+      I4 => instr(31),
+      O => \Imm[11]_INST_0_i_2_n_0\
+    );
+\Imm[12]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(12),
+      O => Imm(12)
+    );
+\Imm[13]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(13),
+      O => Imm(13)
+    );
+\Imm[14]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(14),
+      O => Imm(14)
+    );
+\Imm[15]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(15),
+      O => Imm(15)
+    );
+\Imm[16]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(16),
+      O => Imm(16)
+    );
+\Imm[17]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(17),
+      O => Imm(17)
+    );
+\Imm[18]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(18),
+      O => Imm(18)
+    );
+\Imm[19]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00FFAA2A0000AA2A"
+    )
+        port map (
+      I0 => instr(31),
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[30]_INST_0_i_1_n_0\,
+      I5 => instr(19),
+      O => Imm(19)
+    );
+\Imm[1]_INST_0\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"DF008000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_4_n_0\,
+      I1 => instr(8),
+      I2 => \Imm[31]_INST_0_i_5_n_0\,
+      I3 => \Imm[31]_INST_0_i_1_n_0\,
+      I4 => instr(21),
+      O => Imm(1)
+    );
+\Imm[20]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(20),
+      O => Imm(20)
+    );
+\Imm[21]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(21),
+      O => Imm(21)
+    );
+\Imm[22]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(22),
+      O => Imm(22)
+    );
+\Imm[23]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(23),
+      O => Imm(23)
+    );
+\Imm[24]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(24),
+      O => Imm(24)
+    );
+\Imm[25]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(25),
+      O => Imm(25)
+    );
+\Imm[26]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(26),
+      O => Imm(26)
+    );
+\Imm[27]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(27),
+      O => Imm(27)
+    );
+\Imm[28]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(28),
+      O => Imm(28)
+    );
+\Imm[29]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(29),
+      O => Imm(29)
+    );
+\Imm[2]_INST_0\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"DF008000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_4_n_0\,
+      I1 => instr(9),
+      I2 => \Imm[31]_INST_0_i_5_n_0\,
+      I3 => \Imm[31]_INST_0_i_1_n_0\,
+      I4 => instr(22),
+      O => Imm(2)
+    );
+\Imm[30]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"3D003F303D000F00"
+    )
+        port map (
+      I0 => Imm1,
+      I1 => \Imm[31]_INST_0_i_4_n_0\,
+      I2 => \Imm[30]_INST_0_i_1_n_0\,
+      I3 => instr(31),
+      I4 => \Imm[31]_INST_0_i_2_n_0\,
+      I5 => instr(30),
+      O => Imm(30)
+    );
+\Imm[30]_INST_0_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFFFFBAFEFE"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_10_n_0\,
+      I1 => instr(6),
+      I2 => instr(2),
+      I3 => instr(4),
+      I4 => instr(5),
+      I5 => instr(3),
+      O => \Imm[30]_INST_0_i_1_n_0\
+    );
+\Imm[31]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"AA2AFFFF00000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_1_n_0\,
+      I1 => \Imm[31]_INST_0_i_2_n_0\,
+      I2 => Imm1,
+      I3 => \Imm[31]_INST_0_i_4_n_0\,
+      I4 => \Imm[31]_INST_0_i_5_n_0\,
+      I5 => instr(31),
+      O => Imm(31)
+    );
+\Imm[31]_INST_0_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"40404040404040C0"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_6_n_0\,
+      I1 => instr(0),
+      I2 => instr(1),
+      I3 => \Imm[31]_INST_0_i_7_n_0\,
+      I4 => \Imm[31]_INST_0_i_8_n_0\,
+      I5 => \Imm[31]_INST_0_i_9_n_0\,
+      O => \Imm[31]_INST_0_i_1_n_0\
+    );
+\Imm[31]_INST_0_i_10\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"7"
+    )
+        port map (
+      I0 => instr(1),
+      I1 => instr(0),
+      O => \Imm[31]_INST_0_i_10_n_0\
+    );
+\Imm[31]_INST_0_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"1001000000000004"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_10_n_0\,
+      I1 => instr(4),
+      I2 => instr(2),
+      I3 => instr(3),
+      I4 => instr(5),
+      I5 => instr(6),
+      O => \Imm[31]_INST_0_i_2_n_0\
+    );
+\Imm[31]_INST_0_i_3\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"2"
+    )
+        port map (
+      I0 => instr(12),
+      I1 => instr(13),
+      O => Imm1
+    );
+\Imm[31]_INST_0_i_4\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"EFBBFFFA"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_8_n_0\,
+      I1 => instr(4),
+      I2 => instr(5),
+      I3 => instr(6),
+      I4 => instr(2),
+      O => \Imm[31]_INST_0_i_4_n_0\
+    );
+\Imm[31]_INST_0_i_5\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"EFEEEEEE"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_9_n_0\,
+      I1 => \Imm[31]_INST_0_i_8_n_0\,
+      I2 => \Imm[31]_INST_0_i_6_n_0\,
+      I3 => instr(1),
+      I4 => instr(0),
+      O => \Imm[31]_INST_0_i_5_n_0\
+    );
+\Imm[31]_INST_0_i_6\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FBFBFFEA"
+    )
+        port map (
+      I0 => instr(3),
+      I1 => instr(5),
+      I2 => instr(4),
+      I3 => instr(2),
+      I4 => instr(6),
+      O => \Imm[31]_INST_0_i_6_n_0\
+    );
+\Imm[31]_INST_0_i_7\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFFE7FF7"
+    )
+        port map (
+      I0 => instr(6),
+      I1 => instr(5),
+      I2 => instr(3),
+      I3 => instr(2),
+      I4 => instr(4),
+      O => \Imm[31]_INST_0_i_7_n_0\
+    );
+\Imm[31]_INST_0_i_8\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"B0FFFFFF"
+    )
+        port map (
+      I0 => instr(4),
+      I1 => instr(2),
+      I2 => instr(3),
+      I3 => instr(1),
+      I4 => instr(0),
+      O => \Imm[31]_INST_0_i_8_n_0\
+    );
+\Imm[31]_INST_0_i_9\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"DC7E"
+    )
+        port map (
+      I0 => instr(2),
+      I1 => instr(6),
+      I2 => instr(5),
+      I3 => instr(4),
+      O => \Imm[31]_INST_0_i_9_n_0\
+    );
+\Imm[3]_INST_0\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"DF008000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_4_n_0\,
+      I1 => instr(10),
+      I2 => \Imm[31]_INST_0_i_5_n_0\,
+      I3 => \Imm[31]_INST_0_i_1_n_0\,
+      I4 => instr(23),
+      O => Imm(3)
+    );
+\Imm[4]_INST_0\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"DF008000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_4_n_0\,
+      I1 => instr(11),
+      I2 => \Imm[31]_INST_0_i_5_n_0\,
+      I3 => \Imm[31]_INST_0_i_1_n_0\,
+      I4 => instr(24),
+      O => Imm(4)
+    );
+\Imm[5]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF000000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_2_n_0\,
+      I1 => Imm1,
+      I2 => \Imm[31]_INST_0_i_4_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(25),
+      O => Imm(5)
+    );
+\Imm[6]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF000000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_2_n_0\,
+      I1 => Imm1,
+      I2 => \Imm[31]_INST_0_i_4_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(26),
+      O => Imm(6)
+    );
+\Imm[7]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF000000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_2_n_0\,
+      I1 => Imm1,
+      I2 => \Imm[31]_INST_0_i_4_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(27),
+      O => Imm(7)
+    );
+\Imm[8]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF000000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_2_n_0\,
+      I1 => Imm1,
+      I2 => \Imm[31]_INST_0_i_4_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(28),
+      O => Imm(8)
+    );
+\Imm[9]_INST_0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF000000000000"
+    )
+        port map (
+      I0 => \Imm[31]_INST_0_i_2_n_0\,
+      I1 => Imm1,
+      I2 => \Imm[31]_INST_0_i_4_n_0\,
+      I3 => \Imm[31]_INST_0_i_5_n_0\,
+      I4 => \Imm[31]_INST_0_i_1_n_0\,
+      I5 => instr(29),
+      O => Imm(9)
     );
 end STRUCTURE;

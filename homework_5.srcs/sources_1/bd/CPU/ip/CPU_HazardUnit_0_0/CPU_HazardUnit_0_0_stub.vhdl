@@ -1,7 +1,7 @@
 -- Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2019.1 (win64) Build 2552052 Fri May 24 14:49:42 MDT 2019
--- Date        : Tue Dec 22 17:38:45 2026
+-- Date        : Sun Dec 27 17:19:19 2026
 -- Host        : LAPTOP-62RNTE6R running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               D:/FPGA/homework_5/homework_5.srcs/sources_1/bd/CPU/ip/CPU_HazardUnit_0_0/CPU_HazardUnit_0_0_stub.vhdl
@@ -14,6 +14,8 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity CPU_HazardUnit_0_0 is
   Port ( 
+    clk : in STD_LOGIC;
+    rst : in STD_LOGIC;
     Redirect : in STD_LOGIC;
     rs1_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
     rs2_D : in STD_LOGIC_VECTOR ( 4 downto 0 );
@@ -24,9 +26,11 @@ entity CPU_HazardUnit_0_0 is
     RegWrite_M : in STD_LOGIC;
     RegWrite_W : in STD_LOGIC;
     rd_W : in STD_LOGIC_VECTOR ( 4 downto 0 );
+    fault_code_E : in STD_LOGIC_VECTOR ( 3 downto 0 );
     flush_D : out STD_LOGIC;
     flush_E : out STD_LOGIC;
     stall : out STD_LOGIC;
+    halted : out STD_LOGIC;
     forwardA_D : out STD_LOGIC_VECTOR ( 1 downto 0 );
     forwardB_D : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
@@ -37,7 +41,7 @@ architecture stub of CPU_HazardUnit_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "Redirect,rs1_D[4:0],rs2_D[4:0],rd_E[4:0],RegWrite_E,rd_M[4:0],MemtoReg_M,RegWrite_M,RegWrite_W,rd_W[4:0],flush_D,flush_E,stall,forwardA_D[1:0],forwardB_D[1:0]";
+attribute black_box_pad_pin of stub : architecture is "clk,rst,Redirect,rs1_D[4:0],rs2_D[4:0],rd_E[4:0],RegWrite_E,rd_M[4:0],MemtoReg_M,RegWrite_M,RegWrite_W,rd_W[4:0],fault_code_E[3:0],flush_D,flush_E,stall,halted,forwardA_D[1:0],forwardB_D[1:0]";
 attribute X_CORE_INFO : string;
 attribute X_CORE_INFO of stub : architecture is "HazardUnit,Vivado 2019.1";
 begin
